@@ -1,0 +1,66 @@
+services:
+  site_scoring:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: data-center-bird-dog:latest
+    environment:
+      APP_MODE: run
+      CONFIG_PATH: /app/config.yaml
+      LOG_LEVEL: INFO
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./data:/app/data:ro
+      - ./outputs:/app/outputs
+    # Uncomment if your config points to a PostGIS service in this compose file.
+    # depends_on:
+    #   - postgis
+
+  site_scoring_ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: data-center-bird-dog:latest
+    environment:
+      APP_MODE: ui
+      CONFIG_PATH: /app/config.yaml
+      LOG_LEVEL: INFO
+      UI_PORT: 8501
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./data:/app/data:ro
+      - ./outputs:/app/outputs
+
+  site_scoring_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: data-center-bird-dog:latest
+    environment:
+      APP_MODE: api
+      CONFIG_PATH: /app/config.yaml
+      LOG_LEVEL: INFO
+      API_PORT: 8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./data:/app/data:ro
+      - ./outputs:/app/outputs
+
+  # Optional local PostGIS service.
+  # postgis:
+  #   image: postgis/postgis:16-3.4
+  #   environment:
+  #     POSTGRES_DB: site_scoring
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgis_data:/var/lib/postgresql/data
+
+# volumes:
+#   postgis_data:

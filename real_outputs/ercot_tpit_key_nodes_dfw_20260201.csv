@@ -1,0 +1,5 @@
+substation,county,voltage_kv,xfmr_mva,estimated_mw_capability,project_status,notes,project_id,project_title,transmission_owner,projected_in_service
+Wilmer,Dallas,345.0,1200.0,1140.0,Planned,,78357,Wilmer 345/138 kV Switch,ONCOR,46083
+Dunham,Denton,345.0,600.0,570.0,Planned,,92778,Dunham 345-138 kV Switch and Dunham - Burger Lake 138 kV Line Section,ONCOR,46522
+Gunter,Collin,345.0,600.0,570.0,Planned,,78363,Gunter 345/138 kV Switch,ONCOR,46006
+Watermill,Dallas,345.0,600.0,570.0,Planned,upgrade/expansion,71980,Watermill 345 kV Switch,ONCOR,45792

@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"STUSPS": "TX"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-106.7, 25.7],
+          [-93.3, 25.7],
+          [-93.3, 36.7],
+          [-106.7, 36.7],
+          [-106.7, 25.7]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"STUSPS": "OR"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-124.9, 41.8],
+          [-116.3, 41.8],
+          [-116.3, 46.4],
+          [-124.9, 46.4],
+          [-124.9, 41.8]
+        ]]
+      }
+    }
+  ]
+}

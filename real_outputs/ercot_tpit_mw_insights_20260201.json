@@ -1,0 +1,230 @@
+{
+  "source_file": "/Users/benjaminlagrone/Downloads/ERCOT-February-TPIT-No-Cost-020126.xlsx",
+  "parsed_at_utc": "2026-02-23T19:07:20.519297+00:00",
+  "sheet_rows_parsed": {
+    "FutureTPIT020126NoCost": 740,
+    "PlannedTPIT020126NoCost": 472,
+    "CompletedTPIT020126NoCost": 173
+  },
+  "records_with_transformer_capacity": 75,
+  "dfw_records_with_transformer_capacity": 4,
+  "methodology": {
+    "estimated_mw_formula": "estimated_mw_capability = 0.95 * xfmr_mva",
+    "xfmr_mva_source_priority": [
+      "Autotransformer Capacity (MVA) column",
+      "Transformer-context MVA parsed from title/description/comments"
+    ]
+  },
+  "signal_counts": {
+    "large_load_rows": 48,
+    "generation_rows": 221,
+    "upgrade_rows": 812,
+    "constraint_rows": 93
+  },
+  "top_statewide_nodes_by_estimated_mw": [
+    {
+      "substation": "Big Hill",
+      "county": "Schleicher",
+      "voltage_kv": 765.0,
+      "total_xfmr_mva": 4806.0,
+      "max_xfmr_mva": 4806.0,
+      "estimated_mw_capability": 4565.7,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Dinosaur",
+      "county": "Somervell",
+      "voltage_kv": 765.0,
+      "total_xfmr_mva": 4500.0,
+      "max_xfmr_mva": 4500.0,
+      "estimated_mw_capability": 4275.0,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Solstice",
+      "county": "Pecos",
+      "voltage_kv": 765.0,
+      "total_xfmr_mva": 4500.0,
+      "max_xfmr_mva": 4500.0,
+      "estimated_mw_capability": 4275.0,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Drill Hole",
+      "county": "Culberson",
+      "voltage_kv": 765.0,
+      "total_xfmr_mva": 4500.0,
+      "max_xfmr_mva": 2250.0,
+      "estimated_mw_capability": 4275.0,
+      "project_count": 2,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Longshore",
+      "county": "Howard",
+      "voltage_kv": 765.0,
+      "total_xfmr_mva": 4500.0,
+      "max_xfmr_mva": 2250.0,
+      "estimated_mw_capability": 4275.0,
+      "project_count": 2,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Sand Lake",
+      "county": "Ward",
+      "voltage_kv": 765.0,
+      "total_xfmr_mva": 4500.0,
+      "max_xfmr_mva": 2250.0,
+      "estimated_mw_capability": 4275.0,
+      "project_count": 2,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Chalybe",
+      "county": "Cameron",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 2700.0,
+      "max_xfmr_mva": 1350.0,
+      "estimated_mw_capability": 2565.0,
+      "project_count": 2,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Bell County East",
+      "county": "Bell",
+      "voltage_kv": 765.0,
+      "total_xfmr_mva": 2250.0,
+      "max_xfmr_mva": 2250.0,
+      "estimated_mw_capability": 2137.5,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Fort Stockton Switch",
+      "county": "Pecos",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 2250.0,
+      "max_xfmr_mva": 2250.0,
+      "estimated_mw_capability": 2137.5,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Silverleaf 345kV station from TNMP submitted Cowpen/Silverleaf RPG",
+      "county": "Ward",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 2250.0,
+      "max_xfmr_mva": 2250.0,
+      "estimated_mw_capability": 2137.5,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Creosote",
+      "county": "Reeves",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 2025.0,
+      "max_xfmr_mva": 2025.0,
+      "estimated_mw_capability": 1923.75,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Bottlebrush 345kV - Part of Upgrade L13 2024 Permian Basin Study",
+      "county": "Pecos",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 1500.0,
+      "max_xfmr_mva": 1500.0,
+      "estimated_mw_capability": 1425.0,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Cowpen 345kV station from TNMP submitted Cowpen/Silverleaf RPG",
+      "county": "Reeves",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 1500.0,
+      "max_xfmr_mva": 1500.0,
+      "estimated_mw_capability": 1425.0,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Faulkner 345kV - Part of Upgrade L5 2024 Permian Basin Study",
+      "county": "Pecos",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 1500.0,
+      "max_xfmr_mva": 1500.0,
+      "estimated_mw_capability": 1425.0,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Whitebaker 345kV - Part of Upgrade L13 2024 Permian Basin Study",
+      "county": "",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 1500.0,
+      "max_xfmr_mva": 1500.0,
+      "estimated_mw_capability": 1425.0,
+      "project_count": 1,
+      "sample_status": "Planned"
+    }
+  ],
+  "top_dfw_nodes_by_estimated_mw": [
+    {
+      "substation": "Wilmer",
+      "county": "Dallas",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 1200.0,
+      "max_xfmr_mva": 1200.0,
+      "estimated_mw_capability": 1140.0,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Dunham",
+      "county": "Denton",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 600.0,
+      "max_xfmr_mva": 600.0,
+      "estimated_mw_capability": 570.0,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Gunter",
+      "county": "Collin",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 600.0,
+      "max_xfmr_mva": 600.0,
+      "estimated_mw_capability": 570.0,
+      "project_count": 1,
+      "sample_status": "Planned"
+    },
+    {
+      "substation": "Watermill",
+      "county": "Dallas",
+      "voltage_kv": 345.0,
+      "total_xfmr_mva": 600.0,
+      "max_xfmr_mva": 600.0,
+      "estimated_mw_capability": 570.0,
+      "project_count": 1,
+      "sample_status": "Planned"
+    }
+  ],
+  "limitations": [
+    "TPIT does not publish parcel-level available hosting capacity (deliverable MW) for a new load.",
+    "Transformer/project MVA is not equivalent to immediately available MW for one customer.",
+    "Queue position, breaker availability, and upgrade dependency are not resolved in TPIT alone.",
+    "County-level placement does not guarantee proximity to a specific parcel."
+  ],
+  "next_data_for_real_mw": [
+    "Oncor/CenterPoint feasibility response tied to parcel and requested MW.",
+    "Interconnection study outcome (timeline, required upgrades, cost responsibility).",
+    "Substation-specific loading and breaker/bay availability from utility planning teams.",
+    "ERCOT large-load process artifacts and any binding utility service commitments."
+  ]
+}

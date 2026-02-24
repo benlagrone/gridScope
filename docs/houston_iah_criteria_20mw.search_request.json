@@ -1,0 +1,59 @@
+{
+  "base_config_path": "config.real.tx.houston1h.yaml",
+  "log_level": "INFO",
+  "state_codes": [
+    "TX"
+  ],
+  "output_suffix": "iah20mw_structured",
+  "criteria": {
+    "location": {
+      "state_codes": [
+        "TX"
+      ],
+      "boundaries_path": "real_data/houston_iah_10mi_boundary.geojson"
+    },
+    "acreage": {
+      "min_acres": 20,
+      "max_acres": 50
+    },
+    "power": {
+      "min_voltage_kv": 69,
+      "max_transmission_distance_m": 8046
+    },
+    "flood": {
+      "layer_path": "real_data/tx_houston/floodplain_fema_iah10mi.geojson",
+      "zone_field": "FEMA_EXCLUDE",
+      "exclude_values": [
+        "Y"
+      ],
+      "exclude_contains": [],
+      "max_overlap_pct": 0
+    },
+    "fiber": {
+      "max_distance_m": 3218
+    },
+    "parcel_shape": {
+      "min_contiguous_ratio": 0.8,
+      "accepted_zoning_keywords": []
+    },
+    "scoring": {
+      "power_near_m": 1609,
+      "power_mid_m": 4828,
+      "power_near_points": 40,
+      "power_mid_points": 30,
+      "power_far_points": 15,
+      "fiber_near_m": 804,
+      "fiber_mid_m": 1609,
+      "fiber_near_points": 15,
+      "fiber_mid_points": 10,
+      "fiber_far_points": 5,
+      "acreage_ideal_min": 25,
+      "acreage_ideal_max": 40,
+      "acreage_ideal_points": 15,
+      "acreage_edge_points": 8,
+      "water_inside_points": 0,
+      "floodplain_zero_points": 20,
+      "floodplain_partial_points": 0
+    }
+  }
+}

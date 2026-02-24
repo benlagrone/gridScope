@@ -1,0 +1,85 @@
+utility_territory_name: null
+
+layers:
+  parcels:
+    path: /app/real_data/tx_houston/parcels.geojson
+    parcel_id_field: HCAD_NUM
+    owner_name_field: owner
+    acreage_field: ACREAGE
+    zoning_field: null
+
+  transmission:
+    path: /app/real_data/tx_houston/transmission.geojson
+    voltage_field: VOLTAGE
+    line_id_field: ID
+
+  substation:
+    path: null
+    id_field: null
+    voltage_field: null
+
+  floodplain:
+    path: /app/real_data/tx_houston/floodplain.shp
+    zone_field: null
+
+  fiber:
+    path: /app/real_data/tx_houston/fiber.shp
+    id_field: LINEARID
+
+  water_districts:
+    path: /app/real_data/tx_houston/water_districts.geojson
+    name_field: pwsName
+
+thresholds:
+  projected_crs: EPSG:3857
+  min_acreage: 10
+  max_acreage: 40
+  min_voltage_kv: 138
+  max_transmission_distance_m: 3218
+  max_fiber_distance_m: 3218
+  max_floodplain_overlap_pct: 10
+  multipolygon_contiguous_ratio: 0.7
+  accepted_zoning_keywords: []
+
+scoring:
+  power_near_m: 500
+  power_mid_m: 1600
+  power_near_points: 40
+  power_mid_points: 30
+  power_far_points: 15
+  fiber_near_m: 500
+  fiber_mid_m: 1600
+  fiber_near_points: 30
+  fiber_mid_points: 20
+  fiber_far_points: 10
+  acreage_ideal_min: 15
+  acreage_ideal_max: 30
+  acreage_ideal_points: 15
+  acreage_edge_points: 8
+  water_inside_points: 10
+  floodplain_zero_points: 5
+  floodplain_partial_points: 2
+
+database:
+  url: sqlite:///real_outputs/site_scoring_tx_houston1h.db
+  parcels_table_name: parcels_scored
+  runs_table_name: pipeline_runs
+
+output:
+  directory: /app/real_outputs
+  ranked_filename: ranked_parcels_tx_houston1h.csv
+  new_filename: new_opportunities_tx_houston1h.csv
+  dropped_filename: dropped_opportunities_tx_houston1h.csv
+
+schedule:
+  enabled: false
+  cron: "0 6 * * *"
+  timezone: UTC
+
+state_filter:
+  enabled: true
+  state_codes:
+    - TX
+  boundaries_path: /app/real_data/houston_1hr_boundary.geojson
+  state_code_field: STUSPS
+  dataset_state_code: TX

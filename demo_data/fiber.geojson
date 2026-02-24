@@ -1,0 +1,31 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "route_id": "FIB-1"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-97.0010, 31.9998],
+          [-97.0010, 32.0020]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "route_id": "FIB-2"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-97.0300, 32.0300],
+          [-97.0300, 32.0320]
+        ]
+      }
+    }
+  ]
+}

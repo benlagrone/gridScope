@@ -1,0 +1,88 @@
+utility_territory_name: CenterPoint
+
+layers:
+  parcels:
+    path: /app/real_data/tx_houston/parcels.geojson
+    parcel_id_field: HCAD_NUM
+    owner_name_field: owner
+    acreage_field: ACREAGE
+    zoning_field: null
+
+  transmission:
+    path: /app/real_data/tx_houston/transmission.geojson
+    voltage_field: VOLTAGE
+    line_id_field: ID
+
+  substation:
+    path: null
+    id_field: null
+    voltage_field: null
+
+  floodplain:
+    path: /app/real_data/tx_houston/floodplain_fema_iah10mi.geojson
+    zone_field: FEMA_EXCLUDE
+    hundred_year_values:
+      - Y
+    hundred_year_contains: []
+
+  fiber:
+    path: /app/real_data/tx_houston/fiber.shp
+    id_field: LINEARID
+
+  water_districts:
+    path: /app/real_data/tx_houston/water_districts.geojson
+    name_field: pwsName
+
+thresholds:
+  projected_crs: EPSG:3857
+  min_acreage: 20
+  max_acreage: 50
+  min_voltage_kv: 69
+  max_transmission_distance_m: 8046
+  max_fiber_distance_m: 3218
+  max_floodplain_overlap_pct: 0
+  multipolygon_contiguous_ratio: 0.8
+  accepted_zoning_keywords: []
+
+scoring:
+  power_near_m: 1609
+  power_mid_m: 4828
+  power_near_points: 40
+  power_mid_points: 30
+  power_far_points: 15
+  fiber_near_m: 804
+  fiber_mid_m: 1609
+  fiber_near_points: 15
+  fiber_mid_points: 10
+  fiber_far_points: 5
+  acreage_ideal_min: 25
+  acreage_ideal_max: 40
+  acreage_ideal_points: 15
+  acreage_edge_points: 8
+  water_inside_points: 0
+  floodplain_zero_points: 20
+  floodplain_partial_points: 0
+
+database:
+  url: sqlite:///real_outputs/site_scoring_tx_iah20mw_pdf.db
+  parcels_table_name: parcels_scored
+  runs_table_name: pipeline_runs
+
+output:
+  directory: /app/real_outputs
+  ranked_filename: ranked_parcels_tx_iah20mw_pdf.csv
+  new_filename: new_opportunities_tx_iah20mw_pdf.csv
+  dropped_filename: dropped_opportunities_tx_iah20mw_pdf.csv
+
+schedule:
+  enabled: false
+  cron: "0 6 * * *"
+  timezone: UTC
+
+state_filter:
+  enabled: true
+  state_codes:
+    - TX
+  boundaries_path: /app/real_data/houston_iah_10mi_boundary.geojson
+  state_code_field: STUSPS
+  dataset_state_code: TX

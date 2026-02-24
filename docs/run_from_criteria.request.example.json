@@ -1,0 +1,49 @@
+{
+  "base_config_path": "config.real.tx.houston1h.yaml",
+  "log_level": "INFO",
+  "state_codes": [
+    "TX"
+  ],
+  "output_suffix": "api_structured",
+  "criteria": {
+    "location": {
+      "state_codes": [
+        "TX"
+      ],
+      "boundaries_path": "real_data/houston_iah_10mi_boundary.geojson"
+    },
+    "acreage": {
+      "min_acres": 20,
+      "max_acres": 50
+    },
+    "power": {
+      "min_voltage_kv": 138,
+      "max_transmission_distance_m": 1609
+    },
+    "flood": {
+      "layer_path": "real_data/tx_houston/floodplain_fema_iah10mi.geojson",
+      "zone_field": "FEMA_EXCLUDE",
+      "exclude_values": [
+        "Y"
+      ],
+      "exclude_contains": [],
+      "max_overlap_pct": 0
+    },
+    "fiber": {
+      "max_distance_m": 3218
+    },
+    "parcel_shape": {
+      "min_contiguous_ratio": 0.8,
+      "accepted_zoning_keywords": []
+    },
+    "scoring": {
+      "power_near_m": 804,
+      "power_mid_m": 1609,
+      "power_near_points": 40,
+      "power_mid_points": 25,
+      "power_far_points": 10,
+      "floodplain_zero_points": 20,
+      "floodplain_partial_points": 0
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "FLD_ZONE": "AE"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-97.0017, 32.0002],
+          [-97.0010, 32.0002],
+          [-97.0010, 32.0008],
+          [-97.0017, 32.0008],
+          [-97.0017, 32.0002]
+        ]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+geopandas>=0.14.4
+shapely>=2.0.4
+fiona>=1.9.6
+pyproj>=3.6.1
+pandas>=2.2.2
+SQLAlchemy>=2.0.29
+APScheduler>=3.10.4
+PyYAML>=6.0.1
+psycopg2-binary>=2.9.9
+rtree>=1.2.0
+streamlit>=1.38.0
+fastapi>=0.115.0
+uvicorn>=0.30.6

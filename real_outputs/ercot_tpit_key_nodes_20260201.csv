@@ -1,0 +1,76 @@
+substation,county,voltage_kv,xfmr_mva,estimated_mw_capability,project_status,notes,project_id,project_title,transmission_owner,projected_in_service
+Big Hill,Schleicher,765.0,4806.0,4565.7,Planned,upgrade/expansion,100466,Big Hill 765-kV Substation Addition,LCRATSC,47818
+Dinosaur,Somervell,765.0,4500.0,4275.0,Planned,upgrade/expansion,99314,Establish Dinosaur 765/345 kV Switch,ONCOR,47467
+Solstice,Pecos,765.0,4500.0,4275.0,Planned,,98595,Solstice to Howard: Construct New 765 kV Single Circuit Line,AEP TNC,47847
+Bell County East,Bell,765.0,2250.0,2137.5,Planned,,99385,Establish Bell County East 765/345 kV Switch,ONCOR,47819
+Drill Hole,Culberson,765.0,2250.0,2137.5,Planned,upgrade/expansion,99122,Drill Hole 765/345 kV Autotransformer #1,ONCOR,47118
+Drill Hole,Culberson,765.0,2250.0,2137.5,Planned,upgrade/expansion,99130,Drill Hole 765/345 kV Autotransformer #2,ONCOR,47483
+Longshore,Howard,765.0,2250.0,2137.5,Planned,upgrade/expansion,99124,Longshore 765/345 kV Autotransformer #1,ONCOR,47118
+Longshore,Howard,765.0,2250.0,2137.5,Planned,upgrade/expansion,99128,Longshore 765/345 kV Autotransformer #2,ONCOR,47483
+Sand Lake,Ward,765.0,2250.0,2137.5,Planned,upgrade/expansion,99241,Sand Lake 765/345 kV Autotransformer #1,ONCOR,47848
+Sand Lake,Ward,765.0,2250.0,2137.5,Planned,upgrade/expansion,99263,Sand Lake 765/345 kV Autotransformer #2,ONCOR,47848
+Fort Stockton Switch,Pecos,345.0,2250.0,2137.5,Planned,upgrade/expansion,93226,Fort Stockton Switch: Expand 345 kV Station,AEP TNC,47238
+Silverleaf 345kV station from TNMP submitted Cowpen/Silverleaf RPG,Ward,345.0,2250.0,2137.5,Planned,,77807,Silverleaf 345kV station from TNMP submitted Cowpen/Silverleaf RPG,TNMP,46387
+Creosote,Reeves,345.0,2025.0,1923.75,Planned,upgrade/expansion,93453,Creosote: Expand 345 kV Station,AEP TNC,47452
+Bottlebrush 345kV - Part of Upgrade L13 2024 Permian Basin Study,Pecos,345.0,1500.0,1425.0,Planned,upgrade/expansion,92276,Bottlebrush 345kV - Part of Upgrade L13 2024 Permian Basin Study,TNMP,47635
+Cowpen 345kV station from TNMP submitted Cowpen/Silverleaf RPG,Reeves,345.0,1500.0,1425.0,Planned,,77803,Cowpen 345kV station from TNMP submitted Cowpen/Silverleaf RPG,TNMP,46387
+Faulkner 345kV - Part of Upgrade L5 2024 Permian Basin Study,Pecos,345.0,1500.0,1425.0,Planned,upgrade/expansion,92278,Faulkner 345kV - Part of Upgrade L5 2024 Permian Basin Study,TNMP,47088
+Whitebaker 345kV - Part of Upgrade L13 2024 Permian Basin Study,,345.0,1500.0,1425.0,Planned,upgrade/expansion,92274,Whitebaker 345kV - Part of Upgrade L13 2024 Permian Basin Study,TNMP,47635
+Chalybe,Cameron,345.0,1350.0,1282.5,Planned,upgrade/expansion,98618,Chalybe: Expand 345 kV Station,AEP TCC,46839
+Chalybe,Cameron,345.0,1350.0,1282.5,Planned,"large-load signal, upgrade/expansion",93217,Update Topology in Brownsville Area per Approved RPG Project,SLU,47269
+Del Sol,Starr,138.0,1350.0,1282.5,Planned,upgrade/expansion,66101,Del Sol to Frontera: Build New 345 kV Double Circuit Line,AEP TCC/ETT,46295
+Border,Loving,345.0,1200.0,1140.0,Planned,upgrade/expansion,99020,Border 345/138 kV Switch and two new 345/138 kV Autotransformers,ONCOR,47088
+Cattleman,Mitchell,345.0,1200.0,1140.0,In-Service,upgrade/expansion,72009,Cattleman 345/138 kV Switch,ONCOR,46006
+Drill Hole Switch,Culberson,345.0,1200.0,1140.0,Planned,,87010,Establish Drill Hole 345/138 kV Switch,ONCOR,46736
+El Capitan,Culberson,345.0,1200.0,1140.0,Planned,upgrade/expansion,99018,Dry Lake 345/138 kV Switch (fka ONC900005_TAP 11610) and two new 345/138 kV autotransformers,ONCOR,47088
+Establish El Capitan 345/138 kV Switch,Culberson,345.0,1200.0,1140.0,Planned,upgrade/expansion,99006,Establish El Capitan 345/138 kV Switch,ONCOR,46722
+Falcon Seaboard,Midland,345.0,1200.0,1140.0,Under Construction,,78374,Rockhound 345/138 kV Switch,ONCOR,45717
+Lytle,Medina,345.0,1200.0,1140.0,Planned,"generation signal, upgrade/expansion",99784,Lytle: Expand 345 kV Station,AEP TCC/ETT TCC,47817
+"Oak Spring (fka Roscoe, Plowboy) 345/138 kV",Nolan,345.0,1200.0,1140.0,Planned,upgrade/expansion,99353,"Oak Spring (fka Roscoe, Plowboy) 345/138 kV",ONCOR,46522
+Odessa EHV,Ector,345.0,1200.0,1140.0,Planned,,71182,Reiter 345/138 kV Switch,ONCOR,46357
+RELLIS,Brazos,345.0,1200.0,1140.0,Planned,upgrade/expansion,99103,BRYN_99103_RELLIS_TNPONE_DC345KV,BRYN/BTU AND TNMP,47392
+Ranger Camp 345/138 kV Switch,Mitchell,345.0,1200.0,1140.0,Planned,upgrade/expansion,72007,Ranger Camp 345/138/69 kV Switch,ONCOR,45792
+Rockhound,Martin,345.0,1200.0,1140.0,Planned,,73436,Rockhound - Connell 345 kV Double-Circuit Line,ONCOR,46592
+Wilmer,Dallas,345.0,1200.0,1140.0,Planned,,78357,Wilmer 345/138 kV Switch,ONCOR,46083
+Mulberry Creek,Jones,345.0,900.0,855.0,Under Construction,upgrade/expansion,48816,Mulberry Creek: Rebuild 345 kV station,AEP TNC,45833.041666666664
+Lytton 9074,Caldwell,345.0,762.0,723.9,Planned,upgrade/expansion,86240,AEN_REPLACE_LYTTON__345kV_LYAT1_and_LYAT2_AUTOS_WITH__New_672_MVAs,AEN,46905
+Long Draw 345 kV,Borden,345.0,706.0,670.6999999999999,Planned,upgrade/expansion,90964,Tier 3 project to add second autotransformer at Long Draw,WETT,46112
+Muscovy,Williamson,345.0,700.0,665.0,Planned,,99239A,Establish Muscovy 345/138 kV Switch,ONCOR,47102.000011574077
+Bergheim_Autotransformer_Upgrade,Comal,345.0,672.0,638.4,Planned,upgrade/expansion,91392,Bergheim_Autotransformer_Upgrade,LCRATSC,46752
+Dunham,Denton,345.0,600.0,570.0,Planned,,92778,Dunham 345-138 kV Switch and Dunham - Burger Lake 138 kV Line Section,ONCOR,46522
+Elkton,Smith,345.0,600.0,570.0,Conceptual,upgrade/expansion,17TPIT0031,Elkton 345/138 kV autotransformer,ONCOR,48349
+Forney,Kaufman,345.0,600.0,570.0,Planned,upgrade/expansion,5526,Three Creek 345/138 kV Switch (fka Forney),ONCOR,46522
+Gunter,Collin,345.0,600.0,570.0,Planned,,78363,Gunter 345/138 kV Switch,ONCOR,46006
+Hill Country Auto #4 will be replaced Summer 2027 to a 10% impedance auto.,Bexar,345.0,600.0,570.0,Planned,upgrade/expansion,100257,Hill Country Auto #4 will be replaced Summer 2027 to a 10% impedance auto.,CPS,46521
+Salado,Bell,345.0,600.0,570.0,Planned,,87707,Salado 345/138 kV Autotransformer #1 and #2,ONCOR,46522
+Teal,Williamson,345.0,600.0,570.0,In-Service,,69552B,Teal 345/138 kV Switch connected to LCRA POI (Limmer),ONCOR,45792
+Teal,Williamson,345.0,600.0,570.0,In-Service,,69552C,Teal 345/138 kV Switch connected to LCRA POI (Limmer),ONCOR,45889
+Temple,Bell,345.0,600.0,570.0,Planned,upgrade/expansion,76660,Rebuild Temple Switch and install auto #2,ONCOR,46371
+Voss Lake,Milam,345.0,600.0,570.0,Planned,,76654,Establish Voss Lake 345/138 kV Switch,ONCOR,46736
+Walleye Creek,Milam,345.0,600.0,570.0,Planned,,76650,Establish Walleye Creek 345/138 kV Switch,ONCOR,46371
+Watermill,Dallas,345.0,600.0,570.0,Planned,upgrade/expansion,71980,Watermill 345 kV Switch,ONCOR,45792
+Prong Moss,Howard,138.0,600.0,570.0,Planned,upgrade/expansion,98873,Prong Moss 345-138 kV auto-transformers and 138 kV Switch,ONCOR,46522
+Cedar Bayou,Chambers,345.0,200.0,190.0,Planned,upgrade/expansion,99274A,Cedar Bayou RPG - Substation Upgrades (25RPG014),CNP,46904
+Jeanetta,Harris,345.0,200.0,190.0,In-Service,upgrade/expansion,78490A,Jeanetta Auto Upgrades,CNP,45961
+Jeanetta,Harris,345.0,200.0,190.0,In-Service,upgrade/expansion,78490B,Jeanetta Auto Upgrades,CNP,45961
+Pancake,Coryell,138.0,200.0,190.0,Planned,,99639,BEPC_TPIT_HAMILTONGTC_PancakeSyrup,BEPC,47192
+BRYN_Standard_PMCR_Dansby_Rebuild_fix,Brazos,69.0,200.0,190.0,Planned,upgrade/expansion,70307,BRYN_Standard_PMCR_Dansby_Rebuild_fix,BRYN,46539
+Oaks,,138.0,150.0,142.5,Planned,upgrade/expansion,81229,Upgrade Oaks Auto,STEC,46447
+Ballinger,Runnels,138.0,130.0,123.5,Planned,upgrade/expansion,48818,Ballinger: Rebuild 138 kV Station,AEP TNC,46599.041666666664
+Firerock,Coleman,138.0,130.0,123.5,Planned,,90020,Firerock: Install New 138/69 kV Autotransformer,AEP TNC,46538
+Kinnison,Crane,138.0,130.0,123.5,Under Construction,upgrade/expansion,50845,Kinnison: Expand 138 kV station,AEP TNC,46030
+Jacksonville 69 kV Switch,Cherokee,69.0,125.0,118.75,Planned,upgrade/expansion,99610,Upgrade Jacksonville Switch 138/69 kV Auto,ONCOR,46522
+Hillsboro 138 kV Switch,Hill,138.0,104.0,98.8,Planned,,100599,Establish Hillsboro Switch 138/69 kV Auto #2,ONCOR,47102
+Perry,Limestone,138.0,100.0,95.0,Under Construction,,91496,,BEPC,46646
+Perry,Falls,69.0,100.0,95.0,Planned,,91494,,BEPC,45931
+Cedar Hill,Coke,138.0,90.0,85.5,Planned,,98556,Cedar Hill to Sterling City: Convert to 138 kV,AEP TNC,47452
+Fort Stockton Plant,Pecos,138.0,90.0,85.5,Planned,upgrade/expansion,80907,Fort Stockton Plant: Rebuild 138/69 kV Station,AEP TNC,46721
+Buddy Owens,Hidalgo,138.0,80.0,76.0,Conceptual,,73423,Buddy Owens: Build new 138 kV Substation,AEP TCC,46721
+Hawkins,Cooke,69.0,80.0,76.0,Planned,,1275,Hawkins to Gainesville,BEPC,46142
+Temple Switch,Bell,138.0,75.0,71.25,Planned,,87367,,BEPC,46780
+HILLTOP LAKES,Leon,138.0,60.0,57.0,Planned,,80342,,BEPC,46758
+Shepley,Victoria,138.0,50.0,47.5,Under Construction,,69489,Shepley: Construct New Distribution Station,AEP TCC,46142
+Jaguar,Victoria,138.0,40.0,38.0,Under Construction,,69473,Jaguar: Construct New Distribution Station,AEP TCC,46173
+Lion,Hidalgo,138.0,40.0,38.0,Planned,,45397,Lion: 138 kV Station & Transmission Line,AEP TCC,46721
+Trumbull,Ellis,69.0,40.0,38.0,Planned,upgrade/expansion,78167,Add 2nd autotransformer at Trumbull,BEPC,45680
+438,Johnson,138.0,36.0,34.199999999999996,Planned,,102634,BEPC_TPIT10264_Egan_HappyHill_Improvement,BEPC,46846

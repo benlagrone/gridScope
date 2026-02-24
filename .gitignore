@@ -1,0 +1,8 @@
+venv
+venv/
+.pycache_tmp
+.pycache_tmp/
+.pycache
+.pycache/
+real_data/tx_houston/floodplain_fema_houston1h.geojson
+real_data/tx_houston/floodplain_fema_iah10mi.geojson

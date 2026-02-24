@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "line_id": "TX-230-1",
+        "voltage": 230
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-97.0020, 32.0005],
+          [-96.9980, 32.0005]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "line_id": "TX-069-1",
+        "voltage": 69
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-97.0500, 32.0503],
+          [-97.0480, 32.0503]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "parcel_id": "P-1001",
+        "owner_name": "Acme Holdings",
+        "acreage": 22,
+        "zoning": "Industrial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-97.0008, 32.0002],
+          [-97.0002, 32.0002],
+          [-97.0002, 32.0008],
+          [-97.0008, 32.0008],
+          [-97.0008, 32.0002]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "parcel_id": "P-1002",
+        "owner_name": "North Ridge LLC",
+        "acreage": 18,
+        "zoning": "Industrial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-97.0500, 32.0500],
+          [-97.0494, 32.0500],
+          [-97.0494, 32.0506],
+          [-97.0500, 32.0506],
+          [-97.0500, 32.0500]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "parcel_id": "P-1003",
+        "owner_name": "Lakeside Partners",
+        "acreage": 25,
+        "zoning": "Industrial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-97.0016, 32.0000],
+          [-97.0010, 32.0000],
+          [-97.0010, 32.0006],
+          [-97.0016, 32.0006],
+          [-97.0016, 32.0000]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "parcel_id": "P-1004",
+        "owner_name": "Elm Street Properties",
+        "acreage": 20,
+        "zoning": "Residential"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-97.0000, 32.0010],
+          [-96.9994, 32.0010],
+          [-96.9994, 32.0016],
+          [-97.0000, 32.0016],
+          [-97.0000, 32.0010]
+        ]]
+      }
+    }
+  ]
+}

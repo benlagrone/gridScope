@@ -1,0 +1,2 @@
+parcel_id,owner_name,acreage,zoning,distance_transmission_m,distance_fiber_m,within_water_district,floodplain_overlap_pct,score,run_timestamp
+P-1001,Acme Holdings,22.0,Industrial,6.442144513130188e-05,55.65974539704621,True,0.0,100,2026-02-17 03:54:06.267665

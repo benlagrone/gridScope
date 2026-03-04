@@ -165,6 +165,40 @@ The UI lets you:
 - Explore top-ranked parcels on a map
 - Inspect run history from the configured database
 
+### Drawer Persistence via Google Sheets (No App DB Changes)
+
+The parcel drawer can store operator fields (status, priority, follow-up date, next action, contact values, notes) by `parcel_id` in Google Sheets.
+
+Set:
+
+```bash
+export UI_GOOGLE_SHEETS_SPREADSHEET_ID="your_spreadsheet_id"
+export UI_GOOGLE_SHEETS_WORKSHEET="parcel_drawer"                 # optional
+export UI_GOOGLE_SHEETS_SERVICE_ACCOUNT_FILE="/abs/path/key.json" # or UI_GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON
+```
+
+Optional guardrails:
+
+```bash
+export UI_GOOGLE_SHEETS_STRICT_SCHEMA=true       # default true; blocks writes if header changes
+export UI_GOOGLE_SHEETS_PROTECT_HEADER=true      # default true; adds protected range on header row
+export UI_GOOGLE_SHEETS_PROTECT_WARNING_ONLY=false
+export UI_GOOGLE_SHEETS_PROTECTED_EDITOR_EMAILS="you@company.com"
+```
+
+Notes:
+
+- Share the spreadsheet with the service account email from your credentials JSON.
+- The app auto-creates the worksheet/header if missing.
+- If someone changes header columns, strict schema mode will block writes until restored.
+
+MoltBot remote defaults (optional):
+
+```bash
+export UI_MOLTBOT_API_URL="http://89.117.151.145:18889"
+export UI_MOLTBOT_SHARED_SECRET="your-shared-secret"
+```
+
 ## Container Deployment
 
 Build image:

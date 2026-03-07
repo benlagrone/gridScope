@@ -23,6 +23,11 @@ from .filters import (
 from .ingest import load_layers
 from .logging_utils import setup_logging
 from .mw_inference import infer_mw_banding
+from .owner_classification import (
+    classify_owner_series,
+    normalize_owner_name,
+    owner_is_corporate_series,
+)
 from .power_intelligence import (
     attach_substation_upgrades,
     compute_regional_pending_mw,
@@ -144,6 +149,7 @@ def run_pipeline_with_config(config: AppConfig, logger: Any) -> PipelineResult:
     parcels_raw = layers["parcels"]
     if parcels_raw is None:
         raise ValueError("Parcel layer is required.")
+    parcels_raw = _ensure_owner_columns(parcels_raw, config, frame_label="Raw parcels")
 
     water_layer = _filter_water_layer_for_utility(config, layers["water"], logger)
     floodplain_100 = select_hundred_year_floodplain(
@@ -153,11 +159,13 @@ def run_pipeline_with_config(config: AppConfig, logger: Any) -> PipelineResult:
     )
 
     parcels_filtered = filter_parcels(parcels_raw, floodplain_100, config.thresholds)
+    parcels_filtered = _ensure_owner_columns(parcels_filtered, config, frame_label="Filtered parcels")
     logger.info(
         "Parcels after acreage/zoning/floodplain/contiguity filters: %d of %d",
         len(parcels_filtered),
         len(parcels_raw),
     )
+    parcels_filtered = _exclude_owner_types(parcels_filtered, config, logger)
 
     transmission_filtered = filter_transmission_lines(
         layers["transmission"],
@@ -355,6 +363,7 @@ def run_pipeline_with_config(config: AppConfig, logger: Any) -> PipelineResult:
         current_year=datetime.now(timezone.utc).year,
     )
     scored = infer_mw_banding(scored)
+    scored = _ensure_owner_columns(scored, config, frame_label="Scored frame")
     ranked = scored.sort_values("score", ascending=False).reset_index(drop=True)
 
     run_timestamp = datetime.now(timezone.utc)
@@ -795,9 +804,13 @@ def _write_outputs(
     new_path = output_dir / config.output.new_filename
     dropped_path = output_dir / config.output.dropped_filename
 
-    ranked.sort_values("score", ascending=False).to_csv(ranked_path, index=False)
-    new_df.sort_values("score", ascending=False).to_csv(new_path, index=False)
-    dropped_df.sort_values("score", ascending=False).to_csv(dropped_path, index=False)
+    ranked_output = _ensure_owner_columns(ranked, config, frame_label="Ranked output")
+    new_output = _ensure_owner_columns(new_df, config, frame_label="New output")
+    dropped_output = _ensure_owner_columns(dropped_df, config, frame_label="Dropped output")
+
+    ranked_output.sort_values("score", ascending=False).to_csv(ranked_path, index=False)
+    new_output.sort_values("score", ascending=False).to_csv(new_path, index=False)
+    dropped_output.sort_values("score", ascending=False).to_csv(dropped_path, index=False)
 
     return {
         "ranked": str(ranked_path),
@@ -843,3 +856,148 @@ def _write_capacity_enrichment(
     except Exception as exc:  # noqa: BLE001
         logger.warning("Unable to generate utility capacity enrichment CSV: %s", exc)
         return None
+
+
+def _exclude_owner_types(
+    df: pd.DataFrame,
+    config: AppConfig,
+    logger: Any,
+) -> pd.DataFrame:
+    excluded_owner_types = [
+        str(value).strip().upper()
+        for value in config.filters.exclude_owner_types
+        if str(value).strip()
+    ]
+    if not excluded_owner_types:
+        return df
+    if "owner_type" not in df.columns:
+        logger.warning("owner_type column missing; owner exclusion filter skipped.")
+        return df
+
+    before_count = len(df)
+    filtered = df.loc[
+        ~df["owner_type"].fillna("").astype(str).str.upper().isin(excluded_owner_types)
+    ].copy()
+    removed_count = before_count - len(filtered)
+    logger.info(
+        "Parcels after owner-type exclusions (%s): %d of %d (removed %d)",
+        ", ".join(excluded_owner_types),
+        len(filtered),
+        before_count,
+        removed_count,
+    )
+    return filtered
+
+
+def _ensure_owner_columns(
+    df: pd.DataFrame,
+    config: AppConfig,
+    *,
+    frame_label: str,
+) -> pd.DataFrame:
+    parcel_field = str(config.layers.parcels.parcel_id_field or "").strip()
+    parcel_candidates = ["parcel_id"]
+    if parcel_field:
+        parcel_candidates.append(parcel_field)
+    parcel_candidates.extend(["PARCEL_ID", "Parcel_ID", "parcelid", "Prop_ID", "HCAD_NUM"])
+    parcel_candidates = list(dict.fromkeys(parcel_candidates))
+
+    owner_field = str(config.layers.parcels.owner_name_field or "").strip()
+    owner_candidates = ["owner_name"]
+    if owner_field:
+        owner_candidates.append(owner_field)
+    owner_candidates.extend(["OWNER_NAME", "owner"])
+    owner_candidates = list(dict.fromkeys(owner_candidates))
+
+    parcel_available = [candidate for candidate in parcel_candidates if candidate in df.columns]
+    owner_available = [candidate for candidate in owner_candidates if candidate in df.columns]
+    if not parcel_available:
+        raise RuntimeError(
+            f"{frame_label} missing parcel field. Expected one of: {parcel_candidates}"
+        )
+    if not owner_available:
+        raise RuntimeError(
+            f"{frame_label} missing owner field. Expected one of: {owner_candidates}"
+        )
+
+    out = df.copy()
+    parcel_values = pd.Series(pd.NA, index=out.index, dtype="string")
+    for parcel_col in parcel_available:
+        candidate = (
+            out[parcel_col]
+            .fillna("")
+            .astype(str)
+            .str.strip()
+            .replace("", pd.NA)
+            .astype("string")
+        )
+        parcel_values = parcel_values.combine_first(candidate)
+    parcel_values = parcel_values.fillna("").astype(str)
+    out["parcel_id"] = parcel_values
+    if parcel_field and parcel_field != "parcel_id":
+        out[parcel_field] = parcel_values
+
+    owner_values = pd.Series(pd.NA, index=out.index, dtype="string")
+    for owner_col in owner_available:
+        candidate = (
+            out[owner_col]
+            .fillna("")
+            .astype(str)
+            .str.strip()
+            .replace("", pd.NA)
+            .astype("string")
+        )
+        owner_values = owner_values.combine_first(candidate)
+    owner_values = owner_values.fillna("").astype(str)
+    out["owner_name"] = owner_values
+    if owner_field and owner_field != "owner_name":
+        out[owner_field] = owner_values
+    if owner_field.upper() == "OWNER_NAME" or "OWNER_NAME" in out.columns:
+        out["OWNER_NAME"] = owner_values
+
+    inferred_mw = (
+        out.get("inferred_mw_band", pd.Series("", index=out.index))
+        .fillna("")
+        .astype(str)
+        .str.strip()
+        .str.upper()
+    )
+    existing_mw = (
+        out.get("mw_likelihood", pd.Series(pd.NA, index=out.index))
+        .replace("", pd.NA)
+        .astype("string")
+    )
+    out["mw_likelihood"] = (
+        existing_mw.combine_first(inferred_mw.astype("string"))
+        .fillna("")
+        .astype(str)
+        .str.strip()
+        .str.upper()
+    )
+    existing_area = pd.to_numeric(
+        out.get("GIS_AREA", pd.Series(np.nan, index=out.index)),
+        errors="coerce",
+    )
+    acreage_area = pd.to_numeric(
+        out.get("acreage", pd.Series(np.nan, index=out.index)),
+        errors="coerce",
+    )
+    out["GIS_AREA"] = existing_area.combine_first(acreage_area)
+
+    out["owner_normalized"] = owner_values.map(normalize_owner_name)
+    out["owner_type"] = classify_owner_series(owner_values)
+    out["owner_is_corporate"] = owner_is_corporate_series(out["owner_normalized"])
+
+    if owner_field and owner_field not in out.columns:
+        raise RuntimeError(
+            f"{frame_label} missing configured owner field '{owner_field}' after normalization."
+        )
+    if parcel_field and parcel_field not in out.columns:
+        raise RuntimeError(
+            f"{frame_label} missing configured parcel field '{parcel_field}' after normalization."
+        )
+    if "parcel_id" not in out.columns:
+        raise RuntimeError(f"{frame_label} missing canonical parcel_id column.")
+    if "owner_name" not in out.columns:
+        raise RuntimeError(f"{frame_label} missing canonical owner_name column.")
+    return out

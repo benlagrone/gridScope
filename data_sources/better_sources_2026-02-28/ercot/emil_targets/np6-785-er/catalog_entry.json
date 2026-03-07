@@ -1,0 +1,97 @@
+{
+  "audience_o": {
+    "item": {
+      "key": "Public"
+    }
+  },
+  "reportTypeId_i": "13061",
+  "emilId_s": "np6-785-er",
+  "topics_o": {
+    "item": [
+      {
+        "topics_s": "Settlements"
+      },
+      {
+        "topics_s": "Market Prices"
+      }
+    ]
+  },
+  "lastUpdatedDate_dt": "2026-02-09T20:24:44.965Z",
+  "market_s": "Nodal",
+  "productDescription_s": "Historical RTM Settlement Point Prices (SPPs) for each of the Hubs and Load Zones.",
+  "channel_o": {
+    "item": [
+      {
+        "value_smv": "Public"
+      },
+      {
+        "value_smv": "EWS"
+      }
+    ]
+  },
+  "productName_s": "Historical RTM Load Zone and Hub Prices",
+  "postingType_s": "Report",
+  "misLinks_o": {
+    "item": {
+      "component": {
+        "createdDate_dt": "2026-02-09T20:07:10.459Z",
+        "type_s": "ICE Data Product",
+        "subCategories_o": {
+          "item": {
+            "subCategory_s": "RTM Prices"
+          },
+          "item-list": "true"
+        },
+        "lastModifiedDate": "2026-02-09T20:07:10.459Z",
+        "url_s": "13061",
+        "internal-name": "Historical RTM Load Zone and Hub Prices",
+        "genre_s": "Markets",
+        "objectGroupId": "4755",
+        "dataClassification_s": "Public",
+        "eMILID_o": {
+          "item": {
+            "include": "/site/data/data-products/np6-785-er.xml",
+            "datasource": "dataproducts",
+            "value": "Historical RTM Load Zone and Hub Prices",
+            "disableFlattening": "false",
+            "key": "/site/data/data-products/np6-785-er.xml"
+          },
+          "item-list": "true"
+        },
+        "createdDate": "2026-02-09T20:07:10.459Z",
+        "lastModifiedDate_dt": "2026-02-09T20:07:10.459Z",
+        "category_s": "Real-Time Market",
+        "merge-strategy": "inherit-levels",
+        "content-type": "/component/mis-link",
+        "display-template": "/templates/web/components/mis-link.ftl",
+        "file-name": "9c19b446-cb77-4de4-a3aa-40daf2c28d80.xml",
+        "objectId": "9c19b446-cb77-4de4-a3aa-40daf2c28d80"
+      }
+    }
+  },
+  "securityClassification_s": "Public",
+  "generationFrequency_o": {
+    "item": {
+      "value_smv": "Chron - Weekly"
+    }
+  },
+  "fileType_o": {
+    "item": [
+      {
+        "value_smv": "zip"
+      },
+      {
+        "value_smv": "xlsx"
+      }
+    ]
+  },
+  "traceability_o": {
+    "item": {
+      "component": {
+        "description_s": "NP6.3.2(2)"
+      }
+    }
+  },
+  "status_s": "Active",
+  "firstRunDate_dt": "2011-09-30T05:00:00.000Z"
+}

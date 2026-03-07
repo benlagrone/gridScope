@@ -79,6 +79,7 @@ Set:
 - Thresholds
 - Utility territory name (optional)
 - State filter settings (optional)
+- Owner-type exclusions (optional): `filters.exclude_owner_types`
 - Database URL
 - Output directory/file names
 - Schedule cron/timezone
@@ -298,6 +299,7 @@ The included `docker-compose.yml` mounts:
 For production deployment on Google Cloud Run with Google Workspace access control, see:
 
 - `docs/deployment_runbook_gcp_cloud_run.md`
+- `docs/portal_integrations_agent_tx.md` (Texas utility/zoning/water/fiber portal reference + agent automation workflow)
 
 ## API Endpoints
 

@@ -1,0 +1,76 @@
+2026-03-03 17:40:18,207 DEBUG    root            Loaded Command Group: ['gcloud', 'services']
+2026-03-03 17:40:18,211 DEBUG    root            Loaded Command Group: ['gcloud', 'services', 'enable']
+2026-03-03 17:40:18,212 DEBUG    root            Running [gcloud.services.enable] with arguments: [SERVICE:5: "['run.googleapis.com', 'cloudbuild.googleapis.com', 'artifactregistry.googleapis.com', 'cloudscheduler.googleapis.com', 'storage.googleapis.com']"]
+2026-03-03 17:40:18,213 DEBUG    root            On GCE from disk cache: False
+2026-03-03 17:40:18,213 DEBUG    root            On GCE from memory cache: False
+2026-03-03 17:40:18,214 DEBUG    root            (gcloud.services.enable) You do not currently have an active account selected.
+Please run:
+
+  $ gcloud auth login
+
+to obtain new credentials.
+
+If you have already logged in with a different account, run:
+
+  $ gcloud config set account ACCOUNT
+
+to select an already authenticated account to use.
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/calliope/cli.py", line 944, in Execute
+    resources = calliope_command.Run(cli=self, args=args)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/calliope/backend.py", line 960, in Run
+    resources = command_instance.Run(args)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/surface/services/enable.py", line 235, in Run
+    op = serviceusage.BatchEnableApiCall(project, args.service)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/api_lib/services/serviceusage.py", line 1497, in BatchEnableApiCall
+    client = _GetClientInstance()
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/api_lib/services/serviceusage.py", line 2228, in _GetClientInstance
+    http_client = transports.GetApitoolsTransport(
+        response_encoding=transport.ENCODING,
+        enable_resource_quota=enable_resource_quota)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/credentials/transports.py", line 73, in GetApitoolsTransport
+    session = requests.GetSession(
+        timeout=timeout,
+    ...<4 lines>...
+        redact_request_body_reason=redact_request_body_reason,
+    )
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/credentials/requests.py", line 84, in GetSession
+    credentials = store.LoadIfEnabled(
+        allow_account_impersonation
+    )
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/credentials/store.py", line 604, in LoadIfEnabled
+    return Load(
+        allow_account_impersonation=allow_account_impersonation)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/credentials/store.py", line 828, in Load
+    cred = _Load(
+        account,
+    ...<2 lines>...
+        cache_only_rapt=cache_only_rapt,
+    )
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/credentials/store.py", line 964, in _Load
+    raise creds_exceptions.NoActiveAccountException(
+        named_configs.ActiveConfig(False).file_path)
+googlecloudsdk.core.credentials.exceptions.NoActiveAccountException: You do not currently have an active account selected.
+Please run:
+
+  $ gcloud auth login
+
+to obtain new credentials.
+
+If you have already logged in with a different account, run:
+
+  $ gcloud config set account ACCOUNT
+
+to select an already authenticated account to use.
+2026-03-03 17:40:18,217 ERROR    root            (gcloud.services.enable) You do not currently have an active account selected.
+Please run:
+
+  $ gcloud auth login
+
+to obtain new credentials.
+
+If you have already logged in with a different account, run:
+
+  $ gcloud config set account ACCOUNT
+
+to select an already authenticated account to use.

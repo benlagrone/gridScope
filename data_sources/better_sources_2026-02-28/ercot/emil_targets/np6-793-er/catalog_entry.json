@@ -1,0 +1,96 @@
+{
+  "audience_o": {
+    "item": {
+      "key": "Public"
+    }
+  },
+  "reportTypeId_i": "13240",
+  "emilId_s": "np6-793-er",
+  "topics_o": {
+    "item": {
+      "topics_s": "Real-Time Reserves"
+    }
+  },
+  "lastUpdatedDate_dt": "2026-02-25T21:52:26.531Z",
+  "dataPortalUrl_s": "https://data.ercot.com/data-product-details/np6-793-er",
+  "market_s": "Nodal",
+  "dataPortalText_s": "Search History Data",
+  "productDescription_s": "This report updates every week for the previous week and shows historical Real-Time On-Line Reliability Deployment Price Adders for energy and each ancillary service type for each 15-minute Settlement Interval of the previous week. Previously named: Historical Real-Time ORDC and Reliability Deployment Prices for 15-minute Settlement Interval.",
+  "dataPortalIcon_s": "fas fa-external-link",
+  "channel_o": {
+    "item": [
+      {
+        "value_smv": "Public"
+      },
+      {
+        "value_smv": "EWS"
+      }
+    ]
+  },
+  "productName_s": "Historical Real-Time Price Adders for 15-Minute Settlement Interval",
+  "postingType_s": "Report",
+  "misLinks_o": {
+    "item": {
+      "component": {
+        "createdDate_dt": "2026-02-09T20:07:17.060Z",
+        "type_s": "ICE Data Product",
+        "subCategories_o": {
+          "item": {
+            "subCategory_s": "Scarcity Pricing"
+          },
+          "item-list": "true"
+        },
+        "lastModifiedDate": "2026-02-09T20:07:17.060Z",
+        "url_s": "13240",
+        "internal-name": "Historical Real-Time Price Adders for 15-Minute Settlement Interval",
+        "genre_s": "Markets",
+        "objectGroupId": "4755",
+        "dataClassification_s": "Public",
+        "eMILID_o": {
+          "item": {
+            "include": "/site/data/data-products/np6-793-er.xml",
+            "datasource": "dataproducts",
+            "value": "Historical Real-Time Price Adders for 15-Minute Settlement Interval",
+            "disableFlattening": "false",
+            "key": "/site/data/data-products/np6-793-er.xml"
+          },
+          "item-list": "true"
+        },
+        "createdDate": "2026-02-09T20:07:17.060Z",
+        "lastModifiedDate_dt": "2026-02-09T20:07:17.060Z",
+        "category_s": "Real-Time Market",
+        "merge-strategy": "inherit-levels",
+        "content-type": "/component/mis-link",
+        "display-template": "/templates/web/components/mis-link.ftl",
+        "file-name": "842012ec-bd9b-4d7b-8b2d-52426c869cff.xml",
+        "objectId": "842012ec-bd9b-4d7b-8b2d-52426c869cff"
+      }
+    }
+  },
+  "securityClassification_s": "Public",
+  "generationFrequency_o": {
+    "item": {
+      "value_smv": "Chron - Weekly"
+    }
+  },
+  "fileType_o": {
+    "item": [
+      {
+        "value_smv": "zip"
+      },
+      {
+        "value_smv": "xlsx"
+      }
+    ]
+  },
+  "showDataPortalLink_b": "true",
+  "traceability_o": {
+    "item": {
+      "component": {
+        "description_s": "NP6.3.2(2)"
+      }
+    }
+  },
+  "status_s": "Active",
+  "firstRunDate_dt": "2014-08-02T05:00:00.000Z"
+}

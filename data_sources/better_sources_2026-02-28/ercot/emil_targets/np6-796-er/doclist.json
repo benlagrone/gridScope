@@ -1,0 +1,42 @@
+{
+  "ListDocsByRptTypeRes": {
+    "DocumentList": [
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "493462",
+          "Extension": "zip",
+          "ReportTypeID": "25570",
+          "Prefix": "rpt",
+          "FriendlyName": "HIST_15Min_RTM_MCPC_2026",
+          "ConstructedName": "rpt.00025570.0000000000000000.20260222.100059326.HIST_15Min_RTM_MCPC_2026.zip",
+          "DocID": "1196422164",
+          "PublishDate": "2026-02-22T10:00:59-06:00",
+          "ReportName": "Historical RTM Clearing Prices for Capacity by 15-Minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "372301",
+          "Extension": "zip",
+          "ReportTypeID": "25570",
+          "Prefix": "rpt",
+          "FriendlyName": "HIST_15Min_RTM_MCPC_2025",
+          "ConstructedName": "rpt.00025570.0000000000000000.20260108.185615444.HIST_15Min_RTM_MCPC_2025.zip",
+          "DocID": "1180319781",
+          "PublishDate": "2026-01-08T18:56:14-06:00",
+          "ReportName": "Historical RTM Clearing Prices for Capacity by 15-Minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      }
+    ]
+  }
+}

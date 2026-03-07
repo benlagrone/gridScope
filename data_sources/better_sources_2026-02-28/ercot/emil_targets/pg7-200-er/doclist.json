@@ -1,0 +1,2832 @@
+{
+  "ListDocsByRptTypeRes": {
+    "DocumentList": [
+      {
+        "Document": {
+          "ExpiredDate": "2033-02-03T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "481492",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_January_2026",
+          "ConstructedName": "RPT.00015933.0000000000000000.20260205.084019409.Co-located_Battery_Identification_Report_January_2026.xlsx",
+          "DocID": "1190261627",
+          "PublishDate": "2026-02-05T08:40:18-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2033-01-31T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "685981",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_January2026",
+          "ConstructedName": "RPT.00015933.0000000000000000.20260202.150301327.GIS_Report_January2026.xlsx",
+          "DocID": "1189272131",
+          "PublishDate": "2026-02-02T15:03:00-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2033-01-20T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "484590",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_December_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20260122.184203454.Co-located_Battery_Identification_Report_December_2025.xlsx",
+          "DocID": "1185368820",
+          "PublishDate": "2026-01-22T18:42:01-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2033-01-10T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "484590",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_December_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20260112.081611461.Co-located_Battery_Identification_Report_December_2025.xlsx",
+          "DocID": "1181582308",
+          "PublishDate": "2026-01-12T08:16:10-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-12-31T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "682522",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_December2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20260102.182044606.GIS_Report_December2025.xlsx",
+          "DocID": "1178164114",
+          "PublishDate": "2026-01-02T18:20:43-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-12-06T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "487433",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_November_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20251208.100848523.Co-located_Battery_Identification_Report_November_2025.xlsx",
+          "DocID": "1169077045",
+          "PublishDate": "2025-12-08T10:08:47-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-11-29T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "682728",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_November2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20251201.161210663.GIS_Report_November2025.xlsx",
+          "DocID": "1166799697",
+          "PublishDate": "2025-12-01T16:12:09-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-11-03T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "470200",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_October_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20251105.091319105.Co-located_Battery_Identification_Report_October_2025.xlsx",
+          "DocID": "1157443626",
+          "PublishDate": "2025-11-05T09:13:18-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-11-01T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "684316",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_October2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20251103.151054765.GIS_Report_October2025.xlsx",
+          "DocID": "1156887386",
+          "PublishDate": "2025-11-03T15:10:53-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-10-06T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "501356",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_September_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20251008.162811776.Co-located_Battery_Identification_Report_September_2025.xlsx",
+          "DocID": "1148443293",
+          "PublishDate": "2025-10-08T16:28:10-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-09-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "688875",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_September2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20251002.082022453.GIS_Report_September2025.xlsx",
+          "DocID": "1146226595",
+          "PublishDate": "2025-10-02T08:20:21-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-09-06T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "491310",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_August_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250908.081821406.Co-located_Battery_Identification_Report_August_2025.xlsx",
+          "DocID": "1138328025",
+          "PublishDate": "2025-09-08T08:18:20-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-08-31T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "689394",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_August2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250902.142336036.GIS_Report_August2025.xlsx",
+          "DocID": "1136401921",
+          "PublishDate": "2025-09-02T14:23:34-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-08-05T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "490660",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_July_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250807.081518741.Co-located_Battery_Identification_Report_July_2025.xlsx",
+          "DocID": "1128091876",
+          "PublishDate": "2025-08-07T08:15:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-07-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "693305",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_July2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250801.153438807.GIS_Report_July2025.xlsx",
+          "DocID": "1126336392",
+          "PublishDate": "2025-08-01T15:34:37-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-07-12T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "491058",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_June_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250714.171144158.Co-located_Battery_Identification_Report_June_2025.xlsx",
+          "DocID": "1120859162",
+          "PublishDate": "2025-07-14T17:11:43-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-06-29T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "689802",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_June2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250701.154153745.GIS_Report_June2025.xlsx",
+          "DocID": "1116944730",
+          "PublishDate": "2025-07-01T15:41:52-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-06-04T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "474826",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_May_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250606.163102670.Co-located_Battery_Identification_Report_May_2025.xlsx",
+          "DocID": "1109637784",
+          "PublishDate": "2025-06-06T16:31:01-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-05-31T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "687161",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_May2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250602.154340473.GIS_Report_May2025.xlsx",
+          "DocID": "1108440374",
+          "PublishDate": "2025-06-02T15:43:39-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-05-04T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "619052",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_April_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250506.084433287.Co-located_Battery_Identification_Report_April_2025.xlsx",
+          "DocID": "1100455395",
+          "PublishDate": "2025-05-06T08:44:32-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-04-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "686110",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_April2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250502.142109617.GIS_Report_April2025.xlsx",
+          "DocID": "1099382153",
+          "PublishDate": "2025-05-02T14:21:08-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-04-07T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "635341",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_March_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250409.154549230.Co-located_Battery_Identification_Report_March_2025.xlsx",
+          "DocID": "1092857414",
+          "PublishDate": "2025-04-09T15:45:47-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-03-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "676491",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_March2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250401.155015010.GIS_Report_March2025.xlsx",
+          "DocID": "1090603400",
+          "PublishDate": "2025-04-01T15:50:13-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-03-04T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "615965",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_February_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250306.082751572.Co-located_Battery_Identification_Report_February_2025.xlsx",
+          "DocID": "1083273975",
+          "PublishDate": "2025-03-06T08:27:50-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-03-01T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "670162",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_February2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250303.162032467.GIS_Report_February2025.xlsx",
+          "DocID": "1082533066",
+          "PublishDate": "2025-03-03T16:20:31-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-02-10T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "615082",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_January_2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250211.143728126.Co-located_Battery_Identification_Report_January_2025.xlsx",
+          "DocID": "1076930114",
+          "PublishDate": "2025-02-11T14:37:27-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-02-02T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "662497",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_January2025",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250203.152423155.GIS_Report_January2025.xlsx",
+          "DocID": "1074695716",
+          "PublishDate": "2025-02-03T15:24:22-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-01-05T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "605769",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_December_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250106.153702311.Co-located_Battery_Identification_Report_December_2024.xlsx",
+          "DocID": "1066914003",
+          "PublishDate": "2025-01-06T15:37:01-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2032-01-01T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "658296",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_December2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20250102.162434231.GIS_Report_December2024.xlsx",
+          "DocID": "1065839128",
+          "PublishDate": "2025-01-02T16:24:33-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-12-04T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "607344",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_November_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20241205.155159356.Co-located_Battery_Identification_Report_November_2024.xlsx",
+          "DocID": "1058161853",
+          "PublishDate": "2024-12-05T15:51:58-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-12-01T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "650004",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_November2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20241202.111814411.GIS_Report_November2024.xlsx",
+          "DocID": "1057263687",
+          "PublishDate": "2024-12-02T11:18:13-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-11-06T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "602551",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_October_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20241107.101545689.Co-located_Battery_Identification_Report_October_2024.xlsx",
+          "DocID": "1050500874",
+          "PublishDate": "2024-11-07T10:15:44-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-10-31T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "643275",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_October2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20241101.143132516.GIS_Report_October2024.xlsx",
+          "DocID": "1048921406",
+          "PublishDate": "2024-11-01T14:31:31-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-10-08T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "775157",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_September_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20241009.084717162.Co-located_Battery_Identification_Report_September_2024.xlsx",
+          "DocID": "1042698471",
+          "PublishDate": "2024-10-09T08:47:16-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-09-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "640868",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_September2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20241001.153955135.GIS_Report_September2024.xlsx",
+          "DocID": "1040637725",
+          "PublishDate": "2024-10-01T15:39:54-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-09-05T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "499404",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_August_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240906.155159793.Co-located_Battery_Identification_Report_August_2024.xlsx",
+          "DocID": "1033921379",
+          "PublishDate": "2024-09-06T15:51:58-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-09-02T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "641641",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_August_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240903.150331562.GIS_Report_August_2024.xlsx",
+          "DocID": "1033090660",
+          "PublishDate": "2024-09-03T15:03:30-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-08-09T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "494459",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_July_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240810.080547317.Co-located_Battery_Identification_Report_July_2024.xlsx",
+          "DocID": "1026670664",
+          "PublishDate": "2024-08-10T08:05:46-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-07-31T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "634981",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_July_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240801.160316902.GIS_Report_July_2024.xlsx",
+          "DocID": "1024398397",
+          "PublishDate": "2024-08-01T16:03:15-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-07-09T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "435708",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_June_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240710.132238885.Co-located_Battery_Identification_Report_June_2024.xlsx",
+          "DocID": "1018607859",
+          "PublishDate": "2024-07-10T13:22:37-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-06-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "631119",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_June_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240701.152910365.GIS_Report_June_2024.xlsx",
+          "DocID": "1016266648",
+          "PublishDate": "2024-07-01T15:29:09-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-06-20T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "444467",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_May_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240621.140209396.Co-located_Battery_Identification_Report_May_2024.xlsx",
+          "DocID": "1013643071",
+          "PublishDate": "2024-06-21T14:02:08-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-06-02T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "618836",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_May_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240603.133844667.GIS_Report_May_2024.xlsx",
+          "DocID": "1008947088",
+          "PublishDate": "2024-06-03T13:38:43-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-05-09T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "438280",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_April_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240510.083251314.Co-located_Battery_Identification_Report_April_2024.xlsx",
+          "DocID": "1002678040",
+          "PublishDate": "2024-05-10T08:32:49-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-04-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "618721",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_April_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240501.161916854.GIS_Report_April_2024.xlsx",
+          "DocID": "1000410740",
+          "PublishDate": "2024-05-01T16:19:15-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-04-08T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "430925",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_March_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240409.140304334.Co-located_Battery_Identification_Report_March_2024.xlsx",
+          "DocID": "994749504",
+          "PublishDate": "2024-04-09T14:03:03-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-04-01T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "614434",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_March_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240402.150012720.GIS_Report_March_2024.xlsx",
+          "DocID": "992980337",
+          "PublishDate": "2024-04-02T15:00:11-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-03-11T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "454686",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_February_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240312.103537364.Co-located_Battery_Identification_Report_February_2024.xlsx",
+          "DocID": "987613462",
+          "PublishDate": "2024-03-12T10:35:36-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-02-28T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "609420",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_February_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240301.134218217.GIS_Report_February_2024.xlsx",
+          "DocID": "984866754",
+          "PublishDate": "2024-03-01T13:42:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-02-10T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "452331",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_January_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240212.093944671.Co-located_Battery_Identification_Report_January_2024.xlsx",
+          "DocID": "980322835",
+          "PublishDate": "2024-02-12T09:39:43-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-01-30T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "604755",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_January_2024",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240201.143000986.GIS_Report_January_2024.xlsx",
+          "DocID": "977648492",
+          "PublishDate": "2024-02-01T14:29:59-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-01-07T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "449508",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_December_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240109.132913311.Co-located_Battery_Identification_Report_December_2023.xlsx",
+          "DocID": "971866406",
+          "PublishDate": "2024-01-09T13:29:12-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2031-01-01T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "597037",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_December_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20240103.091813348.GIS_Report_December_2023.xlsx",
+          "DocID": "970314564",
+          "PublishDate": "2024-01-03T09:18:12-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-12-06T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "443662",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_November_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20231208.090044372.Co-located_Battery_Identification_Report_November_2023.xlsx",
+          "DocID": "963947002",
+          "PublishDate": "2023-12-08T09:00:43-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-11-29T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "593041",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_November_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20231201.134610279.GIS_Report_November_2023.xlsx",
+          "DocID": "962307654",
+          "PublishDate": "2023-12-01T13:46:09-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-11-05T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "439534",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_October_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20231107.160019698.Co-located_Battery_Identification_Report_October_2023.xlsx",
+          "DocID": "956576303",
+          "PublishDate": "2023-11-07T16:00:18-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-10-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "587857",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_October_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20231101.165239412.GIS_Report_October_2023.xlsx",
+          "DocID": "955158734",
+          "PublishDate": "2023-11-01T16:52:38-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-10-08T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "439126",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_September_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20231010.083432894.Co-located_Battery_Identification_Report_September_2023.xlsx",
+          "DocID": "949869371",
+          "PublishDate": "2023-10-10T08:34:31-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-09-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "578370",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_September_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20231002.145841676.GIS_Report_September_2023.xlsx",
+          "DocID": "948062882",
+          "PublishDate": "2023-10-02T14:58:40-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-09-06T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "412946",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_August_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230908.140457065.Co-located_Battery_Identification_Report_August_2023.xlsx",
+          "DocID": "942417121",
+          "PublishDate": "2023-09-08T14:04:56-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-08-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "574661",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_August_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230901.124457846.GIS_Report_August_2023.xlsx",
+          "DocID": "940745494",
+          "PublishDate": "2023-09-01T12:44:56-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-08-08T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "407263",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_July_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230810.083502118.Co-located_Battery_Identification_Report_July_2023.xlsx",
+          "DocID": "935508975",
+          "PublishDate": "2023-08-10T08:35:01-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-07-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "569248",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_July_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230801.170125599.GIS_Report_July_2023.xlsx",
+          "DocID": "933488414",
+          "PublishDate": "2023-08-01T17:01:24-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-07-09T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "378098",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_June_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230711.091926682.Co-located_Battery_Identification_Report_June_2023.xlsx",
+          "DocID": "928547209",
+          "PublishDate": "2023-07-11T09:19:25-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-07-05T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "564361",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_June_2023_Corrected",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230707.165928212.GIS_Report_June_2023_Corrected.xlsx",
+          "DocID": "927713161",
+          "PublishDate": "2023-07-07T16:59:27-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-07-01T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "562129",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_June_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230703.142031505.GIS_Report_June_2023.xlsx",
+          "DocID": "926762534",
+          "PublishDate": "2023-07-03T14:20:30-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-06-10T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "400407",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_May_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230612.151239574.Co-located_Battery_Identification_Report_May_2023.xlsx",
+          "DocID": "922004764",
+          "PublishDate": "2023-06-12T15:12:38-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-05-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "555986",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_May_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230601.161933459.GIS_Report_May_2023.xlsx",
+          "DocID": "919518116",
+          "PublishDate": "2023-06-01T16:19:32-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-05-07T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "372903",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_April_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230509.085743163.Co-located_Battery_Identification_Report_April_2023.xlsx",
+          "DocID": "914269405",
+          "PublishDate": "2023-05-09T08:57:42-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-04-29T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "548521",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_April_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230501.153542085.GIS_Report_April_2023.xlsx",
+          "DocID": "912546955",
+          "PublishDate": "2023-05-01T15:35:41-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-04-10T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "367853",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_March_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230412.100346435.Co-located_Battery_Identification_Report_March_2023.xlsx",
+          "DocID": "908345925",
+          "PublishDate": "2023-04-12T10:03:45-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-04-01T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "543506",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_March_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230403.163645372.GIS_Report_March_2023.xlsx",
+          "DocID": "906419157",
+          "PublishDate": "2023-04-03T16:36:44-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-03-07T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "390696",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_February_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230309.092535125.Co-located_Battery_Identification_Report_February_2023.xlsx",
+          "DocID": "900942915",
+          "PublishDate": "2023-03-09T09:25:33-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-02-27T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "531886",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_February_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230301.153803998.GIS_Report_February_2023.xlsx",
+          "DocID": "899267190",
+          "PublishDate": "2023-03-01T15:38:02-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-02-07T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "361029",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_January_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230209.110910110.Co-located_Battery_Identification_Report_January_2023.xlsx",
+          "DocID": "894925658",
+          "PublishDate": "2023-02-09T11:09:08-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-01-30T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "524943",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_January_2023",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230201.151242964.GIS_Report_January_2023.xlsx",
+          "DocID": "893256274",
+          "PublishDate": "2023-02-01T15:12:41-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-01-07T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "346872",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-Located_Battery_Identification_Report_December_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230109.110252737.Co-Located_Battery_Identification_Report_December_2022.xlsx",
+          "DocID": "888323858",
+          "PublishDate": "2023-01-09T11:02:51-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2030-01-01T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "521038",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_December_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20230103.153656314.GIS_Report_December_2022.xlsx",
+          "DocID": "887101481",
+          "PublishDate": "2023-01-03T15:36:55-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-12-05T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "338125",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_November_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20221207.154610086.Co-located_Battery_Identification_Report_November_2022.xlsx",
+          "DocID": "881468605",
+          "PublishDate": "2022-12-07T15:46:08-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-11-29T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "512210",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_November_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20221201.132350552.GIS_Report_November_2022.xlsx",
+          "DocID": "880205769",
+          "PublishDate": "2022-12-01T13:23:49-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-11-07T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "335502",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_October_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20221109.084558992.Co-located_Battery_Identification_Report_October_2022.xlsx",
+          "DocID": "875635771",
+          "PublishDate": "2022-11-09T08:45:57-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-10-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "507579",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_October_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20221101.170135569.GIS_Report_October_2022.xlsx",
+          "DocID": "874040494",
+          "PublishDate": "2022-11-01T17:01:34-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-10-05T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "331324",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_September_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20221007.085916527.Co-located_Battery_Identification_Report_September_2022.xlsx",
+          "DocID": "868860006",
+          "PublishDate": "2022-10-07T08:59:15-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-10-01T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "505047",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_September_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20221003.165016535.GIS_Report_September_2022.xlsx",
+          "DocID": "868099123",
+          "PublishDate": "2022-10-03T16:50:15-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-09-07T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "338153",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_August_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220909.112920416.Co-located_Battery_Identification_Report_August_2022.xlsx",
+          "DocID": "863169435",
+          "PublishDate": "2022-09-09T11:29:19-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-08-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "501548",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_August_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220901.161336491.GIS_Report_August_2022.xlsx",
+          "DocID": "861601058",
+          "PublishDate": "2022-09-01T16:13:35-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-08-06T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "168374",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_July_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220808.133225854.Co-located_Battery_Identification_Report_July_2022.xlsx",
+          "DocID": "856748311",
+          "PublishDate": "2022-08-08T13:32:24-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-07-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "490835",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_July_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220801.173527983.GIS_Report_July_2022.xlsx",
+          "DocID": "855376126",
+          "PublishDate": "2022-08-01T17:35:26-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-07-09T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "328192",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_June_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220711.092855377.Co-located_Battery_Identification_Report_June_2022.xlsx",
+          "DocID": "851077521",
+          "PublishDate": "2022-07-11T09:28:54-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-06-29T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "485317",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_June_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220701.162335725.GIS_Report_June_2022.xlsx",
+          "DocID": "849149153",
+          "PublishDate": "2022-07-01T16:23:34-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-06-08T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "159838",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_May_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220610.104403767.Co-located_Battery_Identification_Report_May_2022.xlsx",
+          "DocID": "844917529",
+          "PublishDate": "2022-06-10T10:44:02-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-05-31T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "481369",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_May_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220602.162029124.GIS_Report_May_2022.xlsx",
+          "DocID": "843369722",
+          "PublishDate": "2022-06-02T16:20:27-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-05-04T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "155110",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_April_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220506.155613650.Co-located_Battery_Identification_Report_April_2022.xlsx",
+          "DocID": "838093507",
+          "PublishDate": "2022-05-06T15:56:12-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-05-02T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "471180",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_April_2022_Corrected",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220504.092614719.GIS_Report_April_2022_Corrected.xlsx",
+          "DocID": "837644903",
+          "PublishDate": "2022-05-04T09:26:13-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-04-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "470900",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_April_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220502.165208888.GIS_Report_April_2022.xlsx",
+          "DocID": "837318856",
+          "PublishDate": "2022-05-02T16:52:07-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-04-09T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "152588",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_March_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220411.141034096.Co-located_Battery_Identification_Report_March_2022.xlsx",
+          "DocID": "833347931",
+          "PublishDate": "2022-04-11T14:10:33-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-04-02T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "466373",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_March_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220404.141130184.GIS_Report_March_2022.xlsx",
+          "DocID": "832041070",
+          "PublishDate": "2022-04-04T14:11:29-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-03-06T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "287849",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_February_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220308.105010248.Co-located_Battery_Identification_Report_February_2022.xlsx",
+          "DocID": "827062979",
+          "PublishDate": "2022-03-08T10:50:09-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-02-27T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "462977",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_February_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220301.174729960.GIS_Report_February_2022.xlsx",
+          "DocID": "825830714",
+          "PublishDate": "2022-03-01T17:47:28-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-02-06T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "148203",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_January_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220208.161357676.Co-located_Battery_Identification_Report_January_2022.xlsx",
+          "DocID": "821958894",
+          "PublishDate": "2022-02-08T16:13:56-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-01-31T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "456015",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_January_2022",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220202.154851118.GIS_Report_January_2022.xlsx",
+          "DocID": "820851733",
+          "PublishDate": "2022-02-02T15:48:49-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-01-08T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "5582708",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_December_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220110.140655351.Co-located_Battery_Identification_Report_December_2021.xlsx",
+          "DocID": "816598073",
+          "PublishDate": "2022-01-10T14:06:52-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2029-01-01T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "446131",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_December_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20220103.152849652.GIS_Report_December_2021.xlsx",
+          "DocID": "815339609",
+          "PublishDate": "2022-01-03T15:28:48-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-12-07T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "172177",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_November_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20211209.074551819.Co-located_Battery_Identification_Report_November_2021.xlsx",
+          "DocID": "810751752",
+          "PublishDate": "2021-12-09T07:45:50-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-11-30T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "442987",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_November_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20211202.114343789.GIS_Report_November_2021.xlsx",
+          "DocID": "809511315",
+          "PublishDate": "2021-12-02T11:43:42-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-10-31T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "258152",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_October_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20211102.152043751.Co-located_Battery_Identification_Report_October_2021.xlsx",
+          "DocID": "804145323",
+          "PublishDate": "2021-11-02T15:20:42-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-10-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "439363",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_October_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20211101.170706197.GIS_Report_October_2021.xlsx",
+          "DocID": "803957469",
+          "PublishDate": "2021-11-01T17:07:04-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-10-12T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "127494",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_September_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20211014.145544229.Co-located_Battery_Identification_Report_September_2021.xlsx",
+          "DocID": "800729065",
+          "PublishDate": "2021-10-14T14:55:43-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-09-29T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "436885",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_September_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20211001.170123594.GIS_Report_September_2021.xlsx",
+          "DocID": "798413276",
+          "PublishDate": "2021-10-01T17:01:22-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-09-06T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "266350",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_August_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210908.135007122.Co-located_Battery_Identification_Report_August_2021.xlsx",
+          "DocID": "794279773",
+          "PublishDate": "2021-09-08T13:50:05-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-09-01T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "431506",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_August_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210903.152344112.GIS_Report_August_2021.xlsx",
+          "DocID": "793396043",
+          "PublishDate": "2021-09-03T15:23:42-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-08-03T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "285583",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_July_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210805.203533887.Co-located_Battery_Identification_Report_July_2021.xlsx",
+          "DocID": "788260223",
+          "PublishDate": "2021-08-05T20:35:32-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-07-31T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "428505",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_July_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210802.144345384.GIS_Report_July_2021.xlsx",
+          "DocID": "787673083",
+          "PublishDate": "2021-08-02T14:43:44-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-07-07T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "341165",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_June_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210709.105815567.Co-located_Battery_Identification_Report_June_2021.xlsx",
+          "DocID": "783375420",
+          "PublishDate": "2021-07-09T10:58:14-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-06-29T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "425485",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_June_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210701.101226034.GIS_Report_June_2021.xlsx",
+          "DocID": "781956094",
+          "PublishDate": "2021-07-01T10:12:24-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-06-01T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "338429",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_May_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210603.141950794.Co-located_Battery_Identification_Report_May_2021.xlsx",
+          "DocID": "777114637",
+          "PublishDate": "2021-06-03T14:19:49-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-05-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "422160",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_May_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210601.140654451.GIS_Report_May_2021.xlsx",
+          "DocID": "776756681",
+          "PublishDate": "2021-06-01T14:06:53-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-05-05T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "297784",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_April_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210507.112445063.Co-located_Battery_Identification_Report_April_2021.xlsx",
+          "DocID": "772442228",
+          "PublishDate": "2021-05-07T11:24:43-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-05-01T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "423922",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_April_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210503.103114134.GIS_Report_April_2021.xlsx",
+          "DocID": "771727340",
+          "PublishDate": "2021-05-03T10:31:12-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-04-04T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "285068",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_March_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210406.133853092.Co-located_Battery_Identification_Report_March_2021.xlsx",
+          "DocID": "767117748",
+          "PublishDate": "2021-04-06T13:38:52-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-03-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "420128",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_March_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210401.153226116.GIS_Report_March_2021.xlsx",
+          "DocID": "766296439",
+          "PublishDate": "2021-04-01T15:32:25-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-03-06T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "268665",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_February_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210308.131626167.Co-located_Battery_Identification_Report_February_2021.xlsx",
+          "DocID": "762264786",
+          "PublishDate": "2021-03-08T13:16:24-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-02-28T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "414816",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_February_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210301.144308905.GIS_Report_February_2021.xlsx",
+          "DocID": "761126976",
+          "PublishDate": "2021-03-01T14:43:07-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-02-02T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "250157",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_January_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210203.164609315.Co-located_Battery_Identification_Report_January_2021.xlsx",
+          "DocID": "756821006",
+          "PublishDate": "2021-02-03T16:46:08-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-01-31T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "410714",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_January_2021",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210201.161602306.GIS_Report_January_2021.xlsx",
+          "DocID": "756481450",
+          "PublishDate": "2021-02-01T16:16:01-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-01-07T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "76297",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_December_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210108.161856777.Co-located_Battery_Identification_Report_December_2020.xlsx",
+          "DocID": "752552797",
+          "PublishDate": "2021-01-08T16:18:55-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2028-01-03T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "412618",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_December_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20210104.164618321.GIS_Report_December_2020.xlsx",
+          "DocID": "751889941",
+          "PublishDate": "2021-01-04T16:46:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-12-07T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "73734",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_November_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20201208.122524630.Co-located_Battery_Identification_Report_November_2020.xlsx",
+          "DocID": "747494475",
+          "PublishDate": "2020-12-08T12:25:23-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-11-30T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "406983",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_November_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20201201.163659168.GIS_Report_November_2020.xlsx",
+          "DocID": "746380681",
+          "PublishDate": "2020-12-01T16:36:58-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-11-15T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "72478",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "Co-located_Battery_Identification_Report_October_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20201116.141651483.Co-located_Battery_Identification_Report_October_2020.xlsx",
+          "DocID": "743977767",
+          "PublishDate": "2020-11-16T14:16:50-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-11-01T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "407390",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_October_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20201102.150131138.GIS_Report_October_2020.xlsx",
+          "DocID": "741795478",
+          "PublishDate": "2020-11-02T15:01:29-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-09-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "398110",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_September_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20201001.144132960.GIS_Report_September_2020.xlsx",
+          "DocID": "736732903",
+          "PublishDate": "2020-10-01T14:41:31-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-08-31T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "403223",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_August_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200901.173218047.GIS_Report_August_2020.xlsx",
+          "DocID": "731966427",
+          "PublishDate": "2020-09-01T17:32:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-08-05T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "403621",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_July_2020_CORRECTION2",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200806.140248919.GIS_Report_July_2020_CORRECTION2.xlsx",
+          "DocID": "727752682",
+          "PublishDate": "2020-08-06T14:02:47-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-08-03T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "403158",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_July_2020_CORRECTION",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200804.091017925.GIS_Report_July_2020_CORRECTION.xlsx",
+          "DocID": "727392249",
+          "PublishDate": "2020-08-04T09:10:16-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-08-02T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "396739",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_July_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200803.145717910.GIS_Report_July_2020.xlsx",
+          "DocID": "727269142",
+          "PublishDate": "2020-08-03T14:57:16-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-07-07T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "397333",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_June_2020_Correction",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200708.120707681.GIS_Report_June_2020_Correction.xlsx",
+          "DocID": "723102590",
+          "PublishDate": "2020-07-08T12:07:06-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-07-01T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "388645",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_June_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200702.115212572.GIS_Report_June_2020.xlsx",
+          "DocID": "722149144",
+          "PublishDate": "2020-07-02T11:52:11-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "381328",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_April_2020_revised",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200701.162817022.GIS_Report_April_2020_revised.xlsx",
+          "DocID": "722024277",
+          "PublishDate": "2020-07-01T16:28:15-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "381268",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_April_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518694.GIS_Report_April_2020.xlsx",
+          "DocID": "721696787",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "360808",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_July_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518693.GIS_Report_July_2019.xlsx",
+          "DocID": "721696920",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "427950",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_December_2018",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518692.GIS_Report_December_2018.xlsx",
+          "DocID": "721696919",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "344060",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_January_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518650.GIS_Report_January_2019.xlsx",
+          "DocID": "721696918",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "372280",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_January_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518646.GIS_Report_January_2020.xlsx",
+          "DocID": "721696786",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "367490",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_November_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518644.GIS_Report_November_2019.xlsx",
+          "DocID": "721696784",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "373139",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_February_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518582.GIS_Report_February_2020.xlsx",
+          "DocID": "721696783",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "350414",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_February_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518582.GIS_Report_February_2019.xlsx",
+          "DocID": "721696782",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "358991",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_May_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518581.GIS_Report_May_2019.xlsx",
+          "DocID": "721696917",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "371283",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_December_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518520.GIS_Report_December_2019.xlsx",
+          "DocID": "721696781",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "373714",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_March_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518519.GIS_Report_March_2020.xlsx",
+          "DocID": "721696780",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "365367",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_August_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518517.GIS_Report_August_2019.xlsx",
+          "DocID": "721696779",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "350147",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_March_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518423.GIS_Report_March_2019.xlsx",
+          "DocID": "721696916",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "358624",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_June_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518422.GIS_Report_June_2019.xlsx",
+          "DocID": "721696778",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "352563",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_April_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518394.GIS_Report_April_2019.xlsx",
+          "DocID": "721696777",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "364326",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_September_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518393.GIS_Report_September_2019.xlsx",
+          "DocID": "721696776",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "381480",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_May_2020",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518310.GIS_Report_May_2020.xlsx",
+          "DocID": "721696775",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2027-06-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "365932",
+          "Extension": "xlsx",
+          "ReportTypeID": "15933",
+          "Prefix": "RPT",
+          "FriendlyName": "GIS_Report_October_2019",
+          "ConstructedName": "RPT.00015933.0000000000000000.20200629.154518297.GIS_Report_October_2019.xlsx",
+          "DocID": "721696774",
+          "PublishDate": "2020-06-29T15:45:17-06:00",
+          "ReportName": "GIS Report",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1158 @@
+{
+  "ListDocsByRptTypeRes": {
+    "DocumentList": [
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-31T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "13605",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260228.123429302.DASPBCNP4191_csv.zip",
+          "DocID": "1198652330",
+          "PublishDate": "2026-02-28T12:34:29-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-31T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "24718",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260228.123429169.DASPBCNP4191_xml.zip",
+          "DocID": "1198652328",
+          "PublishDate": "2026-02-28T12:34:29-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "14731",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260227.123457586.DASPBCNP4191_csv.zip",
+          "DocID": "1198292307",
+          "PublishDate": "2026-02-27T12:34:57-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-30T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "26619",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260227.123457488.DASPBCNP4191_xml.zip",
+          "DocID": "1198292305",
+          "PublishDate": "2026-02-27T12:34:57-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-29T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "14700",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260226.123456346.DASPBCNP4191_csv.zip",
+          "DocID": "1197925729",
+          "PublishDate": "2026-02-26T12:34:56-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-29T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "24885",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260226.123456293.DASPBCNP4191_xml.zip",
+          "DocID": "1197925527",
+          "PublishDate": "2026-02-26T12:34:56-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "16100",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260225.123441224.DASPBCNP4191_csv.zip",
+          "DocID": "1197561790",
+          "PublishDate": "2026-02-25T12:34:40-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-28T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "29561",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260225.123441144.DASPBCNP4191_xml.zip",
+          "DocID": "1197561491",
+          "PublishDate": "2026-02-25T12:34:40-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-27T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "17962",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260224.123504002.DASPBCNP4191_csv.zip",
+          "DocID": "1197193849",
+          "PublishDate": "2026-02-24T12:35:03-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-27T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "36359",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260224.123503464.DASPBCNP4191_xml.zip",
+          "DocID": "1197193848",
+          "PublishDate": "2026-02-24T12:35:03-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-26T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "16318",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260223.123500200.DASPBCNP4191_csv.zip",
+          "DocID": "1196820272",
+          "PublishDate": "2026-02-23T12:34:59-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-26T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "31649",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260223.123500097.DASPBCNP4191_xml.zip",
+          "DocID": "1196820416",
+          "PublishDate": "2026-02-23T12:34:59-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-25T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "13666",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260222.123433514.DASPBCNP4191_csv.zip",
+          "DocID": "1196457262",
+          "PublishDate": "2026-02-22T12:34:33-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-25T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "25468",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260222.123433402.DASPBCNP4191_xml.zip",
+          "DocID": "1196457259",
+          "PublishDate": "2026-02-22T12:34:33-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-24T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12780",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260221.123919290.DASPBCNP4191_csv.zip",
+          "DocID": "1196108592",
+          "PublishDate": "2026-02-21T12:39:19-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-24T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "21547",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260221.123919247.DASPBCNP4191_xml.zip",
+          "DocID": "1196108590",
+          "PublishDate": "2026-02-21T12:39:19-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-23T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12742",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260220.124835287.DASPBCNP4191_csv.zip",
+          "DocID": "1195754972",
+          "PublishDate": "2026-02-20T12:48:35-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-23T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "21302",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260220.124835235.DASPBCNP4191_xml.zip",
+          "DocID": "1195754971",
+          "PublishDate": "2026-02-20T12:48:35-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-22T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12830",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260219.123429145.DASPBCNP4191_csv.zip",
+          "DocID": "1195390574",
+          "PublishDate": "2026-02-19T12:34:28-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-22T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "20118",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260219.123429079.DASPBCNP4191_xml.zip",
+          "DocID": "1195390572",
+          "PublishDate": "2026-02-19T12:34:28-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-21T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "14657",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260218.123440130.DASPBCNP4191_csv.zip",
+          "DocID": "1195031078",
+          "PublishDate": "2026-02-18T12:34:39-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-21T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "25385",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260218.123440013.DASPBCNP4191_xml.zip",
+          "DocID": "1195031076",
+          "PublishDate": "2026-02-18T12:34:39-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-20T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "14549",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260217.123438073.DASPBCNP4191_csv.zip",
+          "DocID": "1194667926",
+          "PublishDate": "2026-02-17T12:34:37-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-20T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "25130",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260217.123438009.DASPBCNP4191_xml.zip",
+          "DocID": "1194667617",
+          "PublishDate": "2026-02-17T12:34:37-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-19T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "13943",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260216.123433106.DASPBCNP4191_csv.zip",
+          "DocID": "1194296432",
+          "PublishDate": "2026-02-16T12:34:32-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-19T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "25072",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260216.123433046.DASPBCNP4191_xml.zip",
+          "DocID": "1194296431",
+          "PublishDate": "2026-02-16T12:34:32-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-18T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "13473",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260215.123416142.DASPBCNP4191_csv.zip",
+          "DocID": "1193932037",
+          "PublishDate": "2026-02-15T12:34:15-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-18T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "22463",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260215.123416084.DASPBCNP4191_xml.zip",
+          "DocID": "1193932035",
+          "PublishDate": "2026-02-15T12:34:15-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-17T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12043",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260214.123353076.DASPBCNP4191_csv.zip",
+          "DocID": "1193580121",
+          "PublishDate": "2026-02-14T12:33:52-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-17T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "19657",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260214.123353032.DASPBCNP4191_xml.zip",
+          "DocID": "1193580120",
+          "PublishDate": "2026-02-14T12:33:52-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-16T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12698",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260213.123411126.DASPBCNP4191_csv.zip",
+          "DocID": "1193223584",
+          "PublishDate": "2026-02-13T12:34:10-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-16T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "20491",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260213.123411049.DASPBCNP4191_xml.zip",
+          "DocID": "1193223581",
+          "PublishDate": "2026-02-13T12:34:10-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-15T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12451",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260212.123407085.DASPBCNP4191_csv.zip",
+          "DocID": "1192858231",
+          "PublishDate": "2026-02-12T12:34:06-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-15T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "20150",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260212.123406779.DASPBCNP4191_xml.zip",
+          "DocID": "1192858228",
+          "PublishDate": "2026-02-12T12:34:06-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-14T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "11786",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260211.123400372.DASPBCNP4191_csv.zip",
+          "DocID": "1192494083",
+          "PublishDate": "2026-02-11T12:34:00-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-14T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "18279",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260211.123400308.DASPBCNP4191_xml.zip",
+          "DocID": "1192494080",
+          "PublishDate": "2026-02-11T12:34:00-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-13T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12080",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260210.123350092.DASPBCNP4191_csv.zip",
+          "DocID": "1192126036",
+          "PublishDate": "2026-02-10T12:33:49-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-13T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "19626",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260210.123349605.DASPBCNP4191_xml.zip",
+          "DocID": "1192127836",
+          "PublishDate": "2026-02-10T12:33:49-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-12T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "15048",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260209.123434309.DASPBCNP4191_csv.zip",
+          "DocID": "1191754168",
+          "PublishDate": "2026-02-09T12:34:34-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-12T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "28094",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260209.123434222.DASPBCNP4191_xml.zip",
+          "DocID": "1191754336",
+          "PublishDate": "2026-02-09T12:34:34-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-11T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12617",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260208.123350028.DASPBCNP4191_csv.zip",
+          "DocID": "1191392511",
+          "PublishDate": "2026-02-08T12:33:49-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-11T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "19646",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260208.123349478.DASPBCNP4191_xml.zip",
+          "DocID": "1191392309",
+          "PublishDate": "2026-02-08T12:33:49-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-10T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "11202",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260207.123338182.DASPBCNP4191_csv.zip",
+          "DocID": "1191045841",
+          "PublishDate": "2026-02-07T12:33:37-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-10T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "16695",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260207.123337954.DASPBCNP4191_xml.zip",
+          "DocID": "1191045836",
+          "PublishDate": "2026-02-07T12:33:37-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-09T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12576",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260206.123357247.DASPBCNP4191_csv.zip",
+          "DocID": "1190690706",
+          "PublishDate": "2026-02-06T12:33:56-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-09T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "19653",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260206.123357054.DASPBCNP4191_xml.zip",
+          "DocID": "1190690555",
+          "PublishDate": "2026-02-06T12:33:56-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-08T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12156",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260205.123400324.DASPBCNP4191_csv.zip",
+          "DocID": "1190327757",
+          "PublishDate": "2026-02-05T12:34:00-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-08T23:59:59-05:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "20575",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260205.123400277.DASPBCNP4191_xml.zip",
+          "DocID": "1190327755",
+          "PublishDate": "2026-02-05T12:34:00-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-07T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "13631",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260204.123423177.DASPBCNP4191_csv.zip",
+          "DocID": "1189966774",
+          "PublishDate": "2026-02-04T12:34:22-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-07T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "22529",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260204.123422561.DASPBCNP4191_xml.zip",
+          "DocID": "1189966623",
+          "PublishDate": "2026-02-04T12:34:22-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-06T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "15832",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260203.123429563.DASPBCNP4191_csv.zip",
+          "DocID": "1189607212",
+          "PublishDate": "2026-02-03T12:34:29-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-06T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "28132",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260203.123429528.DASPBCNP4191_xml.zip",
+          "DocID": "1189607211",
+          "PublishDate": "2026-02-03T12:34:29-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-05T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "15323",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260202.123446194.DASPBCNP4191_csv.zip",
+          "DocID": "1189235362",
+          "PublishDate": "2026-02-02T12:34:45-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-05T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "28040",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260202.123446152.DASPBCNP4191_xml.zip",
+          "DocID": "1189235169",
+          "PublishDate": "2026-02-02T12:34:45-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-04T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "14912",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260201.123534088.DASPBCNP4191_csv.zip",
+          "DocID": "1188873785",
+          "PublishDate": "2026-02-01T12:35:33-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-04T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "26252",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260201.123534001.DASPBCNP4191_xml.zip",
+          "DocID": "1188873782",
+          "PublishDate": "2026-02-01T12:35:33-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-03T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "10775",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260131.123413529.DASPBCNP4191_csv.zip",
+          "DocID": "1188521908",
+          "PublishDate": "2026-01-31T12:34:13-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-03T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "16321",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260131.123413493.DASPBCNP4191_xml.zip",
+          "DocID": "1188521906",
+          "PublishDate": "2026-01-31T12:34:13-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-02T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "13167",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260130.123406418.DASPBCNP4191_csv.zip",
+          "DocID": "1188166473",
+          "PublishDate": "2026-01-30T12:34:06-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-02T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "24183",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260130.123406325.DASPBCNP4191_xml.zip",
+          "DocID": "1188166472",
+          "PublishDate": "2026-01-30T12:34:06-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-01T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12878",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260129.123421123.DASPBCNP4191_csv.zip",
+          "DocID": "1187821108",
+          "PublishDate": "2026-01-29T12:34:20-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-03-01T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "22098",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260129.123421081.DASPBCNP4191_xml.zip",
+          "DocID": "1187821107",
+          "PublishDate": "2026-01-29T12:34:20-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-02-28T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "12770",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_csv",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260128.123413080.DASPBCNP4191_csv.zip",
+          "DocID": "1187465611",
+          "PublishDate": "2026-01-28T12:34:12-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "2026-02-28T23:59:59-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "22716",
+          "Extension": "zip",
+          "ReportTypeID": "12332",
+          "Prefix": "cdr",
+          "FriendlyName": "DASPBCNP4191_xml",
+          "ConstructedName": "cdr.00012332.0000000000000000.20260128.123412935.DASPBCNP4191_xml.zip",
+          "DocID": "1187465588",
+          "PublishDate": "2026-01-28T12:34:12-06:00",
+          "ReportName": "DAM Shadow Prices",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      }
+    ]
+  }
+}

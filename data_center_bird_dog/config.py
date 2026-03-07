@@ -6,6 +6,12 @@ from typing import Any
 
 import yaml
 
+from .owner_classification import (
+    DEFAULT_EXCLUDED_OWNER_TYPES,
+    OWNER_TYPES,
+    normalize_owner_type,
+)
+
 
 @dataclass(frozen=True)
 class ParcelLayerConfig:
@@ -177,6 +183,11 @@ class StateFilterConfig:
 
 
 @dataclass(frozen=True)
+class FiltersConfig:
+    exclude_owner_types: list[str] = field(default_factory=lambda: list(DEFAULT_EXCLUDED_OWNER_TYPES))
+
+
+@dataclass(frozen=True)
 class AppConfig:
     utility_territory_name: str | None
     layers: LayersConfig
@@ -187,6 +198,7 @@ class AppConfig:
     output: OutputConfig
     schedule: ScheduleConfig
     state_filter: StateFilterConfig
+    filters: FiltersConfig
 
 
 def load_config(path: str) -> AppConfig:
@@ -406,6 +418,32 @@ def load_config(path: str) -> AppConfig:
             "state_filter.dataset_state_code."
         )
 
+    filters_raw = raw.get("filters", {})
+    raw_exclude_owner_types = filters_raw.get("exclude_owner_types")
+    if raw_exclude_owner_types is None:
+        exclude_owner_types_raw: list[object] = list(DEFAULT_EXCLUDED_OWNER_TYPES)
+    elif isinstance(raw_exclude_owner_types, list):
+        exclude_owner_types_raw = raw_exclude_owner_types
+    else:
+        exclude_owner_types_raw = [raw_exclude_owner_types]
+
+    exclude_owner_types: list[str] = []
+    invalid_owner_types: list[str] = []
+    for value in exclude_owner_types_raw:
+        normalized = normalize_owner_type(value)
+        if normalized is None:
+            invalid_owner_types.append(str(value))
+            continue
+        if normalized not in exclude_owner_types:
+            exclude_owner_types.append(normalized)
+    if invalid_owner_types:
+        allowed = ", ".join(OWNER_TYPES)
+        raise ValueError(
+            "filters.exclude_owner_types includes invalid values: "
+            f"{invalid_owner_types}. Allowed values: {allowed}."
+        )
+    filters = FiltersConfig(exclude_owner_types=exclude_owner_types)
+
     return AppConfig(
         utility_territory_name=raw.get("utility_territory_name"),
         layers=LayersConfig(
@@ -424,6 +462,7 @@ def load_config(path: str) -> AppConfig:
         output=output,
         schedule=schedule,
         state_filter=state_filter,
+        filters=filters,
     )
 
 

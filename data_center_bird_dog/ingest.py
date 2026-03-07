@@ -70,9 +70,15 @@ def load_layers(config: AppConfig, logger: Any) -> dict[str, gpd.GeoDataFrame | 
 
 def _load_parcels(config: AppConfig) -> gpd.GeoDataFrame:
     gdf = _read_geodataframe(config.layers.parcels.path, "parcels")
+    owner_field = config.layers.parcels.owner_name_field
+    if owner_field not in gdf.columns:
+        raise ValueError(
+            "Configured parcel owner field "
+            f"'{owner_field}' not found in parcel layer columns."
+        )
     mapping = {
         "parcel_id": config.layers.parcels.parcel_id_field,
-        "owner_name": config.layers.parcels.owner_name_field,
+        "owner_name": owner_field,
         "acreage": config.layers.parcels.acreage_field,
     }
     if config.layers.parcels.zoning_field:

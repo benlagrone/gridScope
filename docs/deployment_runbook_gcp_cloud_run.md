@@ -50,6 +50,8 @@ export OUTPUTS_BUCKET="${PROJECT_ID}-gridscope-real-outputs"
 
 export WORKSPACE_GROUP="gridscope-users@yourdomain.com"
 export RUNTIME_SA="gridscope-runtime@$PROJECT_ID.iam.gserviceaccount.com"
+export UI_MOLTBOT_API_URL="https://your-moltbot-host:18889"
+export UI_MOLTBOT_SHARED_SECRET="your-shared-secret"
 ```
 
 ## 2) Project Setup
@@ -124,7 +126,7 @@ gcloud run deploy "$UI_SERVICE" \
   --no-allow-unauthenticated \
   --service-account "$RUNTIME_SA" \
   --port 8501 \
-  --set-env-vars APP_MODE=ui,CONFIG_PATH=/app/config.real.tx.yaml,LOG_LEVEL=INFO,UI_PORT=8501 \
+  --set-env-vars APP_MODE=ui,CONFIG_PATH=/app/config.real.tx.yaml,LOG_LEVEL=INFO,UI_PORT=8501,UI_MOLTBOT_API_URL="$UI_MOLTBOT_API_URL",UI_MOLTBOT_SHARED_SECRET="$UI_MOLTBOT_SHARED_SECRET" \
   --add-volume name=realdata,type=cloud-storage,bucket="$DATA_BUCKET",readonly=true \
   --add-volume name=sources,type=cloud-storage,bucket="$SOURCES_BUCKET",readonly=true \
   --add-volume name=outputs,type=cloud-storage,bucket="$OUTPUTS_BUCKET" \

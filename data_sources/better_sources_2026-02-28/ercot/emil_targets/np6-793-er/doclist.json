@@ -1,0 +1,276 @@
+{
+  "ListDocsByRptTypeRes": {
+    "DocumentList": [
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "197582",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "HIST_RT15MPRICEADDER_2026",
+          "ConstructedName": "rpt.00013240.0000000000000000.20260222.100131470.HIST_RT15MPRICEADDER_2026.zip",
+          "DocID": "1196422348",
+          "PublishDate": "2026-02-22T10:01:31-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "108756",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "HIST_RT15MPRICEADDER_2025",
+          "ConstructedName": "rpt.00013240.0000000000000000.20260108.185545478.HIST_RT15MPRICEADDER_2025.zip",
+          "DocID": "1180319245",
+          "PublishDate": "2026-01-08T18:55:44-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "502629",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2025",
+          "ConstructedName": "rpt.00013240.0000000000000000.20251208.122211274.RTM_ORDC_REL_DPLY_PRC_15MINT_2025.zip",
+          "DocID": "1169113649",
+          "PublishDate": "2025-12-08T12:22:10-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "475461",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2024",
+          "ConstructedName": "rpt.00013240.0000000000000000.20250101.101645868.RTM_ORDC_REL_DPLY_PRC_15MINT_2024.zip",
+          "DocID": "1065496854",
+          "PublishDate": "2025-01-01T10:16:45-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "533662",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2023",
+          "ConstructedName": "rpt.00013240.0000000000000000.20240101.141814331.RTM_ORDC_REL_DPLY_PRC_15MINT_2023.zip",
+          "DocID": "969865818",
+          "PublishDate": "2024-01-01T14:18:14-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "662628",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2022",
+          "ConstructedName": "rpt.00013240.0000000000000000.20230101.123106946.RTM_ORDC_REL_DPLY_PRC_15MINT_2022.zip",
+          "DocID": "886666067",
+          "PublishDate": "2023-01-01T12:31:06-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "535101",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2021",
+          "ConstructedName": "rpt.00013240.0000000000000000.20220101.122424414.RTM_ORDC_REL_DPLY_PRC_15MINT_2021.zip",
+          "DocID": "814948265",
+          "PublishDate": "2022-01-01T12:24:23-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "532068",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2020",
+          "ConstructedName": "rpt.00013240.0000000000000000.20210101.115855784.RTM_ORDC_REL_DPLY_PRC_15MINT_2020.zip",
+          "DocID": "751378955",
+          "PublishDate": "2021-01-01T11:58:55-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "570222",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2019",
+          "ConstructedName": "rpt.00013240.0000000000000000.20200101.105403268.RTM_ORDC_REL_DPLY_PRC_15MINT_2019.zip",
+          "DocID": "694302663",
+          "PublishDate": "2020-01-01T10:54:03-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "517963",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2018",
+          "ConstructedName": "rpt.00013240.0000000000000000.20190101.103752348.RTM_ORDC_REL_DPLY_PRC_15MINT_2018.zip",
+          "DocID": "642581963",
+          "PublishDate": "2019-01-01T10:37:52-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "518315",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2017",
+          "ConstructedName": "rpt.00013240.0000000000000000.20180101.102818225.RTM_ORDC_REL_DPLY_PRC_15MINT_2017.zip",
+          "DocID": "593008799",
+          "PublishDate": "2018-01-01T10:28:18-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "538130",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2016",
+          "ConstructedName": "rpt.00013240.0000000000000000.20170101.102336815.RTM_ORDC_REL_DPLY_PRC_15MINT_2016.zip",
+          "DocID": "547027144",
+          "PublishDate": "2017-01-01T10:23:36-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "559835",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTM_ORDC_REL_DPLY_PRC_15MINT_2015",
+          "ConstructedName": "rpt.00013240.0000000000000000.20160101.102433928.RTM_ORDC_REL_DPLY_PRC_15MINT_2015.zip",
+          "DocID": "505293856",
+          "PublishDate": "2016-01-01T10:24:33-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "260908",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTORDC15MINT_2015",
+          "ConstructedName": "rpt.00013240.0000000000000000.20150621.100751845.RTORDC15MINT_2015.zip",
+          "DocID": "484852320",
+          "PublishDate": "2015-06-21T10:07:51-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      },
+      {
+        "Document": {
+          "ExpiredDate": "4712-12-31T00:00:00-06:00",
+          "ILMStatus": "EXT",
+          "SecurityStatus": "P",
+          "ContentSize": "310258",
+          "Extension": "zip",
+          "ReportTypeID": "13240",
+          "Prefix": "rpt",
+          "FriendlyName": "RTORDC15MINT_2014",
+          "ConstructedName": "rpt.00013240.0000000000000000.20150127.161447668.RTORDC15MINT_2014.zip",
+          "DocID": "470924759",
+          "PublishDate": "2015-01-27T16:14:46-06:00",
+          "ReportName": "Historical Real-Time Price Adders for 15-minute Settlement Interval",
+          "DUNS": "0000000000000000",
+          "DocCount": "0"
+        }
+      }
+    ]
+  }
+}

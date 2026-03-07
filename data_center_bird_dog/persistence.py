@@ -40,6 +40,7 @@ def initialize_database(
         metadata,
         Column("parcel_id", String, nullable=False),
         Column("owner_name", String, nullable=True),
+        Column("owner_type", String, nullable=True),
         Column("acreage", Float, nullable=False),
         Column("zoning", String, nullable=True),
         Column("distance_transmission_m", Float, nullable=False),
@@ -125,6 +126,7 @@ def persist_run(
     insert_cols = [
         "parcel_id",
         "owner_name",
+        "owner_type",
         "acreage",
         "zoning",
         "distance_transmission_m",
@@ -205,6 +207,7 @@ def _empty_scored_frame() -> pd.DataFrame:
         columns=[
             "parcel_id",
             "owner_name",
+            "owner_type",
             "acreage",
             "zoning",
             "distance_transmission_m",
@@ -238,6 +241,7 @@ def _ensure_parcels_columns(engine: Engine, parcels_table_name: str) -> None:
     inspector = inspect(engine)
     existing_cols = {col["name"] for col in inspector.get_columns(parcels_table_name)}
     required_cols = {
+        "owner_type": "TEXT",
         "distance_substation_m": "FLOAT",
         "distance_power_m": "FLOAT",
         "nearest_substation_id": "TEXT",

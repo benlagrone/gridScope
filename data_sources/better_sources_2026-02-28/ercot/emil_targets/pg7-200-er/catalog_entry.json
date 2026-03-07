@@ -1,0 +1,93 @@
+{
+  "audience_o": {
+    "item": {
+      "key": "Public"
+    }
+  },
+  "reportTypeId_i": "15933",
+  "emilId_s": "pg7-200-er",
+  "topics_o": {
+    "item": [
+      {
+        "topics_s": "Interconnection Studies"
+      },
+      {
+        "topics_s": "Generation Resources"
+      }
+    ]
+  },
+  "lastUpdatedDate_dt": "2026-02-09T20:24:27.247Z",
+  "market_s": "Nodal",
+  "misDisplayDuration_i": "2555",
+  "productDescription_s": "Interconnection milestone and trend information for generation resources in the ERCOT region.",
+  "channel_o": {
+    "item": [
+      {
+        "value_smv": "Public"
+      },
+      {
+        "value_smv": "EWS"
+      }
+    ]
+  },
+  "productName_s": "GIS Report",
+  "postingType_s": "Report",
+  "misLinks_o": {
+    "item": {
+      "component": {
+        "createdDate_dt": "2026-02-09T20:06:32.103Z",
+        "type_s": "ICE Data Product",
+        "subCategories_o": {
+          "item": {
+            "subCategory_s": "Generation Information"
+          },
+          "item-list": "true"
+        },
+        "lastModifiedDate": "2026-02-09T20:06:32.103Z",
+        "url_s": "15933",
+        "internal-name": "GIS Report",
+        "genre_s": "Grid",
+        "objectGroupId": "4755",
+        "dataClassification_s": "Public",
+        "eMILID_o": {
+          "item": {
+            "include": "/site/data/data-products/pg7-200-er.xml",
+            "datasource": "dataproducts",
+            "value": "GIS Report",
+            "disableFlattening": "false",
+            "key": "/site/data/data-products/pg7-200-er.xml"
+          },
+          "item-list": "true"
+        },
+        "createdDate": "2026-02-09T20:06:32.103Z",
+        "lastModifiedDate_dt": "2026-02-09T20:06:32.103Z",
+        "category_s": "Generation",
+        "merge-strategy": "inherit-levels",
+        "content-type": "/component/mis-link",
+        "display-template": "/templates/web/components/mis-link.ftl",
+        "file-name": "c4970264-3118-4e2f-a4ae-9813c54f72f3.xml",
+        "objectId": "c4970264-3118-4e2f-a4ae-9813c54f72f3"
+      }
+    }
+  },
+  "securityClassification_s": "Public",
+  "generationFrequency_o": {
+    "item": {
+      "value_smv": "Chron - Monthly"
+    }
+  },
+  "fileType_o": {
+    "item": {
+      "value_smv": "xlsx"
+    }
+  },
+  "traceability_o": {
+    "item": {
+      "component": {
+        "description_s": "PG7.1(2)"
+      }
+    }
+  },
+  "status_s": "Active",
+  "firstRunDate_dt": "2017-02-01T06:00:00.000Z"
+}

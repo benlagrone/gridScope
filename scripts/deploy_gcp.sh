@@ -13,6 +13,8 @@ ALLOWED_DOMAIN="lecrownproperties.com"
 DATA_BUCKET="${PROJECT_ID}-gridscope-real-data"
 SOURCES_BUCKET="${PROJECT_ID}-gridscope-data-sources"
 OUTPUTS_BUCKET="${PROJECT_ID}-gridscope-real-outputs"
+UI_MOLTBOT_API_URL="${UI_MOLTBOT_API_URL:-}"
+UI_MOLTBOT_SHARED_SECRET="${UI_MOLTBOT_SHARED_SECRET:-}"
 
 echo "Using Project: $PROJECT_ID"
 gcloud config set project "$PROJECT_ID"
@@ -59,13 +61,41 @@ gcloud storage buckets add-iam-policy-binding "gs://$OUTPUTS_BUCKET" \
 
 # 5. Sync Data
 echo "Uploading local data to GCS..."
-gcloud storage rsync -r real_data/ "gs://$DATA_BUCKET/"
-gcloud storage rsync -r data_sources/ "gs://$SOURCES_BUCKET/"
+if [ -d "real_data" ]; then
+  gcloud storage rsync -r real_data/ "gs://$DATA_BUCKET/"
+else
+  echo "Warning: real_data/ not found; skipping."
+fi
+
+if [ -d "data_sources" ]; then
+  gcloud storage rsync -r data_sources/ "gs://$SOURCES_BUCKET/"
+else
+  echo "Warning: data_sources/ not found; skipping."
+fi
+
+if [ -d "real_outputs" ]; then
+  gcloud storage rsync -r real_outputs/ "gs://$OUTPUTS_BUCKET/"
+else
+  echo "Warning: real_outputs/ not found; skipping."
+fi
 
 # 6. Build and Push
-echo "Building container with Cloud Build..."
-IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/$REPO/gridscope:latest"
+DEPLOY_TAG="$(date +%Y%m%d-%H%M%S)"
+IMAGE="$REGION-docker.pkg.dev/$PROJECT_ID/$REPO/gridscope:$DEPLOY_TAG"
+echo "Building container with Cloud Build: $IMAGE"
 gcloud builds submit --tag "$IMAGE"
+
+UI_ENV_VARS="APP_MODE=ui,CONFIG_PATH=/app/config.real.tx.yaml,LOG_LEVEL=INFO,UI_PORT=8501"
+if [ -n "$UI_MOLTBOT_API_URL" ]; then
+  UI_ENV_VARS="${UI_ENV_VARS},UI_MOLTBOT_API_URL=${UI_MOLTBOT_API_URL}"
+else
+  echo "Warning: UI_MOLTBOT_API_URL is not set. MoltBot trigger defaults may point to localhost."
+fi
+if [ -n "$UI_MOLTBOT_SHARED_SECRET" ]; then
+  UI_ENV_VARS="${UI_ENV_VARS},UI_MOLTBOT_SHARED_SECRET=${UI_MOLTBOT_SHARED_SECRET}"
+else
+  echo "Warning: UI_MOLTBOT_SHARED_SECRET is not set."
+fi
 
 # 7. Deploy to Cloud Run
 echo "Deploying GridScope UI..."
@@ -75,7 +105,7 @@ gcloud run deploy gridscope-ui \
   --no-allow-unauthenticated \
   --service-account "$RUNTIME_SA" \
   --port 8501 \
-  --set-env-vars APP_MODE=ui,CONFIG_PATH=/app/config.real.tx.yaml,LOG_LEVEL=INFO,UI_PORT=8501 \
+  --set-env-vars "$UI_ENV_VARS" \
   --add-volume name=realdata,type=cloud-storage,bucket="$DATA_BUCKET",readonly=true \
   --add-volume name=sources,type=cloud-storage,bucket="$SOURCES_BUCKET",readonly=true \
   --add-volume name=outputs,type=cloud-storage,bucket="$OUTPUTS_BUCKET" \
@@ -94,5 +124,6 @@ echo "----------------------------------------------------"
 echo "Deployment Complete!"
 SERVICE_URL=$(gcloud run services describe gridscope-ui --region "$REGION" --format='value(status.url)')
 echo "Access the app at: $SERVICE_URL"
+echo "Image deployed: $IMAGE"
 echo "Note: Only users with @$ALLOWED_DOMAIN emails can access after signing in."
 echo "----------------------------------------------------"

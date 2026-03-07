@@ -1,0 +1,115 @@
+{
+  "audience_o": {
+    "item": {
+      "key": "Public"
+    }
+  },
+  "reportTypeId_i": "12301",
+  "emilId_s": "np6-905-cd",
+  "topics_o": {
+    "item": [
+      {
+        "topics_s": "Settlements"
+      },
+      {
+        "topics_s": "Settlement Point Prices(SPP)"
+      },
+      {
+        "topics_s": "Market Prices"
+      },
+      {
+        "topics_s": "Disclosure Reports"
+      }
+    ]
+  },
+  "xsdName_s": "Current Day Reports XSD",
+  "lastUpdatedDate_dt": "2026-02-25T21:00:18.854Z",
+  "dataPortalUrl_s": "https://data.ercot.com/data-product-details/np6-905-cd",
+  "market_s": "Nodal",
+  "misDisplayDuration_i": "7",
+  "dataPortalText_s": "Search History Data",
+  "productDescription_s": "Settlement Point Price for each Settlement Point, produced from SCED LMPs every 15 minutes.",
+  "dataPortalIcon_s": "fas fa-external-link",
+  "channel_o": {
+    "item": [
+      {
+        "value_smv": "Public"
+      },
+      {
+        "value_smv": "EWS"
+      },
+      {
+        "value_smv": "Data Portal"
+      }
+    ]
+  },
+  "productName_s": "Settlement Point Prices at Resource Nodes, Hubs and Load Zones",
+  "postingType_s": "Report",
+  "misLinks_o": {
+    "item": {
+      "component": {
+        "createdDate_dt": "2026-02-09T20:14:55.490Z",
+        "type_s": "ICE Data Product",
+        "subCategories_o": {
+          "item": {
+            "subCategory_s": "RTM Prices"
+          },
+          "item-list": "true"
+        },
+        "lastModifiedDate": "2026-02-09T20:14:55.490Z",
+        "url_s": "12301",
+        "internal-name": "Settlement Point Prices at Resource Nodes, Hubs and Load Zones",
+        "genre_s": "Markets",
+        "objectGroupId": "4755",
+        "dataClassification_s": "Public",
+        "eMILID_o": {
+          "item": {
+            "include": "/site/data/data-products/np6-905-cd.xml",
+            "datasource": "dataproducts",
+            "value": "Settlement Point Prices at Resource Nodes, Hubs and Load Zones",
+            "disableFlattening": "false",
+            "key": "/site/data/data-products/np6-905-cd.xml"
+          },
+          "item-list": "true"
+        },
+        "createdDate": "2026-02-09T20:14:55.490Z",
+        "lastModifiedDate_dt": "2026-02-09T20:14:55.490Z",
+        "category_s": "Real-Time Market",
+        "merge-strategy": "inherit-levels",
+        "content-type": "/component/mis-link",
+        "display-template": "/templates/web/components/mis-link.ftl",
+        "file-name": "4cdc1da0-e2b8-42a4-bcd7-a099b76b2341.xml",
+        "objectId": "4cdc1da0-e2b8-42a4-bcd7-a099b76b2341"
+      }
+    }
+  },
+  "securityClassification_s": "Public",
+  "generationFrequency_o": {
+    "item": {
+      "value_smv": "Chron - 15 Minutes"
+    }
+  },
+  "fileType_o": {
+    "item": [
+      {
+        "value_smv": "zip"
+      },
+      {
+        "value_smv": "csv"
+      },
+      {
+        "value_smv": "xml"
+      }
+    ]
+  },
+  "showDataPortalLink_b": "true",
+  "traceability_o": {
+    "item": {
+      "component": {
+        "description_s": "NP6.3.2(2)"
+      }
+    }
+  },
+  "status_s": "Active",
+  "firstRunDate_dt": "2010-11-30T06:00:00.000Z"
+}

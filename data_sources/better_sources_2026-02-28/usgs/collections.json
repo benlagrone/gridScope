@@ -1,0 +1,3116 @@
+{
+  "collections": [
+    {
+      "id": "latest-continuous",
+      "title": "Latest continuous",
+      "description": "This endpoint provides the most recent observation for each time series of continuous data. Continuous data are collected via automated sensors installed at a monitoring location. They are collected at a high frequency and often at a fixed 15-minute interval. Depending on the specific monitoring location, the data may be transmitted automatically via telemetry and be available on WDFN within minutes of collection, while other times the delivery of data may be delayed if the monitoring location does not have the capacity to automatically transmit data. Continuous data are described by parameter name and parameter code. These data might also be referred to as \"instantaneous values\" or \"IV\"\n",
+      "keywords": [
+        "data",
+        "automated",
+        "subhourly",
+        "measured",
+        "computed",
+        "current",
+        "single location"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ],
+          "trs": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS83",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS27"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "continuous",
+      "title": "Continuous values",
+      "description": "This is an early version of the continuous endpoint. It is feature-complete and provides access to the full continuous data record, and is being made available as we continue to work on performance improvements.\nContinuous data are collected via automated sensors installed at a monitoring location. They are collected at a high frequency and often at a fixed 15-minute interval. Depending on the specific monitoring location, the data may be transmitted automatically via telemetry and be available on WDFN within minutes of collection, while other times the delivery of data may be delayed if the monitoring location does not have the capacity to automatically transmit data. Continuous data are described by parameter name and parameter code (pcode). These data might also be referred to as \"instantaneous values\" or \"IV\".\n",
+      "keywords": [
+        "data",
+        "automated",
+        "subhourly",
+        "measured",
+        "computed",
+        "current",
+        "single location"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/continuous/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ],
+          "trs": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS83",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS27"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "daily",
+      "title": "Daily values",
+      "description": "Daily data provide one data value to represent water conditions for the day. Throughout much of the history of the USGS, the primary water data available was daily data collected manually at the monitoring location once each day. With improved availability of computer storage and automated transmission of data, the daily data published today are generally a statistical summary or metric of the continuous data collected each day, such as the daily mean, minimum, or maximum value. Daily data are automatically calculated from the continuous data of the same parameter code and are described by parameter code and a statistic code. These data have also been referred to as \u201cdaily values\u201d or \u201cDV\u201d.\n",
+      "keywords": [
+        "automated",
+        "daily",
+        "statistics",
+        "current",
+        "single location",
+        "data"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ],
+          "trs": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS83",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS27"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "latest-daily",
+      "title": "Latest daily values",
+      "description": "Daily data provide one data value to represent water conditions for the day. Throughout much of the history of the USGS, the primary water data available was daily data collected manually at the monitoring location once each day. With improved availability of computer storage and automated transmission of data, the daily data published today are generally a statistical summary or metric of the continuous data collected each day, such as the daily mean, minimum, or maximum value. Daily data are automatically calculated from the continuous data of the same parameter code and are described by parameter code and a statistic code. These data have also been referred to as \u201cdaily values\u201d or \u201cDV\u201d.\n",
+      "keywords": [
+        "automated",
+        "daily",
+        "statistics",
+        "current",
+        "single location",
+        "data"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-daily?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-daily?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-daily?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-daily/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-daily/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-daily/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-daily/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-daily/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-daily/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-daily/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ],
+          "trs": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS83",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS27"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "field-measurements",
+      "title": "Field measurements",
+      "description": "Field measurements are physically measured values collected during a visit to the monitoring location. Field measurements consist of measurements of gage height and discharge, and readings of groundwater levels, and are primarily used as calibration readings for the automated sensors collecting continuous data. They are collected at a low frequency, and delivery of the data in WDFN may be delayed due to data processing time.\n",
+      "keywords": [
+        "data",
+        "manual",
+        "periodic",
+        "subhourly",
+        "irregular",
+        "measured",
+        "computed",
+        "current",
+        "single location"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ],
+          "trs": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS83",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS27"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "channel-measurements",
+      "title": "Channel measurements",
+      "description": "Channel measurements taken as part of streamflow field measurements.\n",
+      "keywords": [
+        "data"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/channel-measurements/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ],
+          "trs": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS83",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS27"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "combined-metadata",
+      "title": "Combined metadata",
+      "description": "This endpoint combines metadata from timeseries and field measurements collections by site.\n",
+      "keywords": [
+        "current",
+        "data"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/combined-metadata?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/combined-metadata?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/combined-metadata?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/combined-metadata/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/combined-metadata/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/combined-metadata/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/combined-metadata/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/combined-metadata/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/combined-metadata/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/combined-metadata/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ],
+          "trs": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS83",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS27"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "field-measurements-metadata",
+      "title": "Field measurements metadata",
+      "description": "This endpoint provides metadata about field measurement collections, including when the earliest and most recent observations for a parameter occurred at a monitoring location and its units.\n",
+      "keywords": [
+        "current",
+        "data"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements-metadata?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements-metadata?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements-metadata?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements-metadata/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements-metadata/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements-metadata/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements-metadata/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements-metadata/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements-metadata/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements-metadata/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ],
+          "trs": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS83",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS27"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "time-series-metadata",
+      "title": "Time series metadata",
+      "description": "Daily data and continuous measurements are grouped into time series, which represent a collection of observations of a single parameter, potentially aggregated using a standard statistic, at a single monitoring location. This endpoint provides metadata about those time series, including their operational thresholds, units of measurement, and when the earliest and most recent observations in a time series occurred.\n",
+      "keywords": [
+        "current",
+        "single location",
+        "data"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-series-metadata/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ],
+          "trs": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS83",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS27"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "monitoring-locations",
+      "title": "Monitoring locations",
+      "description": "Location information is basic information about the monitoring location including the name, identifier, agency responsible for data collection, and the date the location was established. It also includes information about the type of location, such as stream, lake, or groundwater, and geographic information about the location, such as state, county, latitude and longitude, and hydrologic unit code (HUC).\n",
+      "keywords": [
+        "single location",
+        "measured",
+        "computed",
+        "current",
+        "data"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ],
+          "trs": "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS83",
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS27"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "agency-codes",
+      "title": "Agency codes",
+      "description": "Code identifying the agency or organization used for site information, data sources, and permitting agencies. Agency codes are fixed values assigned by the National Water Information System (NWIS).\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/agency-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/agency-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/agency-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/agency-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/agency-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/agency-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/agency-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/agency-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/agency-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/agency-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "altitude-datums",
+      "title": "Altitude datums",
+      "description": "The recommended vertical datum is NAVD88 (North American Vertical Datum of 1988) where applicable as stated in Office of Information Technical Memo 2002.01. NGVD29 (National Geodetic Vertical Datum of 1929) and NAVD88 are the only datums that can be converted on output. NWIS uses the North American Vertical Datum Conversions (VERTCON) of the National Geodetic Survey to convert from NGVD29 to NAVD88 or vice versa. Conversions to or from other vertical datums are not available.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/altitude-datums?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/altitude-datums?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/altitude-datums?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/altitude-datums/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/altitude-datums/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/altitude-datums/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/altitude-datums/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/altitude-datums/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/altitude-datums/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/altitude-datums/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "aquifer-codes",
+      "title": "Aquifer codes",
+      "description": "Local aquifers in USGS data are identified by an aquifer name and geohydrologic unit code (a three-digit number related to the age of the formation, followed by a 4 or 5 character abbreviation for the geologic unit or aquifer name). For the age of formation (aquifer age), generally the smaller the number represents the younger the geohydrologic unit. Aquifer names and the definition of an aquifer can be very subjective. One rock unit may be called different aquifer names by different people. Local aquifers and layered aquifers are often grouped into larger named regional aquifers or aquifer systems. For example, the National Northern Atlantic Coastal Plain aquifer system (National aquifer) consists of five layered regional aquifers. Each regional aquifer is divided into two or more aquifers which may have a different name in each of the states in which the aquifer is found.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "aquifer-types",
+      "title": "Aquifer types",
+      "description": "Groundwater occurs in aquifers under two different conditions. Where water only partly fills an aquifer, the upper surface is free to rise and decline. These aquifers are referred to as unconfined (or water-table) aquifers. Where water completely fills an aquifer that is overlain by a confining bed, the aquifer is referred to as a confined (or artesian) aquifer. When a confined aquifer is penetrated by a well, the water level in the well will rise above the top of the aquifer (but not necessarily above land surface).\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-types?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-types?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-types?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-types/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-types/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-types/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-types/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-types/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-types/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/aquifer-types/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "coordinate-accuracy-codes",
+      "title": "Coordinate accuracy codes",
+      "description": "Appropriate code on the schedule to indicate the accuracy of the latitude-longitude values.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-accuracy-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-accuracy-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-accuracy-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-accuracy-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-accuracy-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-accuracy-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-accuracy-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-accuracy-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-accuracy-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-accuracy-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "coordinate-datum-codes",
+      "title": "Coordinate datum codes",
+      "description": "Horizontal datum code for the latitude/longitude coordinates. There are currently more than 300 horizontal datums available for entry.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-datum-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-datum-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-datum-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-datum-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-datum-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-datum-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-datum-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-datum-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-datum-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-datum-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "coordinate-method-codes",
+      "title": "Coordinate method codes",
+      "description": "Methods used to determine latitude-longitude values.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-method-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-method-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-method-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-method-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-method-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-method-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-method-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-method-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-method-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/coordinate-method-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "counties",
+      "title": "County identifiers",
+      "description": "The name of the county or county equivalent (parish, borough, planning reagion, etc.) in which the site is located. List includes Census Bureau FIPS county codes, names and associated Country and State.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/counties?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/counties?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/counties?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/counties/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/counties/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/counties/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/counties/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/counties/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/counties/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/counties/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "hydrologic-unit-codes",
+      "title": "Hydrologic unit codes (HUCs)",
+      "description": "Hydrologic units are geographic areas representing part or all of a surface drainage basin or distinct hydrologic feature identified by a unique number (HUC), and a name. The United States is divided and sub-divided into successively smaller hydrologic units which are classified into four levels: regions, sub-regions, accounting units, and cataloging units. Each unit consists of two to eight digits based on the four levels of classification in the hydrologic unit system. Additional information can be found at <https://water.usgs.gov/GIS/huc.html>.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/hydrologic-unit-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/hydrologic-unit-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/hydrologic-unit-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/hydrologic-unit-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/hydrologic-unit-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/hydrologic-unit-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/hydrologic-unit-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/hydrologic-unit-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/hydrologic-unit-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/hydrologic-unit-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "medium-codes",
+      "title": "Medium codes",
+      "description": "Medium refers to the specific environmental medium from which the sample was collected. Medium type differs from site type because one site type, such as surface water, could have data for several media, such as water, bottom sediment, fish tissue, and others.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/medium-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/medium-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/medium-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/medium-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/medium-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/medium-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/medium-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/medium-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/medium-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/medium-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "national-aquifer-codes",
+      "title": "National aquifer codes",
+      "description": "National aquifers are the principal aquifers or aquifer systems in the United States, defined as regionally extensive aquifers or aquifer systems that have the potential to be used as a source of potable water.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/national-aquifer-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/national-aquifer-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/national-aquifer-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/national-aquifer-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/national-aquifer-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/national-aquifer-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/national-aquifer-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/national-aquifer-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/national-aquifer-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/national-aquifer-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "parameter-codes",
+      "title": "Parameter codes",
+      "description": "Parameter codes are 5-digit codes and associated descriptions used to identify the constituent measured and the units of measure. Some parameter code definitions include information about the sampling matrix, fraction, and methods used to measure the constituent. Some parameters are fixed-value (fxd) numeric codes having textual meaning (for example: parameter code 00041 is a weather code parameter, code of 60 means rain), but more commonly represent a numeric value for chemical, physical, or biological data.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/parameter-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/parameter-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/parameter-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/parameter-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/parameter-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/parameter-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/parameter-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/parameter-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/parameter-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/parameter-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "reliability-codes",
+      "title": "Reliability codes",
+      "description": "Code indicating the reliability of the data available for the site.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/reliability-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/reliability-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/reliability-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/reliability-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/reliability-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/reliability-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/reliability-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/reliability-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/reliability-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/reliability-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "site-types",
+      "title": "Site types",
+      "description": "The hydrologic cycle setting or a man-made feature thought to affect the hydrologic conditions measured at a site. Primary and secondary site types associated with data collection sites. All sites have a primary site type, and may additionally have a secondary site type that further describes the location.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/site-types?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/site-types?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/site-types?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/site-types/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/site-types/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/site-types/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/site-types/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/site-types/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/site-types/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/site-types/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "states",
+      "title": "State identifiers",
+      "description": "State name or territory. Includes U.S. states and foreign entities classified under FIPS as 'Principal Administrative Divisions'.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/states?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/states?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/states?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/states/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/states/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/states/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/states/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/states/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/states/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/states/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "statistic-codes",
+      "title": "Statistic codes",
+      "description": "Statistic codes.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/statistic-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/statistic-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/statistic-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/statistic-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/statistic-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/statistic-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/statistic-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/statistic-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/statistic-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/statistic-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "topographic-codes",
+      "title": "Topographic codes",
+      "description": "The code that best describes the topographic setting in which the site is located. Topographic setting refers to the geomorphic features in the vicinity of the site.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/topographic-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/topographic-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/topographic-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/topographic-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/topographic-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/topographic-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/topographic-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/topographic-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/topographic-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/topographic-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    },
+    {
+      "id": "time-zone-codes",
+      "title": "Time zone codes",
+      "description": "The ISO 8601 standard defines time zone offsets as a numerical value added to a local time to convert it to Coordinated Universal Time (UTC), either as +hh:mm or -hh:mm, or represented by the letter Z to explicitly indicate UTC. For example, +05:30 means 5 hours and 30 minutes ahead of UTC, while -08:00 means 8 hours behind UTC. The offset Z specifically signifies UTC.\n",
+      "keywords": [
+        "metadata"
+      ],
+      "links": [
+        {
+          "type": "application/json",
+          "rel": "root",
+          "title": "The landing page of this server as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "root",
+          "title": "The landing page of this server as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0?f=html"
+        },
+        {
+          "type": "application/json",
+          "rel": "self",
+          "title": "This document as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-zone-codes?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "alternate",
+          "title": "This document as RDF (JSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-zone-codes?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "alternate",
+          "title": "This document as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-zone-codes?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-zone-codes/schema?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/schema",
+          "title": "Schema of collection in HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-zone-codes/schema?f=html"
+        },
+        {
+          "type": "application/schema+json",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as JSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-zone-codes/queryables?f=json"
+        },
+        {
+          "type": "text/html",
+          "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+          "title": "Queryables for this collection as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-zone-codes/queryables?f=html"
+        },
+        {
+          "type": "application/geo+json",
+          "rel": "items",
+          "title": "Items as GeoJSON",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-zone-codes/items?f=json"
+        },
+        {
+          "type": "application/ld+json",
+          "rel": "items",
+          "title": "Items as RDF (GeoJSON-LD)",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-zone-codes/items?f=jsonld"
+        },
+        {
+          "type": "text/html",
+          "rel": "items",
+          "title": "Items as HTML",
+          "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/time-zone-codes/items?f=html"
+        }
+      ],
+      "extent": {
+        "spatial": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ],
+          "crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+        },
+        "temporal": {
+          "interval": [
+            [
+              null,
+              null
+            ]
+          ]
+        }
+      },
+      "itemType": "feature",
+      "crs": [
+        "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+      ],
+      "storageCrs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+    }
+  ],
+  "links": [
+    {
+      "type": "application/json",
+      "rel": "self",
+      "title": "This document as JSON",
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections?f=json"
+    },
+    {
+      "type": "application/ld+json",
+      "rel": "alternate",
+      "title": "This document as RDF (JSON-LD)",
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections?f=jsonld"
+    },
+    {
+      "type": "text/html",
+      "rel": "alternate",
+      "title": "This document as HTML",
+      "href": "https://api.waterdata.usgs.gov/ogcapi/v0/collections?f=html"
+    }
+  ]
+}

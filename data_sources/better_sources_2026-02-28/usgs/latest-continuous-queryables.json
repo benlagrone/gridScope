@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "title": "Latest continuous",
+  "properties": {
+    "geometry": {
+      "format": "geometry-any",
+      "x-ogc-role": "primary-geometry"
+    },
+    "id": {
+      "title": "id",
+      "type": "string",
+      "format": "uuid",
+      "x-ogc-role": "id"
+    },
+    "time_series_id": {
+      "title": "time_series_id",
+      "type": "string"
+    },
+    "monitoring_location_id": {
+      "title": "monitoring_location_id",
+      "type": "string"
+    },
+    "parameter_code": {
+      "title": "parameter_code",
+      "type": "string"
+    },
+    "statistic_id": {
+      "title": "statistic_id",
+      "type": "string"
+    },
+    "time": {
+      "title": "time",
+      "type": "string",
+      "x-ogc-role": "primary-instant"
+    },
+    "value": {
+      "title": "value",
+      "type": "string"
+    },
+    "unit_of_measure": {
+      "title": "unit_of_measure",
+      "type": "string"
+    },
+    "approval_status": {
+      "title": "approval_status",
+      "type": "string"
+    },
+    "qualifier": {
+      "title": "qualifier",
+      "type": "string"
+    },
+    "last_modified": {
+      "title": "last_modified",
+      "type": "string"
+    }
+  },
+  "$schema": "http://json-schema.org/draft/2019-09/schema",
+  "$id": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/queryables?f=json"
+}

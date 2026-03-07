@@ -6,7 +6,7 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import quote_plus, urlsplit, urlunsplit
 import zipfile
 
 import geopandas as gpd
@@ -23,6 +23,13 @@ from data_center_bird_dog.google_sheets_drawer_store import (
     drawer_sheet_url,
     load_drawer_record,
     upsert_drawer_record,
+)
+from data_center_bird_dog.owner_classification import (
+    OWNER_TYPE_GOVERNMENT,
+    OWNER_TYPE_UTILITY,
+    classify_owner_series,
+    normalize_owner_name,
+    owner_is_corporate_series,
 )
 from data_center_bird_dog.persistence import initialize_database
 from data_center_bird_dog.pipeline import run_pipeline
@@ -129,13 +136,184 @@ UTILITY_CONTACT_ALIASES = {
     "centerpoint energy": "centerpoint",
     "centerpoint energy houston electric": "centerpoint",
 }
+PORTAL_REFERENCE_CATALOG: list[dict[str, str]] = [
+    {
+        "category": "Electric Utility",
+        "portal_name": "CenterPoint New Service / ESI ID Request",
+        "metro_scope": "Houston",
+        "url": "https://www.centerpointenergy.com/en-us/CustomerService/Pages/CNP_Forms/ESI_ID_Electric_Request.aspx?au=res&sa=HO",
+        "objective": "Open service request and obtain utility service identifiers.",
+    },
+    {
+        "category": "Electric Utility",
+        "portal_name": "CenterPoint ESR Portal",
+        "metro_scope": "Houston",
+        "url": "https://esrportal.centerpointenergy.com/new-esr/",
+        "objective": "Submit and track electric service requests for parcel-level power needs.",
+    },
+    {
+        "category": "Electric Utility",
+        "portal_name": "CenterPoint Service Standards",
+        "metro_scope": "Houston",
+        "url": "https://www.centerpointenergy.com/en-us/documents/service-standards.pdf",
+        "objective": "Validate standards, design constraints, and utility requirements.",
+    },
+    {
+        "category": "Electric Utility",
+        "portal_name": "Oncor New Construction Portal",
+        "metro_scope": "Dallas/DFW",
+        "url": "https://www.oncor.com/newconstructionportal/new-service",
+        "objective": "Submit new-load or construction service requests in Oncor territory.",
+    },
+    {
+        "category": "Electric Utility",
+        "portal_name": "Oncor New Construction Resources",
+        "metro_scope": "Dallas/DFW",
+        "url": "https://www.oncor.com/content/oncorwww/us/en/home/constructionanddevelopment/new-construction.html",
+        "objective": "Reference forms, process guidance, and requirements for new service.",
+    },
+    {
+        "category": "Electric Utility",
+        "portal_name": "Oncor Transmission Interconnection Standard",
+        "metro_scope": "Dallas/DFW",
+        "url": "https://www.oncor.com/content/dam/oncorwww/documents/about-us/transmission-system/determining-the-need-for-new-lines/Retail%20Customer%20-%20Oncor%20Standard%20520-106%20%28formerly%20500-251%29.pdf.coredownload.pdf",
+        "objective": "Review transmission-level interconnection standards (69kV+).",
+    },
+    {
+        "category": "Electric Utility",
+        "portal_name": "AEP Texas New Service Portal",
+        "metro_scope": "Texas",
+        "url": "https://www.aeptexas.com/business/builders/newservice",
+        "objective": "Submit service inquiries for sites in AEP Texas territory.",
+    },
+    {
+        "category": "ERCOT & Regulatory",
+        "portal_name": "ERCOT Large Load Integration",
+        "metro_scope": "Texas",
+        "url": "https://www.ercot.com/services/rq/large-load-integration",
+        "objective": "Track and align large-load integration requirements and process steps.",
+    },
+    {
+        "category": "ERCOT & Regulatory",
+        "portal_name": "ERCOT Large Load Working Group",
+        "metro_scope": "Texas",
+        "url": "https://www.ercot.com/committees/tac/llwg",
+        "objective": "Monitor current market and planning discussions affecting large loads.",
+    },
+    {
+        "category": "ERCOT & Regulatory",
+        "portal_name": "PUCT TDU Directory",
+        "metro_scope": "Texas",
+        "url": "https://www.puc.texas.gov/industry/electric/directories/tdu/search_tdu/Default.aspx",
+        "objective": "Confirm utility territory and regulated transmission/distribution providers.",
+    },
+    {
+        "category": "Planning & Zoning",
+        "portal_name": "City of Houston Planning & Development",
+        "metro_scope": "Houston",
+        "url": "https://www.houstonplanning.com/",
+        "objective": "Review zoning, permitting, and planning requirements.",
+    },
+    {
+        "category": "Planning & Zoning",
+        "portal_name": "Harris County",
+        "metro_scope": "Houston",
+        "url": "https://www.harriscountytx.gov/",
+        "objective": "Validate county-level planning, permitting, and jurisdictional constraints.",
+    },
+    {
+        "category": "Planning & Zoning",
+        "portal_name": "Dallas Planning & Urban Design",
+        "metro_scope": "Dallas/DFW",
+        "url": "https://dallascityhall.com/departments/pnv/Pages/default.aspx",
+        "objective": "Confirm city planning and land-use controls in Dallas.",
+    },
+    {
+        "category": "Planning & Zoning",
+        "portal_name": "Dallas County",
+        "metro_scope": "Dallas/DFW",
+        "url": "https://www.dallascounty.org/",
+        "objective": "Validate county-level zoning and permitting dependencies.",
+    },
+    {
+        "category": "Water & Public Works",
+        "portal_name": "Houston Water",
+        "metro_scope": "Houston",
+        "url": "https://www.houstonwater.org/",
+        "objective": "Assess water/sewer service availability and infrastructure process.",
+    },
+    {
+        "category": "Water & Public Works",
+        "portal_name": "Dallas Water Utilities",
+        "metro_scope": "Dallas/DFW",
+        "url": "https://dallascityhall.com/departments/waterutilities/Pages/default.aspx",
+        "objective": "Assess water utility service and approval pathways for the parcel.",
+    },
+    {
+        "category": "Fiber Providers",
+        "portal_name": "AT&T Business",
+        "metro_scope": "Texas",
+        "url": "https://www.business.att.com/",
+        "objective": "Start enterprise fiber and connectivity qualification for target address.",
+    },
+    {
+        "category": "Fiber Providers",
+        "portal_name": "Lumen Business",
+        "metro_scope": "Texas",
+        "url": "https://www.lumen.com/en-us/business.html",
+        "objective": "Request carrier availability and backbone options.",
+    },
+    {
+        "category": "Fiber Providers",
+        "portal_name": "Zayo",
+        "metro_scope": "Texas",
+        "url": "https://www.zayo.com/",
+        "objective": "Assess long-haul and metro fiber access around the parcel.",
+    },
+    {
+        "category": "Fiber Providers",
+        "portal_name": "Crown Castle",
+        "metro_scope": "Texas",
+        "url": "https://www.crowncastle.com/",
+        "objective": "Check fiber and edge-infrastructure proximity and service options.",
+    },
+]
 UTILITY_UNKNOWN_VALUES = {"", "unknown", "n/a", "na", "none", "null"}
 DRAWER_STATUS_OPTIONS = ["New", "Researching", "Contacted", "Underwritten", "LOI", "Pass"]
 DRAWER_PRIORITY_OPTIONS = ["High", "Medium", "Low"]
+ADDRESS_PLACEHOLDER_VALUES = {
+    "",
+    "unknown address",
+    "unknown",
+    "n/a",
+    "na",
+    "none",
+    "null",
+    "address pending (parcel-only reference)",
+}
 
 
 def _is_running_in_docker() -> bool:
     return Path("/.dockerenv").exists()
+
+
+def _is_running_on_cloud_run() -> bool:
+    return bool(os.getenv("K_SERVICE", "").strip())
+
+
+def _is_localhost_url(url: str) -> bool:
+    host = (urlsplit((url or "").strip()).hostname or "").strip().lower()
+    return host in {"localhost", "127.0.0.1", "::1"}
+
+
+def _outreach_address(address: str, parcel_id: str) -> str:
+    candidate = str(address or "").strip()
+    if candidate.lower() in ADDRESS_PLACEHOLDER_VALUES:
+        parcel_ref = str(parcel_id or "").strip()
+        if parcel_ref:
+            return f"Parcel ID {parcel_ref} (address pending)"
+        return "Address pending"
+    return candidate
 
 
 def _default_moltbot_api_url() -> str:
@@ -391,6 +569,102 @@ def _parse_state_codes(raw_state_codes: str) -> list[str]:
 
         normalized_codes.append(upper_token)
     return sorted(set(normalized_codes))
+
+
+def _query_param_value(name: str) -> str:
+    value = st.query_params.get(name, "")
+    if isinstance(value, list):
+        if not value:
+            return ""
+        value = value[0]
+    return str(value).strip()
+
+
+def _mask_text(value: str, *, prefix: int = 2, suffix: int = 2) -> str:
+    text = str(value or "").strip()
+    if not text:
+        return ""
+    if len(text) <= prefix + suffix:
+        return "*" * len(text)
+    middle_len = len(text) - prefix - suffix
+    return f"{text[:prefix]}{'*' * middle_len}{text[-suffix:]}"
+
+
+def _display_parcel_id(parcel_id: str, *, obscure_identity: bool) -> str:
+    text = str(parcel_id or "").strip()
+    if not text:
+        return "--"
+    if not obscure_identity:
+        return text
+    return _mask_text(text, prefix=2, suffix=2)
+
+
+def _display_owner_name(owner_name: str, *, obscure_identity: bool) -> str:
+    text = str(owner_name or "").strip()
+    if not text:
+        return "--"
+    if not obscure_identity:
+        return text
+    return _mask_text(text, prefix=1, suffix=1)
+
+
+def _with_identity_display_columns(df: pd.DataFrame, *, obscure_identity: bool) -> pd.DataFrame:
+    out = df.copy()
+    if "parcel_id" in out.columns:
+        out["parcel_id_display"] = (
+            out["parcel_id"]
+            .fillna("")
+            .astype(str)
+            .map(lambda value: _display_parcel_id(value, obscure_identity=obscure_identity))
+        )
+    else:
+        out["parcel_id_display"] = "--"
+
+    if "owner_name" in out.columns:
+        out["owner_name_display"] = (
+            out["owner_name"]
+            .fillna("")
+            .astype(str)
+            .map(lambda value: _display_owner_name(value, obscure_identity=obscure_identity))
+        )
+    else:
+        out["owner_name_display"] = "--"
+    return out
+
+
+def _obscure_identity_for_display(df: pd.DataFrame, *, obscure_identity: bool) -> pd.DataFrame:
+    if not obscure_identity:
+        return df
+    out = df.copy()
+    if "parcel_id" in out.columns:
+        out["parcel_id"] = (
+            out["parcel_id"]
+            .fillna("")
+            .astype(str)
+            .map(lambda value: _display_parcel_id(value, obscure_identity=True))
+        )
+    if "owner_name" in out.columns:
+        out["owner_name"] = (
+            out["owner_name"]
+            .fillna("")
+            .astype(str)
+            .map(lambda value: _display_owner_name(value, obscure_identity=True))
+        )
+    if "OWNER_NAME" in out.columns:
+        out["OWNER_NAME"] = (
+            out["OWNER_NAME"]
+            .fillna("")
+            .astype(str)
+            .map(lambda value: _display_owner_name(value, obscure_identity=True))
+        )
+    return out
+
+
+def _build_property_profile_url(parcel_id: str) -> str:
+    normalized_id = str(parcel_id or "").strip()
+    if not normalized_id:
+        return "?view=property_profile"
+    return f"?view=property_profile&parcel_id={quote_plus(normalized_id)}"
 
 
 def _infer_metro_label_from_config(config_path: str) -> str:
@@ -828,12 +1102,9 @@ def _ensure_owner_columns(df: pd.DataFrame) -> pd.DataFrame:
     out["owner_name"] = owner_values
     if "OWNER_NAME" in out.columns:
         out["OWNER_NAME"] = owner_values
-    out["owner_normalized"] = owner_values.astype(str).str.upper().str.strip()
-    out["owner_is_corporate"] = out["owner_normalized"].str.contains(
-        r"\b(?:LLC|INC|LTD|LP|LLP|CORP|CORPORATION|CO)\b",
-        regex=True,
-        na=False,
-    )
+    out["owner_normalized"] = owner_values.map(normalize_owner_name)
+    out["owner_type"] = classify_owner_series(owner_values)
+    out["owner_is_corporate"] = owner_is_corporate_series(out["owner_normalized"])
     inferred_mw = (
         out.get("inferred_mw_band", pd.Series("", index=out.index))
         .fillna("")
@@ -1000,6 +1271,114 @@ def _infer_moltbot_defaults(selected_row: pd.Series, *, fallback_target_mw: floa
     }
 
 
+def _portal_targets_for_context(
+    *,
+    metro: str,
+    include_categories: set[str] | None = None,
+) -> list[dict[str, str]]:
+    metro_norm = str(metro or "").strip().lower()
+    selected_categories: set[str] | None
+    if include_categories is None:
+        selected_categories = None
+    else:
+        selected_categories = {str(item).strip() for item in include_categories}
+    targets: list[dict[str, str]] = []
+    for entry in PORTAL_REFERENCE_CATALOG:
+        category = str(entry.get("category", "")).strip()
+        if selected_categories is not None and category not in selected_categories:
+            continue
+        scope = str(entry.get("metro_scope", "")).strip().lower()
+        if metro_norm:
+            if scope == "houston" and "houston" not in metro_norm:
+                continue
+            if scope in {"dallas", "dfw", "dallas/dfw"} and not any(
+                token in metro_norm for token in ("dallas", "dfw")
+            ):
+                continue
+        targets.append(dict(entry))
+    return targets
+
+
+def _prepare_portal_agent_payload(
+    selected_row: pd.Series,
+    *,
+    fallback_target_mw: float,
+    include_categories: set[str] | None = None,
+) -> dict[str, object]:
+    defaults = _infer_moltbot_defaults(selected_row, fallback_target_mw=fallback_target_mw)
+    lat_value = _row_first_numeric_value(selected_row, ("lat", "latitude"), default=float("nan"))
+    lon_value = _row_first_numeric_value(selected_row, ("lon", "longitude"), default=float("nan"))
+    acreage_value = _row_first_numeric_value(selected_row, ("acreage", "GIS_AREA"), default=float("nan"))
+    targets = _portal_targets_for_context(
+        metro=str(defaults.get("metro", "")),
+        include_categories=include_categories,
+    )
+    context: dict[str, object] = {
+        "parcel_id": str(defaults.get("parcel_id", "")).strip(),
+        "owner_name": str(defaults.get("owner_name", "")).strip(),
+        "address": str(defaults.get("address", "")).strip(),
+        "metro": str(defaults.get("metro", "")).strip(),
+        "utility_name": str(defaults.get("utility_name", "")).strip(),
+        "territory": str(defaults.get("territory", "")).strip(),
+        "target_mw": float(defaults.get("target_mw", fallback_target_mw)),
+        "source_config": str(defaults.get("source_config", "")).strip(),
+    }
+    if not np.isnan(acreage_value):
+        context["acreage"] = float(acreage_value)
+    if not np.isnan(lat_value) and not np.isnan(lon_value):
+        context["coordinates"] = {"lat": float(lat_value), "lon": float(lon_value)}
+
+    return {
+        "agent_name": "texas_portal_validation_agent",
+        "version": "1.0",
+        "generated_at_utc": pd.Timestamp.utcnow().isoformat(),
+        "context": context,
+        "portal_targets": targets,
+        "required_outputs": [
+            "Portal-by-portal status (completed, blocked, pending)",
+            "Capacity/zoning/water/fiber findings tied to parcel_id",
+            "Source URLs and document IDs for each finding",
+            "Recommended follow-up actions with owner and due date",
+        ],
+    }
+
+
+def _build_portal_agent_brief(payload: dict[str, object]) -> str:
+    context = payload.get("context") or {}
+    portal_targets = payload.get("portal_targets") or []
+    lines: list[str] = [
+        "# Texas Portal Validation Agent Brief",
+        "",
+        f"- Parcel ID: {context.get('parcel_id', '')}",
+        f"- Address: {context.get('address', '')}",
+        f"- Metro: {context.get('metro', '')}",
+        f"- Target MW: {context.get('target_mw', '')}",
+        f"- Utility: {context.get('utility_name', '')}",
+        "",
+        "## Objectives",
+        "1. Validate utility, regulatory, zoning, water, and fiber readiness for this parcel.",
+        "2. Capture source-backed findings and call out blockers early.",
+        "3. Return a concise action plan with owner and timeline.",
+        "",
+        "## Portal Task List",
+    ]
+    for idx, entry in enumerate(portal_targets, start=1):
+        lines.append(
+            f"{idx}. {entry.get('category', '')} | {entry.get('portal_name', '')} | "
+            f"{entry.get('url', '')} | Objective: {entry.get('objective', '')}"
+        )
+    lines.extend(
+        [
+            "",
+            "## Output Contract",
+            "- Return JSON with keys: summary, tasks, risks, next_actions.",
+            "- Each task item must include: portal_name, status, evidence_url, notes.",
+            "- Include explicit blocker reasons for incomplete tasks.",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def _normalize_bool_series(series: pd.Series) -> pd.Series:
     if pd.api.types.is_bool_dtype(series):
         return series.fillna(False).astype(bool)
@@ -1113,9 +1492,11 @@ def _with_power_capacity_columns(df: pd.DataFrame, target_capacity_mw: float) ->
     return out
 
 
-def _build_decision_matrix(view_df: pd.DataFrame) -> pd.DataFrame:
+def _build_decision_matrix(view_df: pd.DataFrame, *, obscure_identity: bool = False) -> pd.DataFrame:
     if view_df.empty:
-        return pd.DataFrame(columns=["Parcel ID", "Owner", "Score", "MW Likelihood", "Acreage", "_row_pos"])
+        return pd.DataFrame(
+            columns=["Parcel ID", "Owner", "Owner Type", "Score", "MW Likelihood", "Acreage", "_row_pos"]
+        )
 
     base = view_df.reset_index(drop=True).copy()
     owner_col = _first_existing_column(base, ("owner_name", "OWNER_NAME", "owner"))
@@ -1123,8 +1504,28 @@ def _build_decision_matrix(view_df: pd.DataFrame) -> pd.DataFrame:
     acreage_col = _first_existing_column(base, ("GIS_AREA", "acreage"))
 
     matrix = pd.DataFrame(index=base.index)
-    matrix["Parcel ID"] = base.get("parcel_id", pd.Series("", index=base.index)).fillna("").astype(str).str.strip()
-    matrix["Owner"] = base.get(owner_col, pd.Series("", index=base.index)).fillna("").astype(str).str.strip()
+    matrix["Parcel ID"] = (
+        base.get("parcel_id", pd.Series("", index=base.index))
+        .fillna("")
+        .astype(str)
+        .str.strip()
+        .map(lambda value: _display_parcel_id(value, obscure_identity=obscure_identity))
+    )
+    matrix["Owner"] = (
+        base.get(owner_col, pd.Series("", index=base.index))
+        .fillna("")
+        .astype(str)
+        .str.strip()
+        .map(lambda value: _display_owner_name(value, obscure_identity=obscure_identity))
+    )
+    matrix["Owner Type"] = (
+        base.get("owner_type", pd.Series("UNKNOWN", index=base.index))
+        .fillna("UNKNOWN")
+        .astype(str)
+        .str.strip()
+        .str.upper()
+        .replace({"": "UNKNOWN"})
+    )
     matrix["Score"] = (
         pd.to_numeric(base.get("score", pd.Series(np.nan, index=base.index)), errors="coerce")
         .fillna(0)
@@ -1222,6 +1623,8 @@ def _prepare_gmail_export_frame(view_df: pd.DataFrame) -> pd.DataFrame:
         export_df["owner_name"] = export_df[owner_col]
     elif not owner_col:
         export_df["owner_name"] = ""
+    if "owner_type" not in export_df.columns:
+        export_df["owner_type"] = classify_owner_series(export_df["owner_name"])
 
     if "utility_contact_email" not in export_df.columns:
         export_df["utility_contact_email"] = ""
@@ -1263,6 +1666,7 @@ def _prepare_gmail_export_frame(view_df: pd.DataFrame) -> pd.DataFrame:
     gmail_cols = [
         "parcel_id",
         "owner_name",
+        "owner_type",
         "address",
         "latitude",
         "longitude",
@@ -1296,9 +1700,17 @@ def _render_drawer_section(title: str, fields: list[tuple[str, str]]) -> None:
         )
 
 
-def _render_parcel_drawer(selected_row: pd.Series, *, target_capacity_mw: float) -> None:
+def _render_parcel_drawer(
+    selected_row: pd.Series,
+    *,
+    target_capacity_mw: float,
+    obscure_identity: bool = False,
+) -> None:
     parcel_id = _row_first_nonempty_value(selected_row, ("parcel_id",), default="")
     owner_name = _row_first_nonempty_value(selected_row, ("owner_name", "OWNER_NAME"), default="--")
+    parcel_id_display = _display_parcel_id(parcel_id, obscure_identity=obscure_identity)
+    owner_name_display = _display_owner_name(owner_name, obscure_identity=obscure_identity)
+    owner_type = _row_first_nonempty_value(selected_row, ("owner_type",), default="UNKNOWN")
     acreage_value = _row_first_numeric_value(selected_row, ("GIS_AREA", "acreage"), default=np.nan)
     score_value = _row_first_numeric_value(selected_row, ("score",), default=np.nan)
     likelihood_value = _row_first_nonempty_value(
@@ -1313,8 +1725,9 @@ def _render_parcel_drawer(selected_row: pd.Series, *, target_capacity_mw: float)
     _render_drawer_section(
         "Overview",
         [
-            ("Parcel ID", parcel_id or "--"),
-            ("Owner", owner_name),
+            ("Parcel ID", parcel_id_display),
+            ("Owner", owner_name_display),
+            ("Owner Type", owner_type),
             ("Acreage", _format_display_number(acreage_value, decimals=2)),
             ("Score", _format_display_number(score_value, decimals=0)),
             ("Metro", metro_value),
@@ -1411,6 +1824,16 @@ def _render_parcel_drawer(selected_row: pd.Series, *, target_capacity_mw: float)
     with action_col4:
         with st.expander("Copy Parcel JSON", expanded=False):
             st.code(json.dumps(_series_to_json_dict(selected_row), indent=2), language="json")
+    if parcel_id:
+        property_profile_url = _build_property_profile_url(parcel_id)
+        st.markdown(
+            (
+                "<a href=\""
+                f"{property_profile_url}"
+                "\" target=\"_blank\" rel=\"noopener noreferrer\">Open Property Profile Page</a>"
+            ),
+            unsafe_allow_html=True,
+        )
 
     st.divider()
     st.markdown("**Tracking Notes (Google Sheets)**")
@@ -1601,6 +2024,162 @@ def _render_parcel_drawer(selected_row: pd.Series, *, target_capacity_mw: float)
     st.markdown("</div>", unsafe_allow_html=True)
 
 
+def _build_single_property_map_points(
+    selected_row: pd.Series,
+    *,
+    metro_sources: dict[str, tuple[str, str]],
+    target_capacity_mw: float,
+) -> pd.DataFrame:
+    profile_view = pd.DataFrame([selected_row]).copy()
+    profile_view = _ensure_owner_columns(profile_view)
+    profile_view = _with_power_capacity_columns(
+        profile_view,
+        target_capacity_mw=target_capacity_mw,
+    )
+    profile_view["score"] = _score_series(profile_view).fillna(0)
+    profile_view["parcel_id"] = profile_view["parcel_id"].fillna("").astype(str).str.strip()
+    profile_view = _attach_coordinates_by_metro(profile_view, metro_sources=metro_sources)
+
+    fallback_parcels_path: str | None = None
+    fallback_parcel_id_field: str | None = None
+    if len(metro_sources) == 1:
+        fallback_parcels_path, fallback_parcel_id_field = next(iter(metro_sources.values()))
+
+    return _build_map_points_from_view(
+        view_df=profile_view,
+        parcels_path=fallback_parcels_path,
+        parcel_id_field=fallback_parcel_id_field,
+        top_n=1,
+    )
+
+
+def _render_property_profile_page(
+    selected_row: pd.Series,
+    *,
+    metro_sources: dict[str, tuple[str, str]],
+    target_capacity_mw: float,
+    obscure_identity: bool,
+) -> None:
+    parcel_id = _row_first_nonempty_value(selected_row, ("parcel_id",), default="")
+    parcel_label = _display_parcel_id(parcel_id, obscure_identity=obscure_identity)
+    owner_name = _row_first_nonempty_value(selected_row, ("owner_name", "OWNER_NAME"), default="--")
+    owner_label = _display_owner_name(owner_name, obscure_identity=obscure_identity)
+    metro_value = _row_first_nonempty_value(selected_row, ("metro",), default="--")
+    acreage_value = _row_first_numeric_value(selected_row, ("GIS_AREA", "acreage"), default=np.nan)
+    score_value = _row_first_numeric_value(selected_row, ("score",), default=np.nan)
+    utility_status = _row_first_nonempty_value(
+        selected_row,
+        ("utility_capacity_status",),
+        default="Not confirmed",
+    )
+    inferred_mw = _row_first_nonempty_value(
+        selected_row,
+        ("mw_likelihood", "inferred_mw_band"),
+        default="LOW",
+    ).upper()
+
+    st.markdown(
+        f"""
+        <div class="hero">
+          <h1>Property Profile</h1>
+          <p>Single-site marketing view for parcel diligence and outreach packaging.</p>
+          <p><span class="code-chip">Parcel: {parcel_label}</span></p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown("<a href=\"./\" target=\"_self\">Back to Explorer</a>", unsafe_allow_html=True)
+
+    summary_col1, summary_col2, summary_col3, summary_col4 = st.columns(4)
+    summary_col1.metric("Parcel", parcel_label)
+    summary_col2.metric("Owner", owner_label)
+    summary_col3.metric("Score", _format_display_number(score_value, decimals=0))
+    summary_col4.metric("Acreage", _format_display_number(acreage_value, decimals=2))
+
+    summary_col5, summary_col6, summary_col7 = st.columns(3)
+    summary_col5.metric("Metro", metro_value)
+    summary_col6.metric("MW Likelihood", inferred_mw)
+    summary_col7.metric("Utility Status", utility_status)
+
+    st.write("### Site Map")
+    profile_map_df = _build_single_property_map_points(
+        selected_row,
+        metro_sources=metro_sources,
+        target_capacity_mw=target_capacity_mw,
+    )
+    if profile_map_df.empty:
+        st.warning("Map coordinates are unavailable for this parcel in the current profile context.")
+    else:
+        profile_map_df = _with_identity_display_columns(
+            profile_map_df,
+            obscure_identity=obscure_identity,
+        )
+        st.pydeck_chart(
+            _build_map(
+                profile_map_df,
+                zoom=11.5,
+                pitch=0,
+                bearing=0,
+                layer_id="property-parcel",
+                opacity=0.9,
+            ),
+            use_container_width=True,
+        )
+
+    st.write("### Parcel Data")
+    parcel_data = pd.DataFrame([selected_row]).copy()
+    parcel_data = _ensure_owner_columns(parcel_data)
+    parcel_data = _with_power_capacity_columns(parcel_data, target_capacity_mw=target_capacity_mw)
+    parcel_data = _obscure_identity_for_display(parcel_data, obscure_identity=obscure_identity)
+    preferred_cols = [
+        "parcel_id",
+        "owner_name",
+        "owner_type",
+        "metro",
+        "acreage",
+        "score",
+        "utility_capacity_status",
+        "utility_capacity_mw",
+        "utility_capacity_confirmed",
+        "utility_meets_target_mw",
+        "inferred_mw_band",
+        "inferred_mw_estimated_range_mw",
+        "nearest_substation_id",
+        "nearest_substation_kv",
+        "distance_power_m",
+        "distance_fiber_m",
+        "floodplain_overlap_pct",
+        "within_water_district",
+        "market_signal_score",
+        "market_signal_tier",
+    ]
+    available_cols = [col for col in preferred_cols if col in parcel_data.columns]
+    if available_cols:
+        st.dataframe(
+            parcel_data[available_cols],
+            use_container_width=True,
+            hide_index=True,
+        )
+    else:
+        st.dataframe(parcel_data, use_container_width=True, hide_index=True)
+
+    export_col1, export_col2 = st.columns(2)
+    export_col1.download_button(
+        "Download Property JSON",
+        data=json.dumps(_series_to_json_dict(selected_row), indent=2).encode("utf-8"),
+        file_name=f"property_profile_{parcel_id or 'selected'}.json",
+        mime="application/json",
+        use_container_width=True,
+    )
+    export_col2.download_button(
+        "Download Property CSV",
+        data=parcel_data.to_csv(index=False).encode("utf-8"),
+        file_name=f"property_profile_{parcel_id or 'selected'}.csv",
+        mime="text/csv",
+        use_container_width=True,
+    )
+
+
 def _parcel_table_column_config() -> dict[str, object]:
     return {
         "rank": st.column_config.NumberColumn(
@@ -1619,6 +2198,10 @@ def _parcel_table_column_config() -> dict[str, object]:
         "owner_name": st.column_config.TextColumn(
             "Owner",
             help="Owner of record from parcel data. Use title search for legal ownership confirmation.",
+        ),
+        "owner_type": st.column_config.TextColumn(
+            "Owner Type",
+            help="Rule-based owner classification used to hide non-actionable utility/government parcels.",
         ),
         "OWNER_NAME": st.column_config.TextColumn(
             "Owner (Source)",
@@ -2053,6 +2636,8 @@ def _build_view_df(
     mw_likely_high_medium: bool,
     min_substation_strength_score: int,
     max_market_signal_score: int | None,
+    hide_utility_owned: bool,
+    hide_government_owned: bool,
     exclude_upgrade_required: bool,
     delivery_within_years: int | None,
     min_score: int,
@@ -2141,6 +2726,16 @@ def _build_view_df(
             ].copy()
         else:
             filtered = filtered.iloc[0:0].copy()
+
+    if hide_utility_owned and "owner_type" in filtered.columns:
+        filtered = filtered.loc[
+            filtered["owner_type"].fillna("").astype(str).str.upper().ne(OWNER_TYPE_UTILITY)
+        ].copy()
+
+    if hide_government_owned and "owner_type" in filtered.columns:
+        filtered = filtered.loc[
+            filtered["owner_type"].fillna("").astype(str).str.upper().ne(OWNER_TYPE_GOVERNMENT)
+        ].copy()
 
     if confidence_only:
         filtered = filtered.loc[
@@ -2490,18 +3085,26 @@ def _render_metrics(
     col4.metric("New / Dropped", f"{new_count} / {dropped_count}")
 
 
-def _build_map(map_df: pd.DataFrame) -> pdk.Deck:
+def _build_map(
+    map_df: pd.DataFrame,
+    *,
+    zoom: float = 7,
+    pitch: float = 22,
+    bearing: float = 8,
+    layer_id: str = "ranked-parcels",
+    opacity: float = 0.78,
+) -> pdk.Deck:
     view_state = pdk.ViewState(
         latitude=float(map_df["lat"].mean()),
         longitude=float(map_df["lon"].mean()),
-        zoom=7,
-        pitch=22,
-        bearing=8,
+        zoom=float(zoom),
+        pitch=float(pitch),
+        bearing=float(bearing),
     )
     layer = pdk.Layer(
         "ScatterplotLayer",
         data=map_df,
-        id="ranked-parcels",
+        id=layer_id,
         get_position="[lon, lat]",
         get_fill_color="[fill_r, fill_g, fill_b]",
         get_radius="radius_m",
@@ -2510,7 +3113,7 @@ def _build_map(map_df: pd.DataFrame) -> pdk.Deck:
         stroked=True,
         get_line_color=st.session_state.get("map_line_color", [245, 249, 246]),
         line_width_min_pixels=1,
-        opacity=0.78,
+        opacity=float(opacity),
     )
     return pdk.Deck(
         layers=[layer],
@@ -2522,9 +3125,9 @@ def _build_map(map_df: pd.DataFrame) -> pdk.Deck:
         tooltip={
             "html": (
                 "<b>Rank:</b> {rank}<br/>"
-                "<b>Parcel:</b> {parcel_id}<br/>"
+                "<b>Parcel:</b> {parcel_id_display}<br/>"
                 "<b>Metro:</b> {metro}<br/>"
-                "<b>Owner:</b> {owner_name}<br/>"
+                "<b>Owner:</b> {owner_name_display}<br/>"
                 "<b>Score:</b> {score}<br/>"
                 "<b>Acreage:</b> {acreage}<br/>"
                 "<b>Market Signal:</b> {market_signal_tier} ({market_signal_score})<br/>"
@@ -2559,6 +3162,18 @@ def main() -> None:
     )
     dark_mode = st.sidebar.toggle("Dark mode", value=True)
     _inject_styles(dark_mode)
+    if "obscure_identity" not in st.session_state:
+        st.session_state["obscure_identity"] = False
+    obscure_button_label = (
+        "Show Parcel ID + Owner"
+        if bool(st.session_state.get("obscure_identity", False))
+        else "Obscure Parcel ID + Owner"
+    )
+    if st.sidebar.button(obscure_button_label, use_container_width=True):
+        st.session_state["obscure_identity"] = not bool(st.session_state.get("obscure_identity", False))
+    obscure_identity = bool(st.session_state.get("obscure_identity", False))
+    if obscure_identity:
+        st.sidebar.caption("Parcel IDs and owner names are currently obscured in the UI.")
 
     config_files = _discover_config_files()
     if config_files:
@@ -2772,6 +3387,24 @@ def main() -> None:
     parcel_column_config = _parcel_table_column_config()
     _render_metrics(ranked_df, new_df, dropped_df)
 
+    requested_view = _query_param_value("view").lower()
+    requested_parcel_id = _query_param_value("parcel_id")
+    if requested_view == "property_profile":
+        if not requested_parcel_id:
+            st.error("Missing `parcel_id` query parameter for property profile view.")
+        else:
+            selected_profile_row = _row_for_selected_parcel(ranked_df, requested_parcel_id)
+            if selected_profile_row is None:
+                st.error(f"Parcel `{requested_parcel_id}` was not found in the loaded ranked view.")
+            else:
+                _render_property_profile_page(
+                    selected_profile_row,
+                    metro_sources=metro_sources,
+                    target_capacity_mw=TARGET_CAPACITY_MW,
+                    obscure_identity=obscure_identity,
+                )
+        return
+
     tab_ranked, tab_matrix, tab_new, tab_dropped, tab_map, tab_history, tab_config = st.tabs(
         ["Ranked", "Matrix", "New", "Dropped", "Map", "Run History", "Config"]
     )
@@ -2783,6 +3416,8 @@ def main() -> None:
     mw_likely_high_medium = False
     min_substation_strength_score = 0
     max_market_signal_score: int | None = None
+    hide_utility_owned = True
+    hide_government_owned = True
     exclude_upgrade_required = False
     delivery_within_3_years = False
     min_score = 0
@@ -2885,6 +3520,16 @@ def main() -> None:
                 value=False,
                 help="Hide parcels where utility intake indicates upgrade_required=Y.",
             )
+            hide_utility_owned = st.toggle(
+                "Hide Utility-Owned Parcels",
+                value=True,
+                help="Exclude owner_type=UTILITY rows from view and exports.",
+            )
+            hide_government_owned = st.toggle(
+                "Hide Government-Owned Parcels",
+                value=True,
+                help="Exclude owner_type=GOVERNMENT rows from view and exports.",
+            )
             delivery_within_3_years = st.toggle(
                 "Delivery within 3 years",
                 value=False,
@@ -2934,6 +3579,8 @@ def main() -> None:
                 mw_likely_high_medium=mw_likely_high_medium,
                 min_substation_strength_score=min_substation_strength_score,
                 max_market_signal_score=max_market_signal_score,
+                hide_utility_owned=hide_utility_owned,
+                hide_government_owned=hide_government_owned,
                 exclude_upgrade_required=exclude_upgrade_required,
                 delivery_within_years=3 if delivery_within_3_years else None,
                 min_score=min_score,
@@ -2991,7 +3638,10 @@ def main() -> None:
                 st.session_state["compact_mode"] = bool(compact_mode)
 
                 if compact_mode:
-                    matrix_df = _build_decision_matrix(ranked_table)
+                    matrix_df = _build_decision_matrix(
+                        ranked_table,
+                        obscure_identity=obscure_identity,
+                    )
                     drawer_open = bool(st.session_state.get("parcel_drawer_open", True))
                     if drawer_open:
                         matrix_col, drawer_col = st.columns([0.68, 0.32], gap="medium")
@@ -2999,15 +3649,25 @@ def main() -> None:
                         matrix_col, drawer_col = st.columns([0.94, 0.06], gap="small")
 
                     with matrix_col:
-                        st.caption("5-column decision matrix. Streamlit dataframe virtualization handles large row counts.")
+                        st.caption("6-column decision matrix. Streamlit dataframe virtualization handles large row counts.")
                         matrix_event = st.dataframe(
-                            matrix_df[["Parcel ID", "Owner", "Score", "MW Likelihood", "Acreage"]],
+                            matrix_df[
+                                [
+                                    "Parcel ID",
+                                    "Owner",
+                                    "Owner Type",
+                                    "Score",
+                                    "MW Likelihood",
+                                    "Acreage",
+                                ]
+                            ],
                             use_container_width=True,
                             hide_index=True,
                             height=620,
                             column_config={
                                 "Parcel ID": st.column_config.TextColumn("Parcel ID", width="medium"),
                                 "Owner": st.column_config.TextColumn("Owner", width="large"),
+                                "Owner Type": st.column_config.TextColumn("Owner Type", width="small"),
                                 "Score": st.column_config.NumberColumn("Score", width="small", format="%d"),
                                 "MW Likelihood": st.column_config.TextColumn("MW Likelihood", width="small"),
                                 "Acreage": st.column_config.NumberColumn("Acreage", width="small", format="%.2f"),
@@ -3050,13 +3710,18 @@ def main() -> None:
                                 _render_parcel_drawer(
                                     selected_parcel_row,
                                     target_capacity_mw=TARGET_CAPACITY_MW,
+                                    obscure_identity=obscure_identity,
                                 )
                         else:
                             st.caption("Drawer collapsed")
                 else:
                     st.caption("Advanced full table mode")
-                    st.dataframe(
+                    ranked_table_display = _obscure_identity_for_display(
                         ranked_table,
+                        obscure_identity=obscure_identity,
+                    )
+                    st.dataframe(
+                        ranked_table_display,
                         use_container_width=True,
                         hide_index=True,
                         height=700,
@@ -3091,6 +3756,11 @@ def main() -> None:
                     st.info("Triggers the local GridScope-MoltBot Docker service to handle outreach, tracking, and follow-ups automatically.")
                     
                     molt_api_url = st.text_input("MoltBot API URL", value=_default_moltbot_api_url())
+                    if _is_running_on_cloud_run() and _is_localhost_url(molt_api_url):
+                        st.warning(
+                            "Cloud Run runtime detected. `localhost` points to this UI container, not your "
+                            "MoltBot service. Set MoltBot API URL to a reachable deployed endpoint."
+                        )
                     if _is_running_in_docker():
                         st.caption(
                             "Docker UI detected: `localhost` points to this UI container. "
@@ -3190,6 +3860,11 @@ def main() -> None:
                         if st.button("Trigger Workflow", key=f"moltbot_trigger_{selected_parcel_id}"):
                             if not molt_secret:
                                 st.error("Shared Secret is required to communicate with the MoltBot API.")
+                            elif _is_running_on_cloud_run() and _is_localhost_url(molt_api_url):
+                                st.error(
+                                    "Cannot reach MoltBot at `localhost` from Cloud Run. "
+                                    "Update MoltBot API URL to your deployed MoltBot endpoint."
+                                )
                             else:
                                 try:
                                     import requests
@@ -3205,9 +3880,13 @@ def main() -> None:
                                         default=float("nan"),
                                     )
                                     metro_payload = str(defaults.get("metro", "")).strip()
+                                    address_payload = _outreach_address(
+                                        str(defaults.get("address", "")),
+                                        selected_parcel_id,
+                                    )
                                     payload = {
                                         "parcel_id": selected_parcel_id,
-                                        "address": str(defaults.get("address", "Unknown Address")),
+                                        "address": address_payload,
                                         "target_mw": target_mw_val,
                                         "utility_name": utility_name_val.strip() or str(defaults.get("utility_name", "Unknown")),
                                         "territory": territory_val.strip() or str(defaults.get("territory", defaults.get("metro", "Unknown"))),
@@ -3289,7 +3968,7 @@ def main() -> None:
                                                     "insert into parcels "
                                                     "(parcel_id, address, utility_name, territory, target_mw, status) values "
                                                     f"('{_sql_escape(selected_parcel_id)}', "
-                                                    f"'{_sql_escape(str(defaults.get('address', 'Unknown Address')))}', "
+                                                    f"'{_sql_escape(address_payload)}', "
                                                     f"'{_sql_escape(utility_name_val.strip() or str(defaults.get('utility_name', 'Unknown')))}', "
                                                     f"'{_sql_escape(territory_val.strip() or str(defaults.get('territory', defaults.get('metro', 'Unknown'))))}', "
                                                     f"{float(target_mw_val)}, "
@@ -3312,6 +3991,196 @@ def main() -> None:
                                                 st.error(f"API Error ({resp.status_code}): {detail}")
                                 except Exception as e:
                                     st.error(f"Failed to connect to MoltBot API: {e}")
+
+                # --- Portal Integrations Agent ---
+                st.write("---")
+                st.subheader("Portal Integrations Agent")
+                with st.expander("Build Portal Validation Automation Packet"):
+                    st.info(
+                        "Build an automation-ready payload for utility, ERCOT/regulatory, zoning, water, "
+                        "and fiber portal validation tied to a selected parcel."
+                    )
+                    portal_parcel_options = (
+                        ranked_filtered_view["parcel_id"].fillna("").astype(str).str.strip().tolist()
+                    )
+                    portal_parcel_options = [parcel_id for parcel_id in portal_parcel_options if parcel_id]
+                    if not portal_parcel_options:
+                        st.info("No parcel IDs are available in the current filtered view.")
+                    else:
+                        prefill_portal_parcel_id = str(
+                            st.session_state.get("moltbot_prefill_parcel_id", "")
+                        ).strip()
+                        portal_default_index = (
+                            portal_parcel_options.index(prefill_portal_parcel_id)
+                            if prefill_portal_parcel_id in portal_parcel_options
+                            else 0
+                        )
+                        selected_portal_parcel_id = st.selectbox(
+                            "Select Parcel for Portal Agent",
+                            options=portal_parcel_options,
+                            index=portal_default_index,
+                            key="portal_agent_selected_parcel_id",
+                        )
+                        selected_portal_row = ranked_filtered_view[
+                            ranked_filtered_view["parcel_id"]
+                            .astype(str)
+                            .str.strip()
+                            .eq(str(selected_portal_parcel_id))
+                        ].iloc[0]
+                        category_options = sorted(
+                            {str(entry.get("category", "")).strip() for entry in PORTAL_REFERENCE_CATALOG}
+                        )
+                        selected_categories = set(
+                            st.multiselect(
+                                "Portal Categories",
+                                options=category_options,
+                                default=category_options,
+                                key=f"portal_agent_categories_{selected_portal_parcel_id}",
+                                help="Select which portal domains the agent should cover for this run.",
+                            )
+                        )
+                        portal_payload = _prepare_portal_agent_payload(
+                            selected_portal_row,
+                            fallback_target_mw=TARGET_CAPACITY_MW,
+                            include_categories=selected_categories,
+                        )
+                        portal_brief = _build_portal_agent_brief(portal_payload)
+                        portal_targets = portal_payload.get("portal_targets", [])
+                        st.caption(
+                            f"Prepared `{len(portal_targets)}` portal targets for agent execution."
+                        )
+
+                        portal_context = portal_payload.get("context", {})
+                        summary_col1, summary_col2, summary_col3 = st.columns(3)
+                        summary_col1.metric(
+                            "Parcel",
+                            str(portal_context.get("parcel_id") or "--"),
+                        )
+                        summary_col2.metric(
+                            "Metro",
+                            str(portal_context.get("metro") or "--"),
+                        )
+                        summary_col3.metric(
+                            "Target MW",
+                            _format_display_number(portal_context.get("target_mw"), decimals=0),
+                        )
+
+                        download_col1, download_col2 = st.columns(2)
+                        download_col1.download_button(
+                            "Download Agent Payload (JSON)",
+                            data=json.dumps(portal_payload, indent=2).encode("utf-8"),
+                            file_name=f"portal_agent_{selected_portal_parcel_id}.json",
+                            mime="application/json",
+                            use_container_width=True,
+                        )
+                        download_col2.download_button(
+                            "Download Agent Brief (Markdown)",
+                            data=portal_brief.encode("utf-8"),
+                            file_name=f"portal_agent_brief_{selected_portal_parcel_id}.md",
+                            mime="text/markdown",
+                            use_container_width=True,
+                        )
+
+                        with st.expander("Preview Agent Brief", expanded=False):
+                            st.code(portal_brief, language="markdown")
+
+                        targets_df = pd.DataFrame(portal_targets)
+                        if targets_df.empty:
+                            st.warning("No portal targets selected. Choose one or more categories.")
+                        else:
+                            link_df = targets_df[
+                                ["category", "portal_name", "metro_scope", "url", "objective"]
+                            ].copy()
+                            st.dataframe(
+                                link_df,
+                                use_container_width=True,
+                                hide_index=True,
+                            )
+
+                        portal_endpoint_path = (
+                            st.text_input(
+                                "Portal Agent Endpoint Path",
+                                value="/trigger/portal-validation",
+                                key=f"portal_agent_endpoint_path_{selected_portal_parcel_id}",
+                                help=(
+                                    "Optional: trigger your deployed agent service directly. "
+                                    "Leave default unless your API route differs."
+                                ),
+                            )
+                            .strip()
+                        )
+                        if st.button(
+                            "Trigger Portal Agent",
+                            key=f"portal_agent_trigger_{selected_portal_parcel_id}",
+                            use_container_width=True,
+                        ):
+                            if not portal_targets:
+                                st.error("Select at least one portal category before triggering.")
+                            elif not molt_secret:
+                                st.error("Shared Secret is required to communicate with the agent API.")
+                            elif _is_running_on_cloud_run() and _is_localhost_url(molt_api_url):
+                                st.error(
+                                    "Cannot reach portal agent at `localhost` from Cloud Run. "
+                                    "Update MoltBot API URL to your deployed endpoint."
+                                )
+                            else:
+                                try:
+                                    import requests
+
+                                    normalized_path = "/" + portal_endpoint_path.lstrip("/")
+                                    attempted_urls: list[str] = []
+                                    resp = None
+                                    connection_error: Exception | None = None
+                                    configured_base = molt_api_url.strip().rstrip("/")
+                                    with st.spinner("Calling portal agent API..."):
+                                        for base_url in _moltbot_api_url_candidates(molt_api_url):
+                                            attempted_urls.append(base_url)
+                                            try:
+                                                resp = requests.post(
+                                                    f"{base_url.rstrip('/')}{normalized_path}",
+                                                    headers={"X-Moltbot-Secret": molt_secret},
+                                                    json=portal_payload,
+                                                    timeout=15,
+                                                )
+                                                if configured_base and base_url != configured_base:
+                                                    st.info(
+                                                        "Primary API URL was unreachable. "
+                                                        f"Used fallback endpoint `{base_url}`."
+                                                    )
+                                                break
+                                            except requests.exceptions.ConnectionError as exc:
+                                                connection_error = exc
+                                    if resp is None:
+                                        attempted_display = ", ".join(
+                                            f"`{candidate}`" for candidate in attempted_urls
+                                        )
+                                        st.error(
+                                            "Failed to connect to portal agent API. "
+                                            f"Attempted: {attempted_display}. Error: {connection_error}"
+                                        )
+                                    elif resp.status_code in {200, 201, 202}:
+                                        try:
+                                            data = resp.json()
+                                        except Exception:
+                                            data = {"raw_response": resp.text}
+                                        st.success("Portal agent triggered successfully.")
+                                        st.json(data)
+                                    elif resp.status_code == 404:
+                                        st.warning(
+                                            f"Endpoint not found at `{normalized_path}`. "
+                                            "Use the downloaded payload/brief or add this route to your agent service."
+                                        )
+                                    else:
+                                        detail = resp.text
+                                        try:
+                                            parsed_error = resp.json()
+                                            if isinstance(parsed_error, dict):
+                                                detail = str(parsed_error.get("detail") or parsed_error)
+                                        except Exception:
+                                            pass
+                                        st.error(f"API Error ({resp.status_code}): {detail}")
+                                except Exception as exc:
+                                    st.error(f"Failed to trigger portal agent API: {exc}")
 
     with tab_matrix:
         if ranked_filtered_view.empty:
@@ -3336,6 +4205,7 @@ def main() -> None:
         else:
             view = new_df.copy()
             view["score"] = _score_series(view).fillna(0)
+            view = _obscure_identity_for_display(view, obscure_identity=obscure_identity)
             st.dataframe(
                 view.sort_values("score", ascending=False),
                 use_container_width=True,
@@ -3349,6 +4219,7 @@ def main() -> None:
         else:
             view = dropped_df.copy()
             view["score"] = _score_series(view).fillna(0)
+            view = _obscure_identity_for_display(view, obscure_identity=obscure_identity)
             st.dataframe(
                 view.sort_values("score", ascending=False),
                 use_container_width=True,
@@ -3390,6 +4261,10 @@ def main() -> None:
             if map_df.empty:
                 st.info("No parcels to plot under current filters.")
             else:
+                map_df = _with_identity_display_columns(
+                    map_df,
+                    obscure_identity=obscure_identity,
+                )
                 band_counts = (
                     ranked_filtered_view.get(
                         "inferred_mw_band", pd.Series("LOW", index=ranked_filtered_view.index)
@@ -3489,9 +4364,13 @@ def main() -> None:
                         detail_cols,
                     ].head(1)
                     if not selected_row.empty:
+                        selected_row_display = _obscure_identity_for_display(
+                            selected_row,
+                            obscure_identity=obscure_identity,
+                        )
                         st.markdown("**Selected Parcel Details**")
                         st.dataframe(
-                            selected_row,
+                            selected_row_display,
                             use_container_width=True,
                             hide_index=True,
                             column_config=parcel_column_config,
@@ -3500,8 +4379,12 @@ def main() -> None:
                     st.caption("Click a map point to inspect parcel details.")
 
                 st.markdown("**Ranked Parcels In Map View**")
-                st.dataframe(
+                map_view_display = _obscure_identity_for_display(
                     map_df[detail_cols],
+                    obscure_identity=obscure_identity,
+                )
+                st.dataframe(
+                    map_view_display,
                     use_container_width=True,
                     hide_index=True,
                     column_config=parcel_column_config,

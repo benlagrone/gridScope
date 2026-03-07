@@ -55,6 +55,11 @@ thresholds:
     - industrial
     - unrestricted
 
+filters:
+  exclude_owner_types:
+    - UTILITY
+    - GOVERNMENT
+
 scoring:
   power_near_m: 500
   power_mid_m: 1600

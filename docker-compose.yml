@@ -6,12 +6,15 @@ services:
     image: data-center-bird-dog:latest
     environment:
       APP_MODE: run
-      CONFIG_PATH: /app/config.yaml
+      CONFIG_PATH: /app/config.real.tx.yaml
       LOG_LEVEL: INFO
     volumes:
-      - ./config.yaml:/app/config.yaml:ro
-      - ./data:/app/data:ro
-      - ./outputs:/app/outputs
+      - ./config.real.tx.yaml:/app/config.real.tx.yaml:ro
+      - ./real_data:/app/real_data:ro
+      - ./data_sources:/app/data_sources:ro
+      - ./real_outputs:/app/real_outputs
+    networks:
+      - gridScope
     # Uncomment if your config points to a PostGIS service in this compose file.
     # depends_on:
     #   - postgis
@@ -23,15 +26,18 @@ services:
     image: data-center-bird-dog:latest
     environment:
       APP_MODE: ui
-      CONFIG_PATH: /app/config.yaml
+      CONFIG_PATH: /app/config.real.tx.yaml
       LOG_LEVEL: INFO
       UI_PORT: 8501
     ports:
       - "8501:8501"
     volumes:
-      - ./config.yaml:/app/config.yaml:ro
-      - ./data:/app/data:ro
-      - ./outputs:/app/outputs
+      - ./config.real.tx.yaml:/app/config.real.tx.yaml:ro
+      - ./real_data:/app/real_data:ro
+      - ./data_sources:/app/data_sources:ro
+      - ./real_outputs:/app/real_outputs
+    networks:
+      - gridScope
 
   site_scoring_api:
     build:
@@ -40,15 +46,18 @@ services:
     image: data-center-bird-dog:latest
     environment:
       APP_MODE: api
-      CONFIG_PATH: /app/config.yaml
+      CONFIG_PATH: /app/config.real.tx.yaml
       LOG_LEVEL: INFO
       API_PORT: 8080
     ports:
       - "8080:8080"
     volumes:
-      - ./config.yaml:/app/config.yaml:ro
-      - ./data:/app/data:ro
-      - ./outputs:/app/outputs
+      - ./config.real.tx.yaml:/app/config.real.tx.yaml:ro
+      - ./real_data:/app/real_data:ro
+      - ./data_sources:/app/data_sources:ro
+      - ./real_outputs:/app/real_outputs
+    networks:
+      - gridScope
 
   # Optional local PostGIS service.
   # postgis:
@@ -64,3 +73,8 @@ services:
 
 # volumes:
 #   postgis_data:
+
+networks:
+  gridScope:
+    external: true
+    name: gridScope

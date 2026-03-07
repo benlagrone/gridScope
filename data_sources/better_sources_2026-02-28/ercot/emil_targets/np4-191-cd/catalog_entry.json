@@ -1,0 +1,115 @@
+{
+  "audience_o": {
+    "item": {
+      "key": "Public"
+    }
+  },
+  "reportTypeId_i": "12332",
+  "emilId_s": "np4-191-cd",
+  "topics_o": {
+    "item": [
+      {
+        "topics_s": "Day-Ahead Market(DAM)"
+      },
+      {
+        "topics_s": "Shadow Prices"
+      },
+      {
+        "topics_s": "Disclosure Reports"
+      },
+      {
+        "topics_s": "Market Results"
+      }
+    ]
+  },
+  "xsdName_s": "Current Day Reports XSD",
+  "lastUpdatedDate_dt": "2026-02-25T05:33:13.311Z",
+  "dataPortalUrl_s": "https://data.ercot.com/data-product-details/np4-191-cd",
+  "market_s": "Nodal",
+  "misDisplayDuration_i": "31",
+  "dataPortalText_s": "Search History Data",
+  "productDescription_s": "The active and binding constraints as well as the associated shadow prices from the Day-Ahead Market for the last thirty days on a daily basis.",
+  "dataPortalIcon_s": "fas fa-external-link",
+  "channel_o": {
+    "item": [
+      {
+        "value_smv": "Public"
+      },
+      {
+        "value_smv": "EWS"
+      },
+      {
+        "value_smv": "Data Portal"
+      }
+    ]
+  },
+  "productName_s": "DAM Shadow Prices",
+  "postingType_s": "Report",
+  "misLinks_o": {
+    "item": {
+      "component": {
+        "createdDate_dt": "2026-02-09T20:03:56.596Z",
+        "type_s": "ICE Data Product",
+        "subCategories_o": {
+          "item": {
+            "subCategory_s": "DAM Results"
+          },
+          "item-list": "true"
+        },
+        "lastModifiedDate": "2026-02-09T20:03:56.596Z",
+        "url_s": "12332",
+        "internal-name": "DAM Shadow Prices",
+        "genre_s": "Markets",
+        "objectGroupId": "4755",
+        "dataClassification_s": "Public",
+        "eMILID_o": {
+          "item": {
+            "include": "/site/data/data-products/np4-191-cd.xml",
+            "datasource": "dataproducts",
+            "value": "DAM Shadow Prices",
+            "disableFlattening": "false",
+            "key": "/site/data/data-products/np4-191-cd.xml"
+          },
+          "item-list": "true"
+        },
+        "createdDate": "2026-02-09T20:03:56.596Z",
+        "lastModifiedDate_dt": "2026-02-09T20:03:56.596Z",
+        "category_s": "Day-Ahead Market",
+        "merge-strategy": "inherit-levels",
+        "content-type": "/component/mis-link",
+        "display-template": "/templates/web/components/mis-link.ftl",
+        "file-name": "9484cc35-6bc7-4514-806e-72cb085a1de2.xml",
+        "objectId": "9484cc35-6bc7-4514-806e-72cb085a1de2"
+      }
+    }
+  },
+  "securityClassification_s": "Public",
+  "generationFrequency_o": {
+    "item": {
+      "value_smv": "Event - Per DAM Run"
+    }
+  },
+  "fileType_o": {
+    "item": [
+      {
+        "value_smv": "zip"
+      },
+      {
+        "value_smv": "csv"
+      },
+      {
+        "value_smv": "xml"
+      }
+    ]
+  },
+  "showDataPortalLink_b": "true",
+  "traceability_o": {
+    "item": {
+      "component": {
+        "description_s": "NP4.5.3(2)(d)"
+      }
+    }
+  },
+  "status_s": "Active",
+  "firstRunDate_dt": "2010-11-29T06:00:00.000Z"
+}

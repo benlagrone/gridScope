@@ -1,0 +1,141 @@
+2026-03-03 17:40:17,869 DEBUG    root            Loaded Command Group: ['gcloud', 'config']
+2026-03-03 17:40:17,929 DEBUG    root            Loaded Command Group: ['gcloud', 'config', 'set']
+2026-03-03 17:40:17,929 DEBUG    root            Running [gcloud.config.set] with arguments: [SECTION/PROPERTY: "project", VALUE: "gridscope-1771989723"]
+2026-03-03 17:40:17,930 DEBUG    root            Failed to read GCE cache file: [Errno 2] No such file or directory: '/Users/benjaminlagrone/Documents/projects/real-estate/data-center-bird-dog/.gcloud/gce'
+2026-03-03 17:40:17,948 DEBUG    root            Failed to check metadata server: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+2026-03-03 17:40:17,948 DEBUG    root            On GCE from server: False
+2026-03-03 17:40:17,949 INFO     ___FILE_ONLY___ Updated property [core/project].
+
+2026-03-03 17:40:17,949 DEBUG    root            Chosen display Format:default
+2026-03-03 17:40:17,950 INFO     root            Display format: "default"
+2026-03-03 17:40:17,955 DEBUG    root            Checking for updates...
+2026-03-03 17:40:17,956 DEBUG    root            On GCE from memory cache: False
+2026-03-03 17:40:17,957 DEBUG    root            On GCE from memory cache: False
+2026-03-03 17:40:17,961 DEBUG    urllib3.connectionpool Starting new HTTPS connection (1): dl.google.com:443
+2026-03-03 17:40:17,962 DEBUG    root            Failed to perform update check.
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/urllib3/connection.py", line 206, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<3 lines>...
+        google_protocol_id=self.google_protocol_id,
+    )
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/urllib3/util/connection.py", line 62, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.9_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/urllib3/connectionpool.py", line 1096, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/urllib3/connection.py", line 764, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/urllib3/connection.py", line 214, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='dl.google.com', port=443): Failed to resolve 'dl.google.com' ([Errno 8] nodename nor servname provided, or not known)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/requests/adapters.py", line 667, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/urllib3/util/retry.py", line 536, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='dl.google.com', port=443): Max retries exceeded with url: /dl/cloudsdk/channels/rapid/components-2.json (Caused by NameResolutionError("HTTPSConnection(host='dl.google.com', port=443): Failed to resolve 'dl.google.com' ([Errno 8] nodename nor servname provided, or not known)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/gcloud_main.py", line 62, in UpdateCheck
+    update_manager.UpdateManager.PerformUpdateCheck(command_path=command_path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/updater/update_manager.py", line 318, in PerformUpdateCheck
+    manager._PerformUpdateCheck(command_path, force=force)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/updater/update_manager.py", line 735, in _PerformUpdateCheck
+    (_, diff) = self._GetStateAndDiff(
+                ~~~~~~~~~~~~~~~~~~~~~^
+        command_path=installers.UPDATE_MANAGER_COMMAND_PATH)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/updater/update_manager.py", line 689, in _GetStateAndDiff
+    latest_snapshot = self._GetLatestSnapshot(version=version,
+                                              command_path=command_path)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/updater/update_manager.py", line 672, in _GetLatestSnapshot
+    return snapshots.ComponentSnapshot.FromURLs(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        *effective_url.split(','), command_path=command_path)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/updater/snapshots.py", line 176, in FromURLs
+    (ComponentSnapshot._DictFromURL(
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        url, command_path, is_extra_repo=(url != first)),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/updater/snapshots.py", line 200, in _DictFromURL
+    response = installers.MakeRequest(url, command_path)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/updater/installers.py", line 115, in MakeRequest
+    return _RawRequest(url, headers=headers, timeout=timeout)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/updater/installers.py", line 163, in _RawRequest
+    return retryer.RetryOnException(
+           ~~~~~~~~~~~~~~~~~~~~~~~~^
+        _ExecuteRequestAndRaiseExceptions,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        should_retry_if=RetryIf,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+        sleep_ms=500)
+        ^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/util/retry.py", line 201, in RetryOnException
+    exceptions.reraise(exc_info[1], tb=exc_info[2])
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/exceptions.py", line 149, in reraise
+    six.reraise(type(exc_value), exc_value, tb)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/six/__init__.py", line 719, in reraise
+    raise value
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/util/retry.py", line 182, in TryFunc
+    return func(*args, **kwargs), None
+           ~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/updater/installers.py", line 196, in _ExecuteRequestAndRaiseExceptions
+    response = requests_session.get(
+        url, headers=headers, timeout=timeout, stream=True)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/requests/sessions.py", line 602, in get
+    return self.request("GET", url, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/transport.py", line 281, in WrappedRequest
+    response = orig_request(*modified_args, **modified_kwargs)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/googlecloudsdk/core/requests.py", line 658, in WrappedRequest
+    return orig_request_method(*args, **kwargs)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/opt/homebrew/Caskroom/gcloud-cli/547.0.0/google-cloud-sdk/lib/third_party/requests/adapters.py", line 700, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='dl.google.com', port=443): Max retries exceeded with url: /dl/cloudsdk/channels/rapid/components-2.json (Caused by NameResolutionError("HTTPSConnection(host='dl.google.com', port=443): Failed to resolve 'dl.google.com' ([Errno 8] nodename nor servname provided, or not known)"))

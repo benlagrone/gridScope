@@ -4,7 +4,10 @@ from __future__ import annotations
 import argparse
 import traceback
 
+from data_center_bird_dog.env_loader import load_project_dotenv
 from data_center_bird_dog.scheduler import run_scheduled_pipeline
+
+load_project_dotenv()
 
 
 def _parse_args() -> argparse.Namespace:

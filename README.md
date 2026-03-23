@@ -165,26 +165,27 @@ The UI lets you:
 - Review ranked/new/dropped outputs
 - Explore top-ranked parcels on a map
 - Inspect run history from the configured database
+- Screen parcels by inferred current land use from owner-name and zoning signals
 
 ### Drawer Persistence via Google Sheets (No App DB Changes)
 
 The parcel drawer can store operator fields (status, priority, follow-up date, next action, contact values, notes) by `parcel_id` in Google Sheets.
 
-Set:
+Use a local `.env` file. Start from [.env.example](/Users/benjaminlagrone/Documents/projects/real-estate/data-center-bird-dog/.env.example).
 
-```bash
-export UI_GOOGLE_SHEETS_SPREADSHEET_ID="your_spreadsheet_id"
-export UI_GOOGLE_SHEETS_WORKSHEET="parcel_drawer"                 # optional
-export UI_GOOGLE_SHEETS_SERVICE_ACCOUNT_FILE="/abs/path/key.json" # or UI_GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON
+```dotenv
+UI_GOOGLE_SHEETS_SPREADSHEET_ID="your_spreadsheet_id"
+UI_GOOGLE_SHEETS_WORKSHEET="parcel_drawer"
+UI_GOOGLE_SHEETS_SERVICE_ACCOUNT_FILE="/abs/path/key.json"
 ```
 
 Optional guardrails:
 
-```bash
-export UI_GOOGLE_SHEETS_STRICT_SCHEMA=true       # default true; blocks writes if header changes
-export UI_GOOGLE_SHEETS_PROTECT_HEADER=true      # default true; adds protected range on header row
-export UI_GOOGLE_SHEETS_PROTECT_WARNING_ONLY=false
-export UI_GOOGLE_SHEETS_PROTECTED_EDITOR_EMAILS="you@company.com"
+```dotenv
+UI_GOOGLE_SHEETS_STRICT_SCHEMA="true"
+UI_GOOGLE_SHEETS_PROTECT_HEADER="true"
+UI_GOOGLE_SHEETS_PROTECT_WARNING_ONLY="false"
+UI_GOOGLE_SHEETS_PROTECTED_EDITOR_EMAILS="you@company.com"
 ```
 
 Notes:
@@ -193,12 +194,76 @@ Notes:
 - The app auto-creates the worksheet/header if missing.
 - If someone changes header columns, strict schema mode will block writes until restored.
 
+### Gmail Draft Queue (Manual Review First)
+
+GridScope now supports two Gmail-first review workflows. Both create or prepare drafts only. Neither path sends email automatically.
+
+Direct Gmail API draft creation in-app uses `.env` locally and `.env.gcp` for deploys.
+
+Local `.env`:
+
+```dotenv
+UI_OUTBOUND_SENDER_NAME="Benjamin LaGrone"
+UI_OUTBOUND_SENDER_EMAIL="benjamin@lecrownproperties.com"
+UI_OUTBOUND_SENDER_PHONE="214-000-0000"
+UI_GMAIL_DEFAULT_MAILBOX="benjamin@lecrownproperties.com"
+UI_GMAIL_SERVICE_ACCOUNT_FILE="/abs/path/gmail-delegated-service-account.json"
+UI_ADDRESS_LOOKUP_ENABLED="true"
+UI_ADDRESS_LOOKUP_TIMEOUT_SECONDS="5"
+UI_ADDRESS_LOOKUP_NOMINATIM_URL="https://nominatim.openstreetmap.org/reverse"
+```
+
+Cloud Run deploy `.env.gcp`:
+
+```dotenv
+UI_OUTBOUND_SENDER_NAME="Benjamin LaGrone"
+UI_OUTBOUND_SENDER_EMAIL="benjamin@lecrownproperties.com"
+UI_OUTBOUND_SENDER_PHONE="214-000-0000"
+UI_GMAIL_DEFAULT_MAILBOX="benjamin@lecrownproperties.com"
+UI_GMAIL_SERVICE_ACCOUNT_JSON_B64="replace-with-single-line-base64-json"
+UI_ADDRESS_LOOKUP_ENABLED="true"
+UI_ADDRESS_LOOKUP_TIMEOUT_SECONDS="5"
+UI_ADDRESS_LOOKUP_NOMINATIM_URL="https://nominatim.openstreetmap.org/reverse"
+```
+
+Requirements:
+
+- The service account JSON must have Google Workspace domain-wide delegation enabled.
+- Your Google Workspace admin must authorize the scope `https://www.googleapis.com/auth/gmail.compose`.
+- The target mailbox comes from `Sender Email` in the sidebar, or `UI_GMAIL_DEFAULT_MAILBOX` if the sidebar value is blank.
+- When the parcel layer has no situs field, Gmail drafts will reverse-geocode parcel coordinates before composing the email.
+
+What you get:
+
+- `Create Selected Draft in Gmail` writes a real draft into the mailbox's Gmail Drafts folder.
+- `Create N Queued Drafts in Gmail` writes the whole queued set into Gmail Drafts after an explicit confirmation toggle.
+- `Open Gmail Drafts Folder` jumps straight to Gmail for review and manual send.
+
+Batch draft queue fallback via Google Sheets + Apps Script:
+
+1. In GridScope, download `Full Gmail Draft Queue (CSV)` from the ranked view or `Export Draft Queue` from a parcel drawer.
+2. Import the CSV into a Google Sheet.
+3. Open `Extensions > Apps Script` in that sheet.
+4. Paste in `docs/gmail_draft_queue_apps_script.gs`.
+5. Run `queueGridScopeDrafts()`.
+
+Result:
+
+- Rows with `draft_status=Queued` create drafts in your Gmail Drafts folder.
+- Rows without a recipient are marked `Missing Recipient`.
+- Nothing is auto-sent by either workflow.
+
 MoltBot remote defaults (optional):
 
-```bash
-export UI_MOLTBOT_API_URL="http://89.117.151.145:18889"
-export UI_MOLTBOT_SHARED_SECRET="your-shared-secret"
+```dotenv
+UI_MOLTBOT_API_URL="http://89.117.151.145:18889"
+UI_MOLTBOT_SHARED_SECRET="your-shared-secret"
 ```
+
+Deploy note:
+
+- `scripts/deploy_gcp.sh` now auto-loads `.env`, `.env.local`, `.env.gcp`, and `.env.gcp.local` before building and deploying.
+- Real env files are ignored by git. Use [.env.example](/Users/benjaminlagrone/Documents/projects/real-estate/data-center-bird-dog/.env.example) and [.env.gcp.example](/Users/benjaminlagrone/Documents/projects/real-estate/data-center-bird-dog/.env.gcp.example) as templates.
 
 ## Container Deployment
 

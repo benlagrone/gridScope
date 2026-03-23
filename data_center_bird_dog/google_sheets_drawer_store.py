@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import base64
+import csv
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -7,7 +9,8 @@ import json
 import os
 import re
 from pathlib import Path
-from typing import Any, Mapping
+from tempfile import NamedTemporaryFile
+from typing import Any, Iterable, Mapping
 
 try:
     import google.auth
@@ -19,15 +22,25 @@ except ImportError:
     Resource = Any
     build = None
 
+from .env_loader import PROJECT_ROOT, load_project_dotenv
+
+load_project_dotenv()
+
 
 SHEETS_SCOPE = ("https://www.googleapis.com/auth/spreadsheets",)
 HEADER_PROTECTION_DESCRIPTION = "GridScope Drawer Schema Header Lock"
+DEFAULT_LOCAL_DRAWER_PATH = PROJECT_ROOT / "real_outputs" / "parcel_tracking_notes.csv"
 DRAWER_RECORD_COLUMNS = (
     "parcel_id",
     "saved_at_utc",
     "saved_by",
     "status",
     "priority",
+    "evaluation_outcome",
+    "residential_adjacency_risk",
+    "zoning_risk",
+    "community_risk",
+    "buildable_acres_estimate",
     "follow_up_date",
     "next_action",
     "notes",
@@ -47,7 +60,11 @@ DRAWER_RECORD_COLUMNS = (
 _TRUTHY = {"1", "true", "t", "yes", "y", "on"}
 
 
-class GoogleSheetsError(RuntimeError):
+class DrawerStoreError(RuntimeError):
+    """Base exception for parcel drawer persistence failures."""
+
+
+class GoogleSheetsError(DrawerStoreError):
     """Base exception for Google Sheets drawer persistence failures."""
 
 
@@ -73,6 +90,20 @@ def drawer_sheet_is_configured() -> bool:
     return bool(os.getenv("UI_GOOGLE_SHEETS_SPREADSHEET_ID", "").strip())
 
 
+def drawer_store_backend() -> str:
+    return "google_sheets" if drawer_sheet_is_configured() else "local_file"
+
+
+def drawer_local_store_path() -> Path:
+    raw_path = os.getenv("UI_DRAWER_LOCAL_PATH", "").strip()
+    if not raw_path:
+        return DEFAULT_LOCAL_DRAWER_PATH
+    path = Path(raw_path).expanduser()
+    if path.is_absolute():
+        return path
+    return PROJECT_ROOT / path
+
+
 def drawer_sheet_url() -> str | None:
     spreadsheet_id = os.getenv("UI_GOOGLE_SHEETS_SPREADSHEET_ID", "").strip()
     if not spreadsheet_id:
@@ -88,6 +119,15 @@ def load_drawer_record(parcel_id: str) -> dict[str, str] | None:
     parcel_id_norm = str(parcel_id).strip()
     if not parcel_id_norm:
         return None
+    return load_drawer_records((parcel_id_norm,)).get(parcel_id_norm)
+
+
+def load_drawer_records(parcel_ids: Iterable[str]) -> dict[str, dict[str, str]]:
+    normalized_ids = {str(parcel_id).strip() for parcel_id in parcel_ids if str(parcel_id).strip()}
+    if not normalized_ids:
+        return {}
+    if not drawer_sheet_is_configured():
+        return _load_local_drawer_records(normalized_ids)
 
     cfg = _load_config()
     svc = _sheets_service()
@@ -98,31 +138,29 @@ def load_drawer_record(parcel_id: str) -> dict[str, str] | None:
         spreadsheet_id=cfg.spreadsheet_id,
         a1_range=f"{_a1_sheet_prefix(cfg.worksheet_title)}A2:{max_col}",
     )
-
+    records: dict[str, dict[str, str]] = {}
     for row in values:
         normalized = _normalize_row(row, width=len(DRAWER_RECORD_COLUMNS))
-        if normalized[0].strip() != parcel_id_norm:
+        record_parcel_id = normalized[0].strip()
+        if record_parcel_id not in normalized_ids or record_parcel_id in records:
             continue
-        return {col: normalized[idx] for idx, col in enumerate(DRAWER_RECORD_COLUMNS)}
-    return None
+        records[record_parcel_id] = {
+            col: normalized[idx] for idx, col in enumerate(DRAWER_RECORD_COLUMNS)
+        }
+    return records
 
 
 def upsert_drawer_record(record: Mapping[str, Any]) -> dict[str, Any]:
     parcel_id_norm = str(record.get("parcel_id", "")).strip()
     if not parcel_id_norm:
         raise GoogleSheetsConfigError("`parcel_id` is required for drawer record persistence.")
+    payload = _normalize_payload(record, parcel_id_norm)
+    if not drawer_sheet_is_configured():
+        return _upsert_local_drawer_record(payload)
 
     cfg = _load_config()
     svc = _sheets_service()
     _ensure_sheet_ready(svc, cfg)
-
-    payload: dict[str, str] = {}
-    for col in DRAWER_RECORD_COLUMNS:
-        value = record.get(col, "")
-        payload[col] = "" if value is None else str(value).strip()
-    payload["parcel_id"] = parcel_id_norm
-    if not payload["saved_at_utc"]:
-        payload["saved_at_utc"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
     row_values = [payload.get(col, "") for col in DRAWER_RECORD_COLUMNS]
     max_col = _column_number_to_letter(len(DRAWER_RECORD_COLUMNS))
@@ -167,6 +205,108 @@ def upsert_drawer_record(record: Mapping[str, Any]) -> dict[str, Any]:
         "record": payload,
         "worksheet_title": cfg.worksheet_title,
     }
+
+
+def _normalize_payload(record: Mapping[str, Any], parcel_id_norm: str) -> dict[str, str]:
+    payload: dict[str, str] = {}
+    for col in DRAWER_RECORD_COLUMNS:
+        value = record.get(col, "")
+        payload[col] = "" if value is None else str(value).strip()
+    payload["parcel_id"] = parcel_id_norm
+    if not payload["saved_at_utc"]:
+        payload["saved_at_utc"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return payload
+
+
+def _load_local_drawer_record(parcel_id: str) -> dict[str, str] | None:
+    return _load_local_drawer_records({parcel_id}).get(parcel_id)
+
+
+def _load_local_drawer_records(parcel_ids: set[str]) -> dict[str, dict[str, str]]:
+    rows = _read_local_rows()
+    records: dict[str, dict[str, str]] = {}
+    for row in rows:
+        record_parcel_id = str(row.get("parcel_id", "")).strip()
+        if record_parcel_id not in parcel_ids or record_parcel_id in records:
+            continue
+        records[record_parcel_id] = {
+            col: str(row.get(col, "")).strip() for col in DRAWER_RECORD_COLUMNS
+        }
+    return records
+
+
+def _upsert_local_drawer_record(payload: Mapping[str, Any]) -> dict[str, Any]:
+    parcel_id = str(payload.get("parcel_id", "")).strip()
+    rows = _read_local_rows()
+    updated = False
+    row_index = len(rows)
+    normalized_payload = {
+        col: "" if payload.get(col) is None else str(payload.get(col, "")).strip()
+        for col in DRAWER_RECORD_COLUMNS
+    }
+    for idx, row in enumerate(rows):
+        if str(row.get("parcel_id", "")).strip() != parcel_id:
+            continue
+        rows[idx] = dict(normalized_payload)
+        updated = True
+        row_index = idx
+        break
+    if not updated:
+        rows.append(dict(normalized_payload))
+    _write_local_rows(rows)
+    return {
+        "updated": updated,
+        "row_number": row_index + 2,
+        "record": dict(normalized_payload),
+        "worksheet_title": drawer_local_store_path().name,
+        "store_path": str(drawer_local_store_path()),
+    }
+
+
+def _read_local_rows() -> list[dict[str, str]]:
+    path = drawer_local_store_path()
+    if not path.exists():
+        return []
+    try:
+        with path.open("r", encoding="utf-8", newline="") as fh:
+            reader = csv.DictReader(fh)
+            rows: list[dict[str, str]] = []
+            for row in reader:
+                rows.append({col: str((row or {}).get(col, "")).strip() for col in DRAWER_RECORD_COLUMNS})
+            return rows
+    except OSError as exc:
+        raise DrawerStoreError(f"Unable to read local tracking file `{path}`.") from exc
+
+
+def _write_local_rows(rows: list[Mapping[str, Any]]) -> None:
+    path = drawer_local_store_path()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise DrawerStoreError(f"Unable to create local tracking directory for `{path}`.") from exc
+
+    temp_path: Path | None = None
+    try:
+        with NamedTemporaryFile(
+            "w",
+            encoding="utf-8",
+            newline="",
+            dir=path.parent,
+            delete=False,
+        ) as temp_file:
+            temp_path = Path(temp_file.name)
+            writer = csv.DictWriter(temp_file, fieldnames=list(DRAWER_RECORD_COLUMNS))
+            writer.writeheader()
+            for row in rows:
+                writer.writerow(
+                    {col: "" if row.get(col) is None else str(row.get(col, "")).strip() for col in DRAWER_RECORD_COLUMNS}
+                )
+        os.replace(temp_path, path)
+    except OSError as exc:
+        raise DrawerStoreError(f"Unable to write local tracking file `{path}`.") from exc
+    finally:
+        if temp_path is not None and temp_path.exists():
+            temp_path.unlink(missing_ok=True)
 
 
 def _load_config() -> DrawerSheetConfig:
@@ -225,6 +365,15 @@ def _sheets_service() -> Resource:
 
 
 def _service_account_info() -> dict[str, Any] | None:
+    raw_b64 = os.getenv("UI_GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON_B64", "").strip()
+    if raw_b64:
+        try:
+            return json.loads(base64.b64decode(raw_b64).decode("utf-8"))
+        except Exception as exc:  # noqa: BLE001
+            raise GoogleSheetsConfigError(
+                "Invalid base64 JSON in `UI_GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON_B64`."
+            ) from exc
+
     raw_json = os.getenv("UI_GOOGLE_SHEETS_SERVICE_ACCOUNT_JSON", "").strip()
     if raw_json:
         try:
@@ -276,7 +425,8 @@ def _ensure_sheet_ready(svc: Resource, cfg: DrawerSheetConfig) -> None:
     expected_headers = list(DRAWER_RECORD_COLUMNS)
     if headers != expected_headers:
         has_existing_schema = any(cell.strip() for cell in headers)
-        if cfg.strict_schema and has_existing_schema:
+        can_auto_extend = _header_is_prefix_of_expected(headers, expected_headers)
+        if cfg.strict_schema and has_existing_schema and not can_auto_extend:
             raise GoogleSheetsSchemaError(
                 "Google Sheet header schema was modified. "
                 f"Expected: {expected_headers}. Found: {headers}. "
@@ -479,6 +629,15 @@ def _normalize_row(row: list[str], width: int) -> list[str]:
     if len(normalized) < width:
         normalized.extend([""] * (width - len(normalized)))
     return normalized
+
+
+def _header_is_prefix_of_expected(headers: list[str], expected_headers: list[str]) -> bool:
+    cleaned_headers = [str(cell).strip() for cell in headers]
+    if not cleaned_headers:
+        return True
+    if len(cleaned_headers) > len(expected_headers):
+        return False
+    return cleaned_headers == expected_headers[: len(cleaned_headers)]
 
 
 def _extract_row_number_from_a1(updated_range: str) -> int | None:

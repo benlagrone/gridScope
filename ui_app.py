@@ -6,7 +6,11 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
-from urllib.parse import quote_plus, urlsplit, urlunsplit
+import re
+from typing import Mapping
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote_plus, urlencode, urlsplit, urlunsplit
+from urllib.request import Request, urlopen
 import zipfile
 
 import geopandas as gpd
@@ -14,12 +18,28 @@ import numpy as np
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
+import streamlit.components.v1 as components
 from sqlalchemy import func, select
 
 from data_center_bird_dog.config import AppConfig, load_config
+from data_center_bird_dog.current_land_use import (
+    CURRENT_USE_BLOCKED,
+    annotate_current_land_use,
+)
+from data_center_bird_dog.env_loader import load_project_dotenv
+from data_center_bird_dog.gmail_draft_service import (
+    GmailDraftError,
+    allowed_gmail_workspace_domain,
+    create_gmail_draft,
+    create_gmail_drafts,
+    gmail_draft_status,
+    gmail_drafts_folder_url,
+)
 from data_center_bird_dog.google_sheets_drawer_store import (
-    GoogleSheetsError,
-    drawer_sheet_is_configured,
+    DrawerStoreError,
+    drawer_local_store_path,
+    load_drawer_records,
+    drawer_store_backend,
     drawer_sheet_url,
     load_drawer_record,
     upsert_drawer_record,
@@ -31,17 +51,41 @@ from data_center_bird_dog.owner_classification import (
     normalize_owner_name,
     owner_is_corporate_series,
 )
+from data_center_bird_dog.owner_signals import annotate_owner_signals
 from data_center_bird_dog.persistence import initialize_database
 from data_center_bird_dog.pipeline import run_pipeline
+
+load_project_dotenv()
 
 
 APP_TITLE = "GridScope 25MW Site Explorer"
 DEFAULT_CONFIG = os.getenv("UI_DEFAULT_CONFIG", "config.real.tx.yaml")
 TARGET_CAPACITY_MW = float(os.getenv("UI_TARGET_CAPACITY_MW", "25"))
+DEFAULT_OUTBOUND_SENDER_NAME = os.getenv("UI_OUTBOUND_SENDER_NAME", "").strip()
+DEFAULT_OUTBOUND_SENDER_EMAIL = os.getenv("UI_OUTBOUND_SENDER_EMAIL", "").strip()
+DEFAULT_OUTBOUND_SENDER_PHONE = os.getenv("UI_OUTBOUND_SENDER_PHONE", "").strip()
 DEFAULT_UTILITY_CAPACITY_PATH = os.getenv(
     "UI_UTILITY_CAPACITY_PATH",
     "real_outputs/utility_capacity_enrichment.csv",
 )
+ADDRESS_LOOKUP_ENABLED = os.getenv("UI_ADDRESS_LOOKUP_ENABLED", "true").strip().lower() not in {
+    "0",
+    "false",
+    "no",
+    "off",
+}
+try:
+    ADDRESS_LOOKUP_TIMEOUT_SECONDS = float(os.getenv("UI_ADDRESS_LOOKUP_TIMEOUT_SECONDS", "5").strip() or "5")
+except ValueError:
+    ADDRESS_LOOKUP_TIMEOUT_SECONDS = 5.0
+ADDRESS_LOOKUP_NOMINATIM_URL = os.getenv(
+    "UI_ADDRESS_LOOKUP_NOMINATIM_URL",
+    "https://nominatim.openstreetmap.org/reverse",
+).strip()
+ADDRESS_LOOKUP_USER_AGENT = os.getenv(
+    "UI_ADDRESS_LOOKUP_USER_AGENT",
+    "GridScope/1.0 (parcel-address-resolution)",
+).strip()
 PREFERRED_CONFIG_ORDER = [
     "config.real.tx.yaml",
     "config.tx.yaml",
@@ -281,6 +325,8 @@ PORTAL_REFERENCE_CATALOG: list[dict[str, str]] = [
 UTILITY_UNKNOWN_VALUES = {"", "unknown", "n/a", "na", "none", "null"}
 DRAWER_STATUS_OPTIONS = ["New", "Researching", "Contacted", "Underwritten", "LOI", "Pass"]
 DRAWER_PRIORITY_OPTIONS = ["High", "Medium", "Low"]
+DRAWER_EVALUATION_OUTCOME_OPTIONS = ["Unscored", "Advance", "Review", "Pass"]
+DRAWER_RISK_OPTIONS = ["Unknown", "Low", "Medium", "High"]
 ADDRESS_PLACEHOLDER_VALUES = {
     "",
     "unknown address",
@@ -291,6 +337,20 @@ ADDRESS_PLACEHOLDER_VALUES = {
     "null",
     "address pending (parcel-only reference)",
 }
+PARCEL_ADDRESS_FIELD_CANDIDATES = (
+    "address",
+    "Address",
+    "Situs_Addr",
+    "SITUS_ADDR",
+    "SITUSADDR",
+    "SITE_ADDR",
+    "site_addr",
+    "PropertyAddress",
+    "FullAddress",
+    "prop_address",
+    "LOCADDR",
+    "location",
+)
 
 
 def _is_running_in_docker() -> bool:
@@ -314,6 +374,166 @@ def _outreach_address(address: str, parcel_id: str) -> str:
             return f"Parcel ID {parcel_ref} (address pending)"
         return "Address pending"
     return candidate
+
+
+def _normalized_site_address(address: str) -> str:
+    candidate = re.sub(r"\s+", " ", str(address or "").strip())
+    lowered = candidate.lower()
+    if (
+        not candidate
+        or lowered in ADDRESS_PLACEHOLDER_VALUES | {"nan", "nat", "none"}
+        or "address pending" in lowered
+    ):
+        return ""
+    return candidate
+
+
+def _normalized_state_code(state_value: str) -> str:
+    candidate = _normalized_site_address(state_value)
+    if not candidate:
+        return ""
+    if len(candidate) == 2:
+        return candidate.upper()
+    return US_STATE_NAME_TO_CODE.get(candidate.lower(), candidate)
+
+
+def _format_reverse_geocoded_address(payload: dict[str, object]) -> str:
+    address_bits = payload.get("address")
+    if not isinstance(address_bits, dict):
+        return _normalized_site_address(str(payload.get("display_name", "")))
+
+    street_number = _normalized_site_address(str(address_bits.get("house_number", "")))
+    road_name = _normalized_site_address(
+        str(
+            address_bits.get("road")
+            or address_bits.get("pedestrian")
+            or address_bits.get("residential")
+            or address_bits.get("footway")
+            or ""
+        )
+    )
+    street = " ".join(part for part in (street_number, road_name) if part).strip()
+    city = _normalized_site_address(
+        str(
+            address_bits.get("city")
+            or address_bits.get("town")
+            or address_bits.get("village")
+            or address_bits.get("hamlet")
+            or address_bits.get("municipality")
+            or address_bits.get("suburb")
+            or ""
+        )
+    )
+    state_code = _normalized_state_code(str(address_bits.get("state_code") or address_bits.get("state") or ""))
+    postcode = _normalized_site_address(str(address_bits.get("postcode", "")))
+
+    parts = [part for part in (street, city) if part]
+    state_postcode = " ".join(part for part in (state_code, postcode) if part).strip()
+    if state_postcode:
+        parts.append(state_postcode)
+    if parts:
+        return ", ".join(parts)
+    return _normalized_site_address(str(payload.get("display_name", "")))
+
+
+@st.cache_data(show_spinner=False, ttl=60 * 60 * 24 * 7)
+def _reverse_geocode_address(lat: float, lon: float) -> dict[str, str]:
+    if (
+        not ADDRESS_LOOKUP_ENABLED
+        or np.isnan(lat)
+        or np.isnan(lon)
+        or not ADDRESS_LOOKUP_NOMINATIM_URL
+    ):
+        return {"address": "", "address_source": "", "display_name": ""}
+
+    query = urlencode(
+        {
+            "format": "jsonv2",
+            "lat": f"{float(lat):.6f}",
+            "lon": f"{float(lon):.6f}",
+            "zoom": "18",
+            "addressdetails": "1",
+        }
+    )
+    request = Request(
+        f"{ADDRESS_LOOKUP_NOMINATIM_URL}?{query}",
+        headers={
+            "Accept": "application/json",
+            "User-Agent": ADDRESS_LOOKUP_USER_AGENT or "GridScope/1.0",
+        },
+    )
+    try:
+        with urlopen(request, timeout=ADDRESS_LOOKUP_TIMEOUT_SECONDS) as response:
+            payload = json.load(response)
+    except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError):
+        return {"address": "", "address_source": "", "display_name": ""}
+
+    if not isinstance(payload, dict):
+        return {"address": "", "address_source": "", "display_name": ""}
+
+    resolved_address = _format_reverse_geocoded_address(payload)
+    return {
+        "address": resolved_address,
+        "address_source": "reverse_geocode_nominatim" if resolved_address else "",
+        "display_name": _normalized_site_address(str(payload.get("display_name", ""))),
+    }
+
+
+def _format_coordinate_pair(lat: float, lon: float) -> str:
+    if np.isnan(lat) or np.isnan(lon):
+        return ""
+    return f"{lat:.6f}, {lon:.6f}"
+
+
+def _site_location_context(
+    row: pd.Series,
+    *,
+    allow_reverse_geocode: bool = True,
+) -> dict[str, str]:
+    parcel_id = _row_first_nonempty_value(row, ("parcel_id",), default="")
+    address = _normalized_site_address(
+        _row_first_nonempty_value(
+            row,
+            (
+                "resolved_site_address",
+                "site_address",
+                "address",
+                "parcel_site_address",
+                "Situs_Addr",
+                "SITE_ADDR",
+                "PropertyAddress",
+                "FullAddress",
+                "prop_address",
+            ),
+            default="",
+        )
+    )
+    lat = _row_first_numeric_value(row, ("lat", "latitude"), default=float("nan"))
+    lon = _row_first_numeric_value(row, ("lon", "longitude"), default=float("nan"))
+    coordinates = _format_coordinate_pair(lat, lon)
+    maps_url = _google_maps_link_url(lat, lon) if coordinates else ""
+    address_source = _row_first_nonempty_value(row, ("resolved_address_source", "address_source"), default="")
+
+    if allow_reverse_geocode and not address and coordinates:
+        reverse_geocode = _reverse_geocode_address(round(lat, 6), round(lon, 6))
+        address = _normalized_site_address(reverse_geocode.get("address", ""))
+        if address:
+            address_source = _normalized_site_address(reverse_geocode.get("address_source", ""))
+
+    if address:
+        location_label = address
+    elif coordinates:
+        location_label = f"Approximate parcel centroid: {coordinates}"
+    else:
+        location_label = _outreach_address("", parcel_id)
+
+    return {
+        "address": address,
+        "coordinates": coordinates,
+        "google_maps_url": maps_url,
+        "location_label": location_label,
+        "address_source": address_source,
+    }
 
 
 def _default_moltbot_api_url() -> str:
@@ -580,6 +800,17 @@ def _query_param_value(name: str) -> str:
     return str(value).strip()
 
 
+def _query_param_bool(name: str, *, default: bool = False) -> bool:
+    raw = _query_param_value(name).lower()
+    if not raw:
+        return default
+    if raw in {"1", "true", "t", "yes", "y", "on"}:
+        return True
+    if raw in {"0", "false", "f", "no", "n", "off"}:
+        return False
+    return default
+
+
 def _mask_text(value: str, *, prefix: int = 2, suffix: int = 2) -> str:
     text = str(value or "").strip()
     if not text:
@@ -660,11 +891,14 @@ def _obscure_identity_for_display(df: pd.DataFrame, *, obscure_identity: bool) -
     return out
 
 
-def _build_property_profile_url(parcel_id: str) -> str:
+def _build_property_profile_url(parcel_id: str, *, obscure_identity: bool = False) -> str:
     normalized_id = str(parcel_id or "").strip()
-    if not normalized_id:
-        return "?view=property_profile"
-    return f"?view=property_profile&parcel_id={quote_plus(normalized_id)}"
+    query_parts = ["view=property_profile"]
+    if normalized_id:
+        query_parts.append(f"parcel_id={quote_plus(normalized_id)}")
+    if obscure_identity:
+        query_parts.append("obscure=1")
+    return "?" + "&".join(query_parts)
 
 
 def _infer_metro_label_from_config(config_path: str) -> str:
@@ -953,15 +1187,26 @@ def _merge_market_signals(df: pd.DataFrame, market_summary: pd.DataFrame) -> pd.
 def _load_parcel_points(parcels_path: str, parcel_id_field: str) -> pd.DataFrame:
     parcels = gpd.read_file(parcels_path)
     if parcel_id_field not in parcels.columns:
-        return pd.DataFrame(columns=["parcel_id", "lat", "lon"])
+        return pd.DataFrame(columns=["parcel_id", "lat", "lon", "parcel_site_address"])
     if parcels.crs is None:
-        return pd.DataFrame(columns=["parcel_id", "lat", "lon"])
+        return pd.DataFrame(columns=["parcel_id", "lat", "lon", "parcel_site_address"])
 
-    out = parcels.rename(columns={parcel_id_field: "parcel_id"})[["parcel_id", "geometry"]].copy()
+    keep_cols = ["geometry", parcel_id_field]
+    parcel_address_col = _first_existing_column(parcels, PARCEL_ADDRESS_FIELD_CANDIDATES)
+    if parcel_address_col and parcel_address_col not in keep_cols:
+        keep_cols.append(parcel_address_col)
+
+    out = parcels[keep_cols].rename(columns={parcel_id_field: "parcel_id"}).copy()
     out["parcel_id"] = out["parcel_id"].astype(str).str.strip()
+    if parcel_address_col:
+        out["parcel_site_address"] = (
+            out[parcel_address_col].fillna("").astype(str).map(_normalized_site_address)
+        )
+    else:
+        out["parcel_site_address"] = ""
     out = out.loc[out["parcel_id"].ne("") & out.geometry.notna() & ~out.geometry.is_empty].copy()
     if out.empty:
-        return pd.DataFrame(columns=["parcel_id", "lat", "lon"])
+        return pd.DataFrame(columns=["parcel_id", "lat", "lon", "parcel_site_address"])
 
     points = gpd.GeoDataFrame(out, geometry="geometry", crs=parcels.crs)
     if points.crs.is_geographic:
@@ -970,7 +1215,10 @@ def _load_parcel_points(parcels_path: str, parcel_id_field: str) -> pd.DataFrame
     points = points.to_crs("EPSG:4326")
     points["lon"] = points.geometry.x
     points["lat"] = points.geometry.y
-    return points[["parcel_id", "lat", "lon"]].drop_duplicates(subset=["parcel_id"], keep="first")
+    return points[["parcel_id", "lat", "lon", "parcel_site_address"]].drop_duplicates(
+        subset=["parcel_id"],
+        keep="first",
+    )
 
 
 def _attach_coordinates_by_metro(
@@ -991,7 +1239,7 @@ def _attach_coordinates_by_metro(
         points = _load_parcel_points(parcels_path, parcel_id_field)
         if points.empty:
             continue
-        metro_points = points.copy()
+        metro_points = points.rename(columns={"lat": "parcel_lat", "lon": "parcel_lon"}).copy()
         metro_points["metro"] = metro_name
         points_frames.append(metro_points)
 
@@ -1001,7 +1249,119 @@ def _attach_coordinates_by_metro(
     all_points = pd.concat(points_frames, ignore_index=True, sort=False)
     all_points["parcel_id"] = all_points["parcel_id"].astype(str).str.strip()
     merged = out.merge(all_points, on=["parcel_id", "metro"], how="left")
-    return merged
+    parcel_lat = pd.to_numeric(merged.get("parcel_lat"), errors="coerce")
+    parcel_lon = pd.to_numeric(merged.get("parcel_lon"), errors="coerce")
+    if "lat" in merged.columns:
+        merged["lat"] = pd.to_numeric(merged["lat"], errors="coerce").fillna(parcel_lat)
+    else:
+        merged["lat"] = parcel_lat
+    if "lon" in merged.columns:
+        merged["lon"] = pd.to_numeric(merged["lon"], errors="coerce").fillna(parcel_lon)
+    else:
+        merged["lon"] = parcel_lon
+
+    if "parcel_site_address" in merged.columns:
+        if "address" in merged.columns:
+            existing_address = merged["address"].fillna("").astype(str).map(_normalized_site_address)
+            missing_address = existing_address.eq("")
+            merged.loc[missing_address, "address"] = merged.loc[missing_address, "parcel_site_address"].fillna("")
+        else:
+            merged["address"] = merged["parcel_site_address"].fillna("")
+
+    return merged.drop(columns=[col for col in ("parcel_lat", "parcel_lon") if col in merged.columns])
+
+
+@st.cache_data(show_spinner=False)
+def _load_neighbor_analysis_frame(parcels_path: str, parcel_id_field: str) -> gpd.GeoDataFrame:
+    parcels = gpd.read_file(parcels_path)
+    if parcel_id_field not in parcels.columns or parcels.crs is None:
+        return gpd.GeoDataFrame()
+
+    keep_cols = ["geometry", parcel_id_field]
+    zoning_col = _first_existing_column(parcels, ("zoning", "ZONING", "zoning_desc", "Zoning"))
+    owner_col = _first_existing_column(parcels, ("owner_name", "OWNER_NAME", "owner"))
+    for col in (zoning_col, owner_col):
+        if col and col not in keep_cols:
+            keep_cols.append(col)
+
+    out = parcels[keep_cols].rename(columns={parcel_id_field: "parcel_id"}).copy()
+    out["parcel_id"] = out["parcel_id"].fillna("").astype(str).str.strip()
+    out = out.loc[out["parcel_id"].ne("") & out.geometry.notna() & ~out.geometry.is_empty].copy()
+    if out.empty:
+        return gpd.GeoDataFrame()
+
+    out = _ensure_owner_columns(out)
+    return gpd.GeoDataFrame(out, geometry="geometry", crs=parcels.crs)
+
+
+def _parcel_source_for_row(
+    selected_row: pd.Series,
+    *,
+    metro_sources: dict[str, tuple[str, str]],
+) -> tuple[str | None, str | None]:
+    metro_value = str(_row_first_nonempty_value(selected_row, ("metro",), default="")).strip()
+    if metro_value and metro_value in metro_sources:
+        return metro_sources[metro_value]
+    if len(metro_sources) == 1:
+        return next(iter(metro_sources.values()))
+    return None, None
+
+
+@st.cache_data(show_spinner=False)
+def _nearby_neighbor_context(
+    parcels_path: str,
+    parcel_id_field: str,
+    parcel_id: str,
+    *,
+    radius_m: float = 250.0,
+) -> dict[str, object]:
+    geo = _load_neighbor_analysis_frame(parcels_path, parcel_id_field)
+    if geo.empty:
+        return {}
+
+    parcel_id_norm = str(parcel_id).strip()
+    target = geo.loc[geo["parcel_id"].astype(str).str.strip().eq(parcel_id_norm)].head(1)
+    if target.empty:
+        return {}
+
+    analysis_geo = geo.to_crs("EPSG:3857")
+    target_geo = analysis_geo.loc[analysis_geo["parcel_id"].astype(str).str.strip().eq(parcel_id_norm)].head(1)
+    if target_geo.empty:
+        return {}
+
+    target_geom = target_geo.iloc[0].geometry
+    other = analysis_geo.loc[analysis_geo["parcel_id"].ne(parcel_id_norm)].copy()
+    if other.empty or target_geom is None or target_geom.is_empty:
+        return {}
+
+    other["distance_m"] = other.geometry.distance(target_geom).clip(lower=0.0)
+    touching_mask = other.geometry.touches(target_geom) | other.geometry.intersects(target_geom)
+    nearby = other.loc[other["distance_m"] <= float(radius_m)].copy()
+    touching = other.loc[touching_mask].copy()
+
+    current_use_series = nearby.get("current_use_label", pd.Series("", index=nearby.index)).fillna("").astype(str)
+    nearest_neighbors = nearby.sort_values("distance_m", ascending=True).head(5).copy()
+    nearest_rows: list[dict[str, str]] = []
+    for _, row in nearest_neighbors.iterrows():
+        nearest_rows.append(
+            {
+                "parcel_id": str(row.get("parcel_id", "")).strip(),
+                "owner_name": str(row.get("owner_name", "")).strip(),
+                "current_use_label": str(row.get("current_use_label", "")).strip() or "Undetermined",
+                "seller_signal": str(row.get("seller_signal", "")).strip() or "UNKNOWN",
+                "distance_m": _format_display_number(row.get("distance_m"), decimals=0),
+            }
+        )
+
+    return {
+        "touching_neighbor_count": int(len(touching)),
+        "nearby_neighbor_count": int(len(nearby)),
+        "residential_neighbor_count": int(current_use_series.eq("Active Residential").sum()),
+        "institutional_neighbor_count": int(current_use_series.eq("Institutional / Civic").sum()),
+        "industrial_neighbor_count": int(current_use_series.eq("Active Industrial").sum()),
+        "commercial_neighbor_count": int(current_use_series.eq("Active Commercial").sum()),
+        "nearest_neighbors": nearest_rows,
+    }
 
 
 def _build_market_matrix(view_df: pd.DataFrame) -> pd.DataFrame:
@@ -1133,7 +1493,8 @@ def _ensure_owner_columns(df: pd.DataFrame) -> pd.DataFrame:
         errors="coerce",
     )
     out["GIS_AREA"] = existing_area.combine_first(acreage_area)
-    return out
+    out = annotate_current_land_use(out)
+    return annotate_owner_signals(out)
 
 
 def _row_first_nonempty_value(
@@ -1189,7 +1550,11 @@ def _attach_utility_contact_columns(df: pd.DataFrame, *, fallback_target_mw: flo
     enriched = df.copy()
     derived = enriched.apply(
         lambda row: pd.Series(
-            _infer_moltbot_defaults(row, fallback_target_mw=fallback_target_mw)
+            _infer_moltbot_defaults(
+                row,
+                fallback_target_mw=fallback_target_mw,
+                allow_reverse_geocode=False,
+            )
         ),
         axis=1,
     )
@@ -1204,7 +1569,12 @@ def _attach_utility_contact_columns(df: pd.DataFrame, *, fallback_target_mw: flo
     return enriched
 
 
-def _infer_moltbot_defaults(selected_row: pd.Series, *, fallback_target_mw: float) -> dict[str, object]:
+def _infer_moltbot_defaults(
+    selected_row: pd.Series,
+    *,
+    fallback_target_mw: float,
+    allow_reverse_geocode: bool = True,
+) -> dict[str, object]:
     metro = _row_first_nonempty_value(selected_row, ("metro",), default="")
     metro_defaults = METRO_MOLTBOT_DEFAULTS.get(metro, {})
 
@@ -1232,22 +1602,15 @@ def _infer_moltbot_defaults(selected_row: pd.Series, *, fallback_target_mw: floa
         ),
         default=float(fallback_target_mw),
     )
-    address = _row_first_nonempty_value(
+    parcel_id = _row_first_nonempty_value(selected_row, ("parcel_id",), default="")
+    location_context = _site_location_context(
         selected_row,
-        (
-            "address",
-            "Situs_Addr",
-            "SITE_ADDR",
-            "PropertyAddress",
-            "prop_address",
-            "FullAddress",
-        ),
-        default="Unknown Address",
+        allow_reverse_geocode=allow_reverse_geocode,
     )
     utility_contact_lookup = _lookup_utility_contact(utility_name, metro)
     return {
-        "parcel_id": _row_first_nonempty_value(selected_row, ("parcel_id",), default=""),
-        "address": address,
+        "parcel_id": parcel_id,
+        "address": location_context["location_label"],
         "target_mw": target_mw,
         "utility_name": utility_name,
         "territory": territory,
@@ -1269,6 +1632,108 @@ def _infer_moltbot_defaults(selected_row: pd.Series, *, fallback_target_mw: floa
         "capacity_source": _row_first_nonempty_value(selected_row, ("capacity_source",), default=""),
         "capacity_confidence": _row_first_nonempty_value(selected_row, ("capacity_confidence",), default=""),
     }
+
+
+def _load_tracking_record(parcel_id: str) -> tuple[dict[str, str], str]:
+    parcel_id_norm = str(parcel_id or "").strip()
+    if not parcel_id_norm:
+        return {}, ""
+    try:
+        return load_drawer_record(parcel_id_norm) or {}, ""
+    except DrawerStoreError as exc:
+        return {}, str(exc)
+
+
+def _load_tracking_records(parcel_ids: list[str]) -> tuple[dict[str, dict[str, str]], str]:
+    normalized_ids = [str(parcel_id).strip() for parcel_id in parcel_ids if str(parcel_id).strip()]
+    if not normalized_ids:
+        return {}, ""
+    try:
+        return load_drawer_records(normalized_ids), ""
+    except DrawerStoreError as exc:
+        return {}, str(exc)
+
+
+def _tracking_context(record: Mapping[str, object] | None) -> dict[str, str]:
+    if not record:
+        return {}
+    fields = (
+        "status",
+        "priority",
+        "evaluation_outcome",
+        "residential_adjacency_risk",
+        "zoning_risk",
+        "community_risk",
+        "buildable_acres_estimate",
+        "follow_up_date",
+        "next_action",
+        "notes",
+    )
+    tracking = {
+        field: str(record.get(field, "")).strip()
+        for field in fields
+        if str(record.get(field, "")).strip()
+    }
+    return tracking
+
+
+def _tracking_notes_prefill(record: Mapping[str, object] | None) -> str:
+    tracking = _tracking_context(record)
+    if not tracking:
+        return ""
+
+    sections: list[str] = []
+    evaluation_lines: list[str] = []
+    for label, field in (
+        ("Evaluation outcome", "evaluation_outcome"),
+        ("Buildable acres estimate", "buildable_acres_estimate"),
+        ("Residential adjacency risk", "residential_adjacency_risk"),
+        ("Zoning risk", "zoning_risk"),
+        ("Community risk", "community_risk"),
+    ):
+        value = tracking.get(field, "")
+        if value:
+            evaluation_lines.append(f"{label}: {value}")
+    if evaluation_lines:
+        sections.append("\n".join(evaluation_lines))
+
+    notes_value = tracking.get("notes", "")
+    if notes_value:
+        sections.append(notes_value)
+
+    action_lines: list[str] = []
+    next_action = tracking.get("next_action", "")
+    follow_up_date = tracking.get("follow_up_date", "")
+    if next_action:
+        action_lines.append(f"Next action: {next_action}")
+    if follow_up_date:
+        action_lines.append(f"Follow-up date: {follow_up_date}")
+    if action_lines:
+        sections.append("\n".join(action_lines))
+
+    return "\n\n".join(section for section in sections if section).strip()
+
+
+def _inline_tracking_text(value: str) -> str:
+    lines = [line.strip() for line in str(value or "").splitlines() if line.strip()]
+    return " | ".join(lines)
+
+
+def _evaluation_snapshot(data: Mapping[str, object] | None) -> str:
+    if not data:
+        return ""
+    parts: list[str] = []
+    for label, field in (
+        ("Outcome", "evaluation_outcome"),
+        ("Buildable Acres", "buildable_acres_estimate"),
+        ("Residential", "residential_adjacency_risk"),
+        ("Zoning", "zoning_risk"),
+        ("Community", "community_risk"),
+    ):
+        value = str(data.get(field, "")).strip()
+        if value and value.lower() not in {"unknown", "unscored"}:
+            parts.append(f"{label}: {value}")
+    return " | ".join(parts)
 
 
 def _portal_targets_for_context(
@@ -1304,6 +1769,7 @@ def _prepare_portal_agent_payload(
     *,
     fallback_target_mw: float,
     include_categories: set[str] | None = None,
+    tracking_record: Mapping[str, object] | None = None,
 ) -> dict[str, object]:
     defaults = _infer_moltbot_defaults(selected_row, fallback_target_mw=fallback_target_mw)
     lat_value = _row_first_numeric_value(selected_row, ("lat", "latitude"), default=float("nan"))
@@ -1327,6 +1793,9 @@ def _prepare_portal_agent_payload(
         context["acreage"] = float(acreage_value)
     if not np.isnan(lat_value) and not np.isnan(lon_value):
         context["coordinates"] = {"lat": float(lat_value), "lon": float(lon_value)}
+    parcel_tracking = _tracking_context(tracking_record)
+    if parcel_tracking:
+        context["parcel_tracking"] = parcel_tracking
 
     return {
         "agent_name": "texas_portal_validation_agent",
@@ -1346,6 +1815,7 @@ def _prepare_portal_agent_payload(
 def _build_portal_agent_brief(payload: dict[str, object]) -> str:
     context = payload.get("context") or {}
     portal_targets = payload.get("portal_targets") or []
+    parcel_tracking = context.get("parcel_tracking") or {}
     lines: list[str] = [
         "# Texas Portal Validation Agent Brief",
         "",
@@ -1360,8 +1830,33 @@ def _build_portal_agent_brief(payload: dict[str, object]) -> str:
         "2. Capture source-backed findings and call out blockers early.",
         "3. Return a concise action plan with owner and timeline.",
         "",
-        "## Portal Task List",
     ]
+    if isinstance(parcel_tracking, dict) and parcel_tracking:
+        lines.append("## Site Observations")
+        tracking_lines = [
+            ("Tracking Status", str(parcel_tracking.get("status", "")).strip()),
+            ("Risk / Priority", str(parcel_tracking.get("priority", "")).strip()),
+            ("Evaluation Outcome", str(parcel_tracking.get("evaluation_outcome", "")).strip()),
+            ("Buildable Acres Estimate", str(parcel_tracking.get("buildable_acres_estimate", "")).strip()),
+            (
+                "Residential Adjacency Risk",
+                str(parcel_tracking.get("residential_adjacency_risk", "")).strip(),
+            ),
+            ("Zoning Risk", str(parcel_tracking.get("zoning_risk", "")).strip()),
+            ("Community Risk", str(parcel_tracking.get("community_risk", "")).strip()),
+            ("Notes", _inline_tracking_text(str(parcel_tracking.get("notes", "")).strip())),
+            ("Next Action", str(parcel_tracking.get("next_action", "")).strip()),
+            ("Follow-up Date", str(parcel_tracking.get("follow_up_date", "")).strip()),
+        ]
+        for label, value in tracking_lines:
+            if value:
+                lines.append(f"- {label}: {value}")
+        lines.append("")
+    lines.extend(
+        [
+            "## Portal Task List",
+        ]
+    )
     for idx, entry in enumerate(portal_targets, start=1):
         lines.append(
             f"{idx}. {entry.get('category', '')} | {entry.get('portal_name', '')} | "
@@ -1495,7 +1990,16 @@ def _with_power_capacity_columns(df: pd.DataFrame, target_capacity_mw: float) ->
 def _build_decision_matrix(view_df: pd.DataFrame, *, obscure_identity: bool = False) -> pd.DataFrame:
     if view_df.empty:
         return pd.DataFrame(
-            columns=["Parcel ID", "Owner", "Owner Type", "Score", "MW Likelihood", "Acreage", "_row_pos"]
+            columns=[
+                "Parcel ID",
+                "Owner",
+                "Owner Type",
+                "Current Use",
+                "Score",
+                "MW Likelihood",
+                "Acreage",
+                "_row_pos",
+            ]
         )
 
     base = view_df.reset_index(drop=True).copy()
@@ -1525,6 +2029,13 @@ def _build_decision_matrix(view_df: pd.DataFrame, *, obscure_identity: bool = Fa
         .str.strip()
         .str.upper()
         .replace({"": "UNKNOWN"})
+    )
+    matrix["Current Use"] = (
+        base.get("current_use_label", pd.Series("Undetermined", index=base.index))
+        .fillna("Undetermined")
+        .astype(str)
+        .str.strip()
+        .replace({"": "Undetermined"})
     )
     matrix["Score"] = (
         pd.to_numeric(base.get("score", pd.Series(np.nan, index=base.index)), errors="coerce")
@@ -1613,11 +2124,150 @@ def _series_to_json_dict(row: pd.Series) -> dict[str, object]:
     return {str(key): _json_safe_value(value) for key, value in row.to_dict().items()}
 
 
-def _prepare_gmail_export_frame(view_df: pd.DataFrame) -> pd.DataFrame:
+def _humanize_email_local_part(email: str) -> str:
+    local_part = str(email or "").strip().split("@", 1)[0]
+    if not local_part:
+        return ""
+    tokens = [token for token in re.split(r"[._-]+", local_part) if token]
+    if not tokens:
+        return ""
+    return " ".join(token[:1].upper() + token[1:] for token in tokens)
+
+
+def _normalize_outbound_sender(
+    sender_name: str = "",
+    sender_email: str = "",
+    sender_phone: str = "",
+) -> tuple[str, str, str]:
+    normalized_email = str(sender_email or "").strip()
+    normalized_name = str(sender_name or "").strip()
+    normalized_phone = re.sub(r"\s+", " ", str(sender_phone or "").strip())
+    if not normalized_name and normalized_email:
+        normalized_name = _humanize_email_local_part(normalized_email)
+    return normalized_name, normalized_email, normalized_phone
+
+
+def _format_email_target_mw(value: object) -> str:
+    parsed = pd.to_numeric(pd.Series([value]), errors="coerce").iloc[0]
+    if pd.isna(parsed):
+        parsed = float(TARGET_CAPACITY_MW)
+    numeric = float(parsed)
+    if numeric.is_integer():
+        return str(int(numeric))
+    return f"{numeric:.1f}".rstrip("0").rstrip(".")
+
+
+def _build_gmail_draft_subject(row: pd.Series) -> str:
+    parcel_id = _row_first_nonempty_value(row, ("parcel_id",), default="Unknown Parcel")
+    metro = _row_first_nonempty_value(row, ("metro",), default="")
+    target_mw = _format_email_target_mw(row.get("target_capacity_mw"))
+
+    subject = f"{target_mw} MW feasibility inquiry"
+    if metro:
+        subject = f"{subject} - {metro}"
+    return f"{subject} - Parcel {parcel_id}"
+
+
+def _build_gmail_draft_body(
+    row: pd.Series,
+    *,
+    sender_name: str = "",
+    sender_email: str = "",
+    sender_phone: str = "",
+    allow_reverse_geocode: bool = True,
+) -> str:
+    utility_name = _row_first_nonempty_value(row, ("utility_name",), default="utility")
+    parcel_id = _row_first_nonempty_value(row, ("parcel_id",), default="Unknown Parcel")
+    owner_name = _row_first_nonempty_value(row, ("owner_name", "OWNER_NAME", "owner"), default="")
+    location_context = _site_location_context(
+        row,
+        allow_reverse_geocode=allow_reverse_geocode,
+    )
+    metro = _row_first_nonempty_value(row, ("metro",), default="")
+    acreage = _format_display_number(
+        _row_first_numeric_value(row, ("acreage", "GIS_AREA"), default=np.nan),
+        decimals=2,
+    )
+    target_mw = _format_email_target_mw(row.get("target_capacity_mw"))
+    zoning = _row_first_nonempty_value(row, ("zoning_jurisdiction", "zoning"), default="")
+    water_authority = _row_first_nonempty_value(row, ("water_authority",), default="")
+    current_use_label = _row_first_nonempty_value(row, ("current_use_label",), default="")
+    sender_name_value, sender_email_value, sender_phone_value = _normalize_outbound_sender(
+        sender_name,
+        sender_email,
+        sender_phone,
+    )
+
+    site_lines = [
+        f"- Parcel ID: {parcel_id}",
+        f"- Target Load: {target_mw} MW",
+    ]
+    if location_context["address"]:
+        site_lines.append(f"- Address: {location_context['address']}")
+    else:
+        site_lines.append(f"- Location: {location_context['location_label']}")
+    if location_context["coordinates"]:
+        site_lines.append(f"- Coordinates: {location_context['coordinates']}")
+    if location_context["google_maps_url"]:
+        site_lines.append(f"- Google Maps: {location_context['google_maps_url']}")
+    if metro:
+        site_lines.append(f"- Metro: {metro}")
+    if acreage != "--":
+        site_lines.append(f"- Acreage: {acreage}")
+    if current_use_label and current_use_label.lower() not in {"undetermined", "unknown"}:
+        site_lines.append(f"- Current Use: {current_use_label}")
+    if owner_name:
+        site_lines.append(f"- Owner of Record: {owner_name}")
+    if zoning:
+        site_lines.append(f"- Zoning Jurisdiction: {zoning}")
+    if water_authority:
+        site_lines.append(f"- Water Authority: {water_authority}")
+    if sender_phone_value:
+        site_lines.append(f"- Contact Phone: {sender_phone_value}")
+
+    lines = [
+        f"Hello {utility_name} team,",
+        "",
+        "I am reviewing a potential large-load site and would like to confirm the right intake path for a preliminary feasibility review.",
+        "",
+        "Site details:",
+        *site_lines,
+        "",
+        "Could you advise on:",
+        "- whether this parcel is in your service territory,",
+        "- the right new-service or large-load review path for this site,",
+        "- whether a load request at this size should be routed through your engineering or economic development team,",
+        "- the best point of contact or portal for formal follow-up.",
+        "",
+        "I can share a site map and supporting diligence materials if helpful.",
+        "",
+        "Best,",
+        sender_name_value or "[Your Name]",
+    ]
+    if sender_email_value:
+        lines.append(sender_email_value)
+    if sender_phone_value:
+        lines.append(sender_phone_value)
+    return "\n".join(lines)
+
+
+def _prepare_gmail_export_frame(
+    view_df: pd.DataFrame,
+    *,
+    sender_name: str = "",
+    sender_email: str = "",
+    sender_phone: str = "",
+    tracking_records: Mapping[str, Mapping[str, object]] | None = None,
+) -> pd.DataFrame:
     if view_df.empty:
         return pd.DataFrame()
 
     export_df = view_df.copy()
+    sender_name_value, sender_email_value, sender_phone_value = _normalize_outbound_sender(
+        sender_name,
+        sender_email,
+        sender_phone,
+    )
     owner_col = _first_existing_column(export_df, ("owner_name", "OWNER_NAME", "owner"))
     if owner_col and owner_col != "owner_name":
         export_df["owner_name"] = export_df[owner_col]
@@ -1625,11 +2275,26 @@ def _prepare_gmail_export_frame(view_df: pd.DataFrame) -> pd.DataFrame:
         export_df["owner_name"] = ""
     if "owner_type" not in export_df.columns:
         export_df["owner_type"] = classify_owner_series(export_df["owner_name"])
+    default_contact_fields = export_df.apply(
+        lambda row: pd.Series(
+            _infer_moltbot_defaults(
+                row,
+                fallback_target_mw=TARGET_CAPACITY_MW,
+                allow_reverse_geocode=False,
+            )
+        ),
+        axis=1,
+    )
+    for col in ("utility_name", "utility_contact_email", "utility_contact_phone"):
+        if col in default_contact_fields.columns:
+            export_df[col] = default_contact_fields[col]
 
     if "utility_contact_email" not in export_df.columns:
         export_df["utility_contact_email"] = ""
     if "utility_contact_phone" not in export_df.columns:
         export_df["utility_contact_phone"] = ""
+    if "target_capacity_mw" not in export_df.columns:
+        export_df["target_capacity_mw"] = float(TARGET_CAPACITY_MW)
     export_df["zoning_jurisdiction"] = export_df.get("zoning", "")
     export_df["water_authority"] = np.where(
         export_df.get("within_water_district", False),
@@ -1638,9 +2303,20 @@ def _prepare_gmail_export_frame(view_df: pd.DataFrame) -> pd.DataFrame:
     )
     export_df["fiber_provider_primary"] = ""
     export_df["status"] = "Ranked"
+    export_df["draft_mode"] = "Manual review only"
+    export_df["draft_status"] = np.where(
+        export_df["utility_contact_email"].fillna("").astype(str).str.strip().ne(""),
+        "Queued",
+        "Missing Recipient",
+    )
+    export_df["draft_created_at"] = ""
+    export_df["gmail_draft_id"] = ""
     export_df["email_sent_date"] = ""
     export_df["response_received"] = ""
     export_df["notes"] = ""
+    export_df["sender_name"] = sender_name_value
+    export_df["sender_email"] = sender_email_value
+    export_df["sender_phone"] = sender_phone_value
 
     if "lat" in export_df.columns:
         export_df["latitude"] = export_df["lat"]
@@ -1662,12 +2338,69 @@ def _prepare_gmail_export_frame(view_df: pd.DataFrame) -> pd.DataFrame:
         export_df["address"] = export_df[address_col]
     elif not address_col:
         export_df["address"] = ""
+    export_df["address"] = export_df.apply(
+        lambda row: _outreach_address(row.get("address", ""), row.get("parcel_id", "")),
+        axis=1,
+    )
+    location_context_df = export_df.apply(
+        lambda row: pd.Series(_site_location_context(row, allow_reverse_geocode=False)),
+        axis=1,
+    )
+    export_df["site_address"] = location_context_df["address"]
+    export_df["resolved_site_address"] = location_context_df["address"]
+    export_df["resolved_address_source"] = location_context_df["address_source"]
+    resolved_address_mask = export_df["resolved_site_address"].fillna("").astype(str).str.strip().ne("")
+    export_df.loc[resolved_address_mask, "address"] = export_df.loc[resolved_address_mask, "resolved_site_address"]
+    export_df["location_reference"] = location_context_df["location_label"]
+    export_df["coordinates"] = location_context_df["coordinates"]
+    export_df["google_maps_url"] = location_context_df["google_maps_url"]
+    if tracking_records:
+        parcel_id_series = export_df["parcel_id"].fillna("").astype(str).str.strip()
+        for export_col in (
+            "notes",
+            "status",
+            "priority",
+            "evaluation_outcome",
+            "residential_adjacency_risk",
+            "zoning_risk",
+            "community_risk",
+            "buildable_acres_estimate",
+        ):
+            export_df[export_col] = parcel_id_series.map(
+                lambda parcel_id, field=export_col: str((tracking_records.get(parcel_id) or {}).get(field, "")).strip()
+            )
+        export_df["status"] = export_df["status"].replace({"": "Ranked"})
+    export_df["draft_subject"] = export_df.apply(_build_gmail_draft_subject, axis=1)
+    export_df["draft_body"] = export_df.apply(
+        lambda row: _build_gmail_draft_body(
+            row,
+            sender_name=sender_name_value,
+            sender_email=sender_email_value,
+            sender_phone=sender_phone_value,
+            allow_reverse_geocode=False,
+        ),
+        axis=1,
+    )
 
     gmail_cols = [
         "parcel_id",
         "owner_name",
         "owner_type",
+        "seller_signal",
+        "owner_profile",
+        "sender_name",
+        "sender_email",
+        "sender_phone",
+        "current_use_label",
+        "current_use_screen",
+        "current_use_confidence",
         "address",
+        "site_address",
+        "resolved_site_address",
+        "resolved_address_source",
+        "location_reference",
+        "coordinates",
+        "google_maps_url",
         "latitude",
         "longitude",
         "utility_name",
@@ -1678,9 +2411,21 @@ def _prepare_gmail_export_frame(view_df: pd.DataFrame) -> pd.DataFrame:
         "water_authority",
         "fiber_provider_primary",
         "status",
+        "priority",
+        "evaluation_outcome",
+        "residential_adjacency_risk",
+        "zoning_risk",
+        "community_risk",
+        "buildable_acres_estimate",
         "email_sent_date",
         "response_received",
         "notes",
+        "draft_mode",
+        "draft_status",
+        "draft_subject",
+        "draft_body",
+        "draft_created_at",
+        "gmail_draft_id",
     ]
     for col in gmail_cols:
         if col not in export_df.columns:
@@ -1689,6 +2434,28 @@ def _prepare_gmail_export_frame(view_df: pd.DataFrame) -> pd.DataFrame:
     export_data = export_df[gmail_cols].copy()
     export_data = export_data.rename(columns={"target_capacity_mw": "target_mw"})
     return export_data
+
+
+def _build_gmail_compose_url(draft_row: pd.Series) -> str:
+    mailbox_email = str(draft_row.get("sender_email", "")).strip()
+    recipient = str(draft_row.get("utility_contact_email", "")).strip()
+    subject = str(draft_row.get("draft_subject", "")).strip()
+    body = str(draft_row.get("draft_body", "")).strip()
+    query_parts = [
+        ("view", "cm"),
+        ("fs", "1"),
+        ("tf", "1"),
+    ]
+    if mailbox_email:
+        query_parts.append(("authuser", mailbox_email))
+    if recipient:
+        query_parts.append(("to", recipient))
+    if subject:
+        query_parts.append(("su", subject))
+    if body:
+        query_parts.append(("body", body))
+    query = "&".join(f"{key}={quote_plus(value)}" for key, value in query_parts)
+    return f"https://mail.google.com/mail/?{query}"
 
 
 def _render_drawer_section(title: str, fields: list[tuple[str, str]]) -> None:
@@ -1704,7 +2471,11 @@ def _render_parcel_drawer(
     selected_row: pd.Series,
     *,
     target_capacity_mw: float,
+    metro_sources: dict[str, tuple[str, str]],
     obscure_identity: bool = False,
+    sender_name: str = "",
+    sender_email: str = "",
+    sender_phone: str = "",
 ) -> None:
     parcel_id = _row_first_nonempty_value(selected_row, ("parcel_id",), default="")
     owner_name = _row_first_nonempty_value(selected_row, ("owner_name", "OWNER_NAME"), default="--")
@@ -1713,12 +2484,36 @@ def _render_parcel_drawer(
     owner_type = _row_first_nonempty_value(selected_row, ("owner_type",), default="UNKNOWN")
     acreage_value = _row_first_numeric_value(selected_row, ("GIS_AREA", "acreage"), default=np.nan)
     score_value = _row_first_numeric_value(selected_row, ("score",), default=np.nan)
+    current_use_label = _row_first_nonempty_value(selected_row, ("current_use_label",), default="Undetermined")
+    current_use_screen = _row_first_nonempty_value(selected_row, ("current_use_screen",), default="REVIEW")
+    current_use_confidence = _row_first_nonempty_value(
+        selected_row,
+        ("current_use_confidence",),
+        default="low",
+    )
+    current_use_reason = _row_first_nonempty_value(
+        selected_row,
+        ("current_use_reason",),
+        default="No current land-use signal was inferred.",
+    )
+    seller_signal = _row_first_nonempty_value(selected_row, ("seller_signal",), default="UNKNOWN")
+    owner_profile = _row_first_nonempty_value(selected_row, ("owner_profile",), default="Undetermined Owner")
+    seller_signal_reason = _row_first_nonempty_value(
+        selected_row,
+        ("seller_signal_reason",),
+        default="No owner acquisition signal was inferred.",
+    )
     likelihood_value = _row_first_nonempty_value(
         selected_row,
         ("mw_likelihood", "inferred_mw_band"),
         default="LOW",
     ).upper()
     metro_value = _row_first_nonempty_value(selected_row, ("metro",), default="--")
+    location_context = _site_location_context(selected_row)
+    neighbor_context: dict[str, object] = {}
+    parcels_path, parcel_id_field = _parcel_source_for_row(selected_row, metro_sources=metro_sources)
+    if parcels_path and parcel_id_field and parcel_id:
+        neighbor_context = _nearby_neighbor_context(parcels_path, parcel_id_field, parcel_id)
 
     st.markdown("<div class='drawer-shell'>", unsafe_allow_html=True)
     st.markdown("### Parcel Intelligence")
@@ -1734,6 +2529,55 @@ def _render_parcel_drawer(
         ],
     )
     st.divider()
+
+    _render_drawer_section(
+        "Site Location",
+        [
+            ("Location", location_context["location_label"]),
+            ("Coordinates", location_context["coordinates"] or "--"),
+        ],
+    )
+    if location_context["google_maps_url"]:
+        st.markdown(f"[Open in Google Maps]({location_context['google_maps_url']})")
+    st.divider()
+
+    _render_drawer_section(
+        "Current Land Use",
+        [
+            ("Inferred Use", current_use_label),
+            ("Use Screen", current_use_screen),
+            ("Confidence", current_use_confidence),
+            ("Reason", current_use_reason),
+        ],
+    )
+    st.divider()
+
+    _render_drawer_section(
+        "Owner Signals",
+        [
+            ("Seller Signal", seller_signal),
+            ("Owner Profile", owner_profile),
+            ("Reason", seller_signal_reason),
+        ],
+    )
+    st.divider()
+
+    if neighbor_context:
+        _render_drawer_section(
+            "Nearby Neighbor Context",
+            [
+                ("Touching Parcels", str(neighbor_context.get("touching_neighbor_count", 0))),
+                ("Neighbors Within 250m", str(neighbor_context.get("nearby_neighbor_count", 0))),
+                ("Residential Neighbors", str(neighbor_context.get("residential_neighbor_count", 0))),
+                ("Institutional Neighbors", str(neighbor_context.get("institutional_neighbor_count", 0))),
+                ("Commercial Neighbors", str(neighbor_context.get("commercial_neighbor_count", 0))),
+                ("Industrial Neighbors", str(neighbor_context.get("industrial_neighbor_count", 0))),
+            ],
+        )
+        nearest_neighbors = pd.DataFrame(neighbor_context.get("nearest_neighbors", []))
+        if not nearest_neighbors.empty:
+            st.dataframe(nearest_neighbors, use_container_width=True, hide_index=True)
+        st.divider()
 
     _render_drawer_section(
         "Power Intelligence",
@@ -1805,27 +2649,63 @@ def _render_parcel_drawer(
     )
     st.divider()
 
+    preview_tracking_records, preview_tracking_error = _load_tracking_records([parcel_id] if parcel_id else [])
+    if preview_tracking_error:
+        st.warning(f"Unable to load saved tracking notes for draft preview: {preview_tracking_error}")
+    draft_preview_df = _prepare_gmail_export_frame(
+        pd.DataFrame([selected_row]),
+        sender_name=sender_name,
+        sender_email=sender_email,
+        sender_phone=sender_phone,
+        tracking_records=preview_tracking_records,
+    )
+    draft_preview_row = draft_preview_df.iloc[0] if not draft_preview_df.empty else None
+    gmail_compose_url = _build_gmail_compose_url(draft_preview_row) if draft_preview_row is not None else ""
+
     st.markdown("**Actions**")
     action_col1, action_col2 = st.columns(2)
-    if action_col1.button("Trigger MoltBot", key=f"drawer_trigger_moltbot_{parcel_id}"):
-        st.session_state["moltbot_prefill_parcel_id"] = parcel_id
-        st.info("Parcel prefilled for MoltBot in the service section below.")
-    action_col2.download_button(
-        "Export Gmail",
-        data=_prepare_gmail_export_frame(pd.DataFrame([selected_row])).to_csv(index=False).encode("utf-8"),
-        file_name=f"gridscope_parcel_{parcel_id or 'selected'}_gmail.csv",
-        mime="text/csv",
-        use_container_width=True,
-    )
+    if gmail_compose_url:
+        action_col1.link_button(
+            "Open Workspace Gmail Compose",
+            url=gmail_compose_url,
+            use_container_width=True,
+        )
+    else:
+        action_col1.button(
+            "Open Workspace Gmail Compose",
+            key=f"drawer_open_gmail_disabled_{parcel_id}",
+            disabled=True,
+            use_container_width=True,
+        )
+    if draft_preview_row is not None:
+        action_col2.download_button(
+            "Export Draft Queue",
+            data=draft_preview_df.to_csv(index=False).encode("utf-8"),
+            file_name=f"gridscope_parcel_{parcel_id or 'selected'}_draft_queue.csv",
+            mime="text/csv",
+            use_container_width=True,
+        )
+    else:
+        action_col2.button(
+            "Export Draft Queue",
+            key=f"drawer_export_draft_disabled_{parcel_id}",
+            disabled=True,
+            use_container_width=True,
+        )
     action_col3, action_col4 = st.columns(2)
-    if action_col3.button("Open Map View", key=f"drawer_open_map_{parcel_id}"):
+    if action_col3.button("Queue for MoltBot", key=f"drawer_trigger_moltbot_{parcel_id}"):
+        st.session_state["moltbot_prefill_parcel_id"] = parcel_id
+        st.info("Parcel prefilled for MoltBot in the automation section below.")
+    if action_col4.button("Open Map View", key=f"drawer_open_map_{parcel_id}"):
         st.session_state["drawer_focus_map_parcel_id"] = parcel_id
         st.info("Map focus prepared. Open the Map tab to inspect this parcel.")
-    with action_col4:
-        with st.expander("Copy Parcel JSON", expanded=False):
-            st.code(json.dumps(_series_to_json_dict(selected_row), indent=2), language="json")
+    with st.expander("Copy Parcel JSON", expanded=False):
+        st.code(json.dumps(_series_to_json_dict(selected_row), indent=2), language="json")
     if parcel_id:
-        property_profile_url = _build_property_profile_url(parcel_id)
+        property_profile_url = _build_property_profile_url(
+            parcel_id,
+            obscure_identity=obscure_identity,
+        )
         st.markdown(
             (
                 "<a href=\""
@@ -1835,193 +2715,325 @@ def _render_parcel_drawer(
             unsafe_allow_html=True,
         )
 
+    with st.expander("Preview Utility Draft", expanded=False):
+        draft_preview_df = _prepare_gmail_export_frame(
+            pd.DataFrame([selected_row]),
+            sender_name=sender_name,
+            sender_email=sender_email,
+            sender_phone=sender_phone,
+            tracking_records=preview_tracking_records,
+        )
+        if draft_preview_df.empty:
+            st.info("Draft preview is unavailable for this parcel.")
+        else:
+            draft_row = draft_preview_row
+            recipient_display = str(draft_row.get("utility_contact_email", "")).strip() or "Missing Recipient"
+            st.text_input("To", value=recipient_display, disabled=True, key=f"draft_preview_to_{parcel_id}")
+            st.text_input(
+                "Subject",
+                value=str(draft_row.get("draft_subject", "")),
+                disabled=True,
+                key=f"draft_preview_subject_{parcel_id}",
+            )
+            st.text_area(
+                "Body",
+                value=str(draft_row.get("draft_body", "")),
+                height=260,
+                disabled=True,
+                key=f"draft_preview_body_{parcel_id}",
+            )
+            tracking_notes_value = str(draft_row.get("notes", "")).strip()
+            if tracking_notes_value:
+                st.text_area(
+                    "Tracking Notes",
+                    value=tracking_notes_value,
+                    height=120,
+                    disabled=True,
+                    key=f"draft_preview_notes_{parcel_id}",
+                )
+            evaluation_snapshot = _evaluation_snapshot(draft_row.to_dict())
+            if evaluation_snapshot:
+                st.caption(evaluation_snapshot)
+            st.caption(
+                "Compose opens Gmail with the Workspace mailbox from Sender Email as the account hint. "
+                "Use the Gmail Draft Queue section below to create real draft objects in that mailbox."
+            )
+            if not str(draft_row.get("utility_contact_email", "")).strip():
+                st.caption("Recipient is unresolved for this parcel. Gmail will open with the To field blank.")
+
     st.divider()
-    st.markdown("**Tracking Notes (Google Sheets)**")
-    if not drawer_sheet_is_configured():
-        st.info(
-            "Google Sheets drawer persistence is disabled. "
-            "Set `UI_GOOGLE_SHEETS_SPREADSHEET_ID` and credentials env vars to enable."
-        )
+    st.markdown("**Tracking Notes**")
+    drawer_backend = drawer_store_backend()
+    if drawer_backend == "google_sheets":
+        st.caption("Parcel-level diligence stored by `parcel_id` in Google Sheets.")
     else:
-        parcel_state_key = parcel_id or "selected"
-        record_cache_key = f"drawer_record_cache_{parcel_state_key}"
-        record_error_key = f"drawer_record_error_{parcel_state_key}"
+        st.warning(
+            "Google Sheets is not configured. Tracking notes will be saved locally to "
+            f"`{drawer_local_store_path()}` on this GridScope instance."
+        )
 
-        if record_cache_key not in st.session_state:
+    parcel_state_key = parcel_id or "selected"
+    record_cache_key = f"drawer_record_cache_{parcel_state_key}"
+    record_error_key = f"drawer_record_error_{parcel_state_key}"
+
+    if record_cache_key not in st.session_state:
+        try:
+            st.session_state[record_cache_key] = load_drawer_record(parcel_id) or {}
+            st.session_state[record_error_key] = ""
+        except DrawerStoreError as exc:
+            st.session_state[record_cache_key] = {}
+            st.session_state[record_error_key] = str(exc)
+
+    load_error = str(st.session_state.get(record_error_key, "")).strip()
+    if load_error:
+        st.error(f"Unable to load existing tracking record: {load_error}")
+
+    sheet_record = dict(st.session_state.get(record_cache_key) or {})
+    defaults = _infer_moltbot_defaults(selected_row, fallback_target_mw=target_capacity_mw)
+    owner_record_value = str(
+        sheet_record.get("owner_name")
+        or _row_first_nonempty_value(selected_row, ("owner_name", "OWNER_NAME", "owner"), default="")
+    ).strip()
+    address_record_value = str(sheet_record.get("address") or defaults.get("address", "")).strip()
+    metro_record_value = str(sheet_record.get("metro") or defaults.get("metro", "")).strip()
+    utility_name_record_value = str(
+        sheet_record.get("utility_name") or defaults.get("utility_name", "")
+    ).strip()
+    territory_record_value = str(sheet_record.get("territory") or defaults.get("territory", "")).strip()
+    utility_contact_email_record_value = str(
+        sheet_record.get("utility_contact_email") or defaults.get("utility_contact_email", "")
+    ).strip()
+    utility_contact_phone_record_value = str(
+        sheet_record.get("utility_contact_phone") or defaults.get("utility_contact_phone", "")
+    ).strip()
+    source_config_record_value = str(
+        sheet_record.get("source_config")
+        or _row_first_nonempty_value(selected_row, ("source_config",), default="")
+    ).strip()
+    acreage_record_value = _format_display_number(acreage_value, decimals=2)
+    score_record_value = _format_display_number(score_value, decimals=0)
+
+    status_default = str(sheet_record.get("status", DRAWER_STATUS_OPTIONS[0])).strip()
+    if status_default not in DRAWER_STATUS_OPTIONS:
+        status_default = DRAWER_STATUS_OPTIONS[0]
+    priority_default = str(sheet_record.get("priority", DRAWER_PRIORITY_OPTIONS[1])).strip()
+    if priority_default not in DRAWER_PRIORITY_OPTIONS:
+        priority_default = DRAWER_PRIORITY_OPTIONS[1]
+    evaluation_outcome_default = str(
+        sheet_record.get("evaluation_outcome", DRAWER_EVALUATION_OUTCOME_OPTIONS[0])
+    ).strip()
+    if evaluation_outcome_default not in DRAWER_EVALUATION_OUTCOME_OPTIONS:
+        evaluation_outcome_default = DRAWER_EVALUATION_OUTCOME_OPTIONS[0]
+    residential_adjacency_risk_default = str(
+        sheet_record.get("residential_adjacency_risk", DRAWER_RISK_OPTIONS[0])
+    ).strip()
+    if residential_adjacency_risk_default not in DRAWER_RISK_OPTIONS:
+        residential_adjacency_risk_default = DRAWER_RISK_OPTIONS[0]
+    zoning_risk_default = str(sheet_record.get("zoning_risk", DRAWER_RISK_OPTIONS[0])).strip()
+    if zoning_risk_default not in DRAWER_RISK_OPTIONS:
+        zoning_risk_default = DRAWER_RISK_OPTIONS[0]
+    community_risk_default = str(sheet_record.get("community_risk", DRAWER_RISK_OPTIONS[0])).strip()
+    if community_risk_default not in DRAWER_RISK_OPTIONS:
+        community_risk_default = DRAWER_RISK_OPTIONS[0]
+    buildable_acres_estimate_default = str(sheet_record.get("buildable_acres_estimate", "")).strip()
+
+    target_mw_default = pd.to_numeric(
+        sheet_record.get("target_mw", defaults.get("target_mw", target_capacity_mw)),
+        errors="coerce",
+    )
+    if pd.isna(target_mw_default):
+        target_mw_default = float(target_capacity_mw)
+
+    row1_col1, row1_col2 = st.columns(2)
+    status_value = row1_col1.selectbox(
+        "Status",
+        options=DRAWER_STATUS_OPTIONS,
+        index=DRAWER_STATUS_OPTIONS.index(status_default),
+        key=f"drawer_record_status_{parcel_state_key}",
+    )
+    priority_value = row1_col2.selectbox(
+        "Risk / Priority",
+        options=DRAWER_PRIORITY_OPTIONS,
+        index=DRAWER_PRIORITY_OPTIONS.index(priority_default),
+        key=f"drawer_record_priority_{parcel_state_key}",
+    )
+
+    row2_col1, row2_col2 = st.columns(2)
+    evaluation_outcome_value = row2_col1.selectbox(
+        "Evaluation Outcome",
+        options=DRAWER_EVALUATION_OUTCOME_OPTIONS,
+        index=DRAWER_EVALUATION_OUTCOME_OPTIONS.index(evaluation_outcome_default),
+        key=f"drawer_record_evaluation_outcome_{parcel_state_key}",
+        help="Your current parcel-screening conclusion.",
+    )
+    buildable_acres_estimate_value = row2_col2.text_input(
+        "Buildable Acres Estimate",
+        value=buildable_acres_estimate_default,
+        key=f"drawer_record_buildable_acres_{parcel_state_key}",
+        help="Operator estimate after excluding unusable area.",
+    )
+
+    row3_col1, row3_col2, row3_col3 = st.columns(3)
+    residential_adjacency_risk_value = row3_col1.selectbox(
+        "Residential Adjacency",
+        options=DRAWER_RISK_OPTIONS,
+        index=DRAWER_RISK_OPTIONS.index(residential_adjacency_risk_default),
+        key=f"drawer_record_residential_adjacency_risk_{parcel_state_key}",
+    )
+    zoning_risk_value = row3_col2.selectbox(
+        "Zoning Risk",
+        options=DRAWER_RISK_OPTIONS,
+        index=DRAWER_RISK_OPTIONS.index(zoning_risk_default),
+        key=f"drawer_record_zoning_risk_{parcel_state_key}",
+    )
+    community_risk_value = row3_col3.selectbox(
+        "Community Risk",
+        options=DRAWER_RISK_OPTIONS,
+        index=DRAWER_RISK_OPTIONS.index(community_risk_default),
+        key=f"drawer_record_community_risk_{parcel_state_key}",
+    )
+
+    row4_col1, row4_col2 = st.columns(2)
+    follow_up_date_value = row4_col1.text_input(
+        "Follow-up Date (YYYY-MM-DD)",
+        value=str(sheet_record.get("follow_up_date", "")).strip(),
+        key=f"drawer_record_follow_up_date_{parcel_state_key}",
+    )
+    next_action_value = row4_col2.text_input(
+        "Next Action",
+        value=str(sheet_record.get("next_action", "")).strip(),
+        key=f"drawer_record_next_action_{parcel_state_key}",
+    )
+
+    row5_col1, row5_col2 = st.columns(2)
+    target_mw_value = row5_col1.number_input(
+        "Target MW",
+        min_value=0.0,
+        value=float(target_mw_default),
+        step=1.0,
+        key=f"drawer_record_target_mw_{parcel_state_key}",
+    )
+    utility_name_value = row5_col2.text_input(
+        "Utility Name",
+        value=utility_name_record_value,
+        key=f"drawer_record_utility_name_{parcel_state_key}",
+    )
+
+    row6_col1, row6_col2 = st.columns(2)
+    territory_value = row6_col1.text_input(
+        "Territory",
+        value=territory_record_value,
+        key=f"drawer_record_territory_{parcel_state_key}",
+    )
+    utility_contact_email_value = row6_col2.text_input(
+        "Utility Contact Email",
+        value=utility_contact_email_record_value,
+        key=f"drawer_record_contact_email_{parcel_state_key}",
+    )
+
+    utility_contact_phone_value = st.text_input(
+        "Utility Contact Phone",
+        value=utility_contact_phone_record_value,
+        key=f"drawer_record_contact_phone_{parcel_state_key}",
+    )
+    notes_value = st.text_area(
+        "Notes / Aerial Observations",
+        value=str(sheet_record.get("notes", "")).strip(),
+        key=f"drawer_record_notes_{parcel_state_key}",
+        height=160,
+        help="Parcel-level diligence that should travel with outreach and portal validation.",
+    )
+
+    button_col1, button_col2 = st.columns(2)
+    if button_col1.button(
+        "Save Record",
+        key=f"drawer_record_save_{parcel_state_key}",
+        use_container_width=True,
+        type="primary",
+    ):
+        if not parcel_id:
+            st.error("Cannot save drawer record without a parcel_id.")
+        else:
+            save_payload = {
+                "parcel_id": parcel_id,
+                "saved_by": str(os.getenv("USER", "")).strip(),
+                "status": status_value,
+                "priority": priority_value,
+                "evaluation_outcome": evaluation_outcome_value,
+                "residential_adjacency_risk": residential_adjacency_risk_value,
+                "zoning_risk": zoning_risk_value,
+                "community_risk": community_risk_value,
+                "buildable_acres_estimate": buildable_acres_estimate_value.strip(),
+                "follow_up_date": follow_up_date_value.strip(),
+                "next_action": next_action_value.strip(),
+                "notes": notes_value.strip(),
+                "owner_name": owner_record_value,
+                "address": address_record_value,
+                "metro": metro_record_value,
+                "acreage": acreage_record_value,
+                "score": score_record_value,
+                "target_mw": target_mw_value,
+                "utility_name": utility_name_value.strip(),
+                "territory": territory_value.strip(),
+                "utility_contact_email": utility_contact_email_value.strip(),
+                "utility_contact_phone": utility_contact_phone_value.strip(),
+                "source_config": source_config_record_value,
+            }
             try:
-                st.session_state[record_cache_key] = load_drawer_record(parcel_id) or {}
+                save_result = upsert_drawer_record(save_payload)
+                st.session_state[record_cache_key] = dict(save_result.get("record", {}))
                 st.session_state[record_error_key] = ""
-            except GoogleSheetsError as exc:
-                st.session_state[record_cache_key] = {}
-                st.session_state[record_error_key] = str(exc)
+                st.session_state.pop(f"moltbot_email_notes_{parcel_state_key}", None)
+                row_number = save_result.get("row_number")
+                action = "Updated" if bool(save_result.get("updated")) else "Saved"
+                storage_label = "Google Sheets" if drawer_backend == "google_sheets" else "local tracking file"
+                if drawer_backend == "google_sheets" and row_number is not None:
+                    st.success(f"{action} drawer record in {storage_label} (row {row_number}).")
+                else:
+                    st.success(f"{action} drawer record in {storage_label}.")
+            except DrawerStoreError as exc:
+                st.error(f"Unable to save tracking record: {exc}")
 
-        load_error = str(st.session_state.get(record_error_key, "")).strip()
-        if load_error:
-            st.error(f"Unable to load existing Google Sheet record: {load_error}")
+    if button_col2.button(
+        "Reload",
+        key=f"drawer_record_reload_{parcel_state_key}",
+        use_container_width=True,
+    ):
+        st.session_state.pop(record_cache_key, None)
+        st.session_state.pop(record_error_key, None)
+        st.rerun()
 
-        sheet_record = dict(st.session_state.get(record_cache_key) or {})
-        defaults = _infer_moltbot_defaults(selected_row, fallback_target_mw=target_capacity_mw)
-        owner_record_value = str(
-            sheet_record.get("owner_name")
-            or _row_first_nonempty_value(selected_row, ("owner_name", "OWNER_NAME", "owner"), default="")
-        ).strip()
-        address_record_value = str(sheet_record.get("address") or defaults.get("address", "")).strip()
-        metro_record_value = str(sheet_record.get("metro") or defaults.get("metro", "")).strip()
-        utility_name_record_value = str(
-            sheet_record.get("utility_name") or defaults.get("utility_name", "")
-        ).strip()
-        territory_record_value = str(sheet_record.get("territory") or defaults.get("territory", "")).strip()
-        utility_contact_email_record_value = str(
-            sheet_record.get("utility_contact_email") or defaults.get("utility_contact_email", "")
-        ).strip()
-        utility_contact_phone_record_value = str(
-            sheet_record.get("utility_contact_phone") or defaults.get("utility_contact_phone", "")
-        ).strip()
-        source_config_record_value = str(
-            sheet_record.get("source_config")
-            or _row_first_nonempty_value(selected_row, ("source_config",), default="")
-        ).strip()
-        acreage_record_value = _format_display_number(acreage_value, decimals=2)
-        score_record_value = _format_display_number(score_value, decimals=0)
-
-        status_default = str(sheet_record.get("status", DRAWER_STATUS_OPTIONS[0])).strip()
-        if status_default not in DRAWER_STATUS_OPTIONS:
-            status_default = DRAWER_STATUS_OPTIONS[0]
-        priority_default = str(sheet_record.get("priority", DRAWER_PRIORITY_OPTIONS[1])).strip()
-        if priority_default not in DRAWER_PRIORITY_OPTIONS:
-            priority_default = DRAWER_PRIORITY_OPTIONS[1]
-
-        target_mw_default = pd.to_numeric(
-            sheet_record.get("target_mw", defaults.get("target_mw", target_capacity_mw)),
-            errors="coerce",
-        )
-        if pd.isna(target_mw_default):
-            target_mw_default = float(target_capacity_mw)
-
-        row1_col1, row1_col2 = st.columns(2)
-        status_value = row1_col1.selectbox(
-            "Status",
-            options=DRAWER_STATUS_OPTIONS,
-            index=DRAWER_STATUS_OPTIONS.index(status_default),
-            key=f"drawer_record_status_{parcel_state_key}",
-        )
-        priority_value = row1_col2.selectbox(
-            "Priority",
-            options=DRAWER_PRIORITY_OPTIONS,
-            index=DRAWER_PRIORITY_OPTIONS.index(priority_default),
-            key=f"drawer_record_priority_{parcel_state_key}",
-        )
-
-        row2_col1, row2_col2 = st.columns(2)
-        follow_up_date_value = row2_col1.text_input(
-            "Follow-up Date (YYYY-MM-DD)",
-            value=str(sheet_record.get("follow_up_date", "")).strip(),
-            key=f"drawer_record_follow_up_date_{parcel_state_key}",
-        )
-        next_action_value = row2_col2.text_input(
-            "Next Action",
-            value=str(sheet_record.get("next_action", "")).strip(),
-            key=f"drawer_record_next_action_{parcel_state_key}",
-        )
-
-        row3_col1, row3_col2 = st.columns(2)
-        target_mw_value = row3_col1.number_input(
-            "Target MW",
-            min_value=0.0,
-            value=float(target_mw_default),
-            step=1.0,
-            key=f"drawer_record_target_mw_{parcel_state_key}",
-        )
-        utility_name_value = row3_col2.text_input(
-            "Utility Name",
-            value=utility_name_record_value,
-            key=f"drawer_record_utility_name_{parcel_state_key}",
-        )
-
-        row4_col1, row4_col2 = st.columns(2)
-        territory_value = row4_col1.text_input(
-            "Territory",
-            value=territory_record_value,
-            key=f"drawer_record_territory_{parcel_state_key}",
-        )
-        utility_contact_email_value = row4_col2.text_input(
-            "Utility Contact Email",
-            value=utility_contact_email_record_value,
-            key=f"drawer_record_contact_email_{parcel_state_key}",
-        )
-
-        utility_contact_phone_value = st.text_input(
-            "Utility Contact Phone",
-            value=utility_contact_phone_record_value,
-            key=f"drawer_record_contact_phone_{parcel_state_key}",
-        )
-        notes_value = st.text_area(
-            "Notes",
-            value=str(sheet_record.get("notes", "")).strip(),
-            key=f"drawer_record_notes_{parcel_state_key}",
-            height=160,
-        )
-
-        button_col1, button_col2 = st.columns(2)
-        if button_col1.button(
-            "Save Record",
-            key=f"drawer_record_save_{parcel_state_key}",
-            use_container_width=True,
-            type="primary",
-        ):
-            if not parcel_id:
-                st.error("Cannot save drawer record without a parcel_id.")
-            else:
-                save_payload = {
-                    "parcel_id": parcel_id,
-                    "saved_by": str(os.getenv("USER", "")).strip(),
-                    "status": status_value,
-                    "priority": priority_value,
-                    "follow_up_date": follow_up_date_value.strip(),
-                    "next_action": next_action_value.strip(),
-                    "notes": notes_value.strip(),
-                    "owner_name": owner_record_value,
-                    "address": address_record_value,
-                    "metro": metro_record_value,
-                    "acreage": acreage_record_value,
-                    "score": score_record_value,
-                    "target_mw": target_mw_value,
-                    "utility_name": utility_name_value.strip(),
-                    "territory": territory_value.strip(),
-                    "utility_contact_email": utility_contact_email_value.strip(),
-                    "utility_contact_phone": utility_contact_phone_value.strip(),
-                    "source_config": source_config_record_value,
-                }
-                try:
-                    save_result = upsert_drawer_record(save_payload)
-                    st.session_state[record_cache_key] = dict(save_result.get("record", {}))
-                    st.session_state[record_error_key] = ""
-                    row_number = save_result.get("row_number")
-                    action = "Updated" if bool(save_result.get("updated")) else "Saved"
-                    if row_number is None:
-                        st.success(f"{action} drawer record in Google Sheets.")
-                    else:
-                        st.success(f"{action} drawer record in Google Sheets (row {row_number}).")
-                except GoogleSheetsError as exc:
-                    st.error(f"Unable to save drawer record to Google Sheets: {exc}")
-
-        if button_col2.button(
-            "Reload",
-            key=f"drawer_record_reload_{parcel_state_key}",
-            use_container_width=True,
-        ):
-            st.session_state.pop(record_cache_key, None)
-            st.session_state.pop(record_error_key, None)
-            st.rerun()
-
-        sheet_link = drawer_sheet_url()
-        if sheet_link:
-            st.markdown(f"[Open Tracking Sheet]({sheet_link})")
+    sheet_link = drawer_sheet_url()
+    if drawer_backend == "google_sheets" and sheet_link:
+        st.markdown(f"[Open Tracking Sheet]({sheet_link})")
         st.caption(
             "Header schema guard is enabled by default. If header columns are changed in the sheet, "
             "writes are blocked until schema is restored."
         )
+    elif drawer_backend != "google_sheets":
+        st.caption(
+            f"Local tracking file: `{drawer_local_store_path()}`. Configure Google Sheets for shared multi-user persistence."
+        )
     st.markdown("</div>", unsafe_allow_html=True)
+
+
+def _google_maps_embed_url(lat: float, lon: float, *, zoom: int = 16) -> str:
+    return f"https://maps.google.com/maps?q={lat:.6f},{lon:.6f}&z={int(zoom)}&output=embed"
+
+
+def _google_maps_link_url(lat: float, lon: float) -> str:
+    return f"https://www.google.com/maps/search/?api=1&query={lat:.6f},{lon:.6f}"
+
+
+def _google_street_view_embed_url(lat: float, lon: float) -> str:
+    return (
+        "https://maps.google.com/maps"
+        f"?q=&layer=c&cbll={lat:.6f},{lon:.6f}&cbp=11,0,0,0,0&output=svembed"
+    )
+
+
+def _google_street_view_link_url(lat: float, lon: float) -> str:
+    return f"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint={lat:.6f},{lon:.6f}"
 
 
 def _build_single_property_map_points(
@@ -2072,11 +3084,45 @@ def _render_property_profile_page(
         ("utility_capacity_status",),
         default="Not confirmed",
     )
+    current_use_label = _row_first_nonempty_value(selected_row, ("current_use_label",), default="Undetermined")
+    current_use_screen = _row_first_nonempty_value(selected_row, ("current_use_screen",), default="REVIEW")
+    current_use_confidence = _row_first_nonempty_value(
+        selected_row,
+        ("current_use_confidence",),
+        default="low",
+    )
+    current_use_reason = _row_first_nonempty_value(
+        selected_row,
+        ("current_use_reason",),
+        default="No current land-use signal was inferred.",
+    )
+    seller_signal = _row_first_nonempty_value(selected_row, ("seller_signal",), default="UNKNOWN")
+    owner_profile = _row_first_nonempty_value(selected_row, ("owner_profile",), default="Undetermined Owner")
+    seller_signal_reason = _row_first_nonempty_value(
+        selected_row,
+        ("seller_signal_reason",),
+        default="No owner acquisition signal was inferred.",
+    )
     inferred_mw = _row_first_nonempty_value(
         selected_row,
         ("mw_likelihood", "inferred_mw_band"),
         default="LOW",
     ).upper()
+    profile_lat = _row_first_numeric_value(
+        selected_row,
+        ("lat", "latitude"),
+        default=float("nan"),
+    )
+    profile_lon = _row_first_numeric_value(
+        selected_row,
+        ("lon", "longitude"),
+        default=float("nan"),
+    )
+    location_context = _site_location_context(selected_row)
+    neighbor_context: dict[str, object] = {}
+    parcels_path, parcel_id_field = _parcel_source_for_row(selected_row, metro_sources=metro_sources)
+    if parcels_path and parcel_id_field and parcel_id:
+        neighbor_context = _nearby_neighbor_context(parcels_path, parcel_id_field, parcel_id)
 
     st.markdown(
         f"""
@@ -2088,7 +3134,11 @@ def _render_property_profile_page(
         """,
         unsafe_allow_html=True,
     )
-    st.markdown("<a href=\"./\" target=\"_self\">Back to Explorer</a>", unsafe_allow_html=True)
+    back_to_explorer_url = "./?obscure=1" if obscure_identity else "./"
+    st.markdown(
+        f"<a href=\"{back_to_explorer_url}\" target=\"_self\">Back to Explorer</a>",
+        unsafe_allow_html=True,
+    )
 
     summary_col1, summary_col2, summary_col3, summary_col4 = st.columns(4)
     summary_col1.metric("Parcel", parcel_label)
@@ -2096,10 +3146,70 @@ def _render_property_profile_page(
     summary_col3.metric("Score", _format_display_number(score_value, decimals=0))
     summary_col4.metric("Acreage", _format_display_number(acreage_value, decimals=2))
 
-    summary_col5, summary_col6, summary_col7 = st.columns(3)
+    summary_col5, summary_col6, summary_col7, summary_col8 = st.columns(4)
     summary_col5.metric("Metro", metro_value)
     summary_col6.metric("MW Likelihood", inferred_mw)
     summary_col7.metric("Utility Status", utility_status)
+    summary_col8.metric("Seller Signal", seller_signal)
+
+    st.write("### Site Location")
+    location_fields_df = pd.DataFrame(
+        [
+            {"Field": "Location", "Value": location_context["location_label"]},
+            {"Field": "Coordinates", "Value": location_context["coordinates"] or "--"},
+            {"Field": "Google Maps", "Value": location_context["google_maps_url"] or "--"},
+        ]
+    )
+    st.dataframe(location_fields_df, use_container_width=True, hide_index=True)
+    if location_context["google_maps_url"]:
+        st.markdown(f"[Open Parcel in Google Maps]({location_context['google_maps_url']})")
+
+    use_col1, use_col2, use_col3 = st.columns(3)
+    use_col1.metric("Current Use", current_use_label)
+    use_col2.metric("Use Screen", current_use_screen)
+    use_col3.metric("Confidence", current_use_confidence)
+
+    st.write("### Current Land Use")
+    st.info(
+        "This module is an inferred screening layer from owner-name and zoning signals. "
+        "It is useful for triage, not a legal land-use determination."
+    )
+    use_fields_df = pd.DataFrame(
+        [
+            {"Field": "Inferred Use", "Value": current_use_label},
+            {"Field": "Use Screen", "Value": current_use_screen},
+            {"Field": "Confidence", "Value": current_use_confidence},
+            {"Field": "Reason", "Value": current_use_reason},
+        ]
+    )
+    st.dataframe(use_fields_df, use_container_width=True, hide_index=True)
+
+    st.write("### Owner Signals")
+    owner_signal_fields_df = pd.DataFrame(
+        [
+            {"Field": "Seller Signal", "Value": seller_signal},
+            {"Field": "Owner Profile", "Value": owner_profile},
+            {"Field": "Reason", "Value": seller_signal_reason},
+        ]
+    )
+    st.dataframe(owner_signal_fields_df, use_container_width=True, hide_index=True)
+
+    if neighbor_context:
+        st.write("### Nearby Neighbor Context")
+        neighbor_fields_df = pd.DataFrame(
+            [
+                {"Field": "Touching Parcels", "Value": neighbor_context.get("touching_neighbor_count", 0)},
+                {"Field": "Neighbors Within 250m", "Value": neighbor_context.get("nearby_neighbor_count", 0)},
+                {"Field": "Residential Neighbors", "Value": neighbor_context.get("residential_neighbor_count", 0)},
+                {"Field": "Institutional Neighbors", "Value": neighbor_context.get("institutional_neighbor_count", 0)},
+                {"Field": "Commercial Neighbors", "Value": neighbor_context.get("commercial_neighbor_count", 0)},
+                {"Field": "Industrial Neighbors", "Value": neighbor_context.get("industrial_neighbor_count", 0)},
+            ]
+        )
+        st.dataframe(neighbor_fields_df, use_container_width=True, hide_index=True)
+        nearest_neighbors = pd.DataFrame(neighbor_context.get("nearest_neighbors", []))
+        if not nearest_neighbors.empty:
+            st.dataframe(nearest_neighbors, use_container_width=True, hide_index=True)
 
     st.write("### Site Map")
     profile_map_df = _build_single_property_map_points(
@@ -2107,6 +3217,12 @@ def _render_property_profile_page(
         metro_sources=metro_sources,
         target_capacity_mw=target_capacity_mw,
     )
+    if (np.isnan(profile_lat) or np.isnan(profile_lon)) and not profile_map_df.empty:
+        map_lat = pd.to_numeric(profile_map_df.iloc[0].get("lat"), errors="coerce")
+        map_lon = pd.to_numeric(profile_map_df.iloc[0].get("lon"), errors="coerce")
+        if pd.notna(map_lat) and pd.notna(map_lon):
+            profile_lat = float(map_lat)
+            profile_lon = float(map_lon)
     if profile_map_df.empty:
         st.warning("Map coordinates are unavailable for this parcel in the current profile context.")
     else:
@@ -2126,6 +3242,33 @@ def _render_property_profile_page(
             use_container_width=True,
         )
 
+    st.write("### Google Maps")
+    if np.isnan(profile_lat) or np.isnan(profile_lon):
+        st.warning("Google Maps embeds are unavailable because latitude/longitude were not resolved.")
+    else:
+        st.caption(f"Coordinates: {profile_lat:.6f}, {profile_lon:.6f}")
+        maps_col, street_col = st.columns(2)
+        with maps_col:
+            st.markdown("**Location Map**")
+            components.iframe(
+                _google_maps_embed_url(profile_lat, profile_lon, zoom=16),
+                height=360,
+                scrolling=False,
+            )
+            st.markdown(
+                f"[Open in Google Maps]({_google_maps_link_url(profile_lat, profile_lon)})"
+            )
+        with street_col:
+            st.markdown("**Street View**")
+            components.iframe(
+                _google_street_view_embed_url(profile_lat, profile_lon),
+                height=360,
+                scrolling=False,
+            )
+            st.markdown(
+                f"[Open Street View]({_google_street_view_link_url(profile_lat, profile_lon)})"
+            )
+
     st.write("### Parcel Data")
     parcel_data = pd.DataFrame([selected_row]).copy()
     parcel_data = _ensure_owner_columns(parcel_data)
@@ -2135,6 +3278,13 @@ def _render_property_profile_page(
         "parcel_id",
         "owner_name",
         "owner_type",
+        "seller_signal",
+        "owner_profile",
+        "seller_signal_reason",
+        "current_use_label",
+        "current_use_screen",
+        "current_use_confidence",
+        "current_use_reason",
         "metro",
         "acreage",
         "score",
@@ -2202,6 +3352,34 @@ def _parcel_table_column_config() -> dict[str, object]:
         "owner_type": st.column_config.TextColumn(
             "Owner Type",
             help="Rule-based owner classification used to hide non-actionable utility/government parcels.",
+        ),
+        "seller_signal": st.column_config.TextColumn(
+            "Seller Signal",
+            help="Acquisition-likelihood heuristic from owner type, owner name, and inferred current use.",
+        ),
+        "owner_profile": st.column_config.TextColumn(
+            "Owner Profile",
+            help="Owner archetype used for outreach and acquisition triage.",
+        ),
+        "seller_signal_reason": st.column_config.TextColumn(
+            "Seller Signal Reason",
+            help="Why the owner was tagged with the current seller signal.",
+        ),
+        "current_use_label": st.column_config.TextColumn(
+            "Current Use (inferred)",
+            help="Heuristic current land-use label from owner-name and zoning signals.",
+        ),
+        "current_use_screen": st.column_config.TextColumn(
+            "Use Screen",
+            help="Screening recommendation from inferred current use: BLOCKED, REVIEW, or LIKELY_CLEAR.",
+        ),
+        "current_use_confidence": st.column_config.TextColumn(
+            "Use Confidence",
+            help="Confidence level for the current-use heuristic.",
+        ),
+        "current_use_reason": st.column_config.TextColumn(
+            "Current Use Reason",
+            help="Why the parcel was tagged with the inferred current-use label.",
         ),
         "OWNER_NAME": st.column_config.TextColumn(
             "Owner (Source)",
@@ -2638,6 +3816,7 @@ def _build_view_df(
     max_market_signal_score: int | None,
     hide_utility_owned: bool,
     hide_government_owned: bool,
+    exclude_blocked_current_use: bool,
     exclude_upgrade_required: bool,
     delivery_within_years: int | None,
     min_score: int,
@@ -2735,6 +3914,11 @@ def _build_view_df(
     if hide_government_owned and "owner_type" in filtered.columns:
         filtered = filtered.loc[
             filtered["owner_type"].fillna("").astype(str).str.upper().ne(OWNER_TYPE_GOVERNMENT)
+        ].copy()
+
+    if exclude_blocked_current_use and "current_use_screen" in filtered.columns:
+        filtered = filtered.loc[
+            filtered["current_use_screen"].fillna("").astype(str).str.upper().ne(CURRENT_USE_BLOCKED)
         ].copy()
 
     if confidence_only:
@@ -2859,6 +4043,10 @@ def _build_map_points_from_view(
         "score",
         "owner_name",
         "acreage",
+        "current_use_label",
+        "current_use_screen",
+        "current_use_confidence",
+        "current_use_reason",
         "power_pathway_type",
         "power_proxy_status",
         "utility_capacity_status",
@@ -3130,6 +4318,8 @@ def _build_map(
                 "<b>Owner:</b> {owner_name_display}<br/>"
                 "<b>Score:</b> {score}<br/>"
                 "<b>Acreage:</b> {acreage}<br/>"
+                "<b>Current Use:</b> {current_use_label} ({current_use_screen})<br/>"
+                "<b>Use Confidence:</b> {current_use_confidence}<br/>"
                 "<b>Market Signal:</b> {market_signal_tier} ({market_signal_score})<br/>"
                 "<b>LZ/Hub SPP:</b> {spp_lz_latest} / {spp_hub_latest}<br/>"
                 "<b>LZ-Hub Spread:</b> {spp_lz_hub_spread}<br/>"
@@ -3163,7 +4353,7 @@ def main() -> None:
     dark_mode = st.sidebar.toggle("Dark mode", value=True)
     _inject_styles(dark_mode)
     if "obscure_identity" not in st.session_state:
-        st.session_state["obscure_identity"] = False
+        st.session_state["obscure_identity"] = _query_param_bool("obscure", default=False)
     obscure_button_label = (
         "Show Parcel ID + Owner"
         if bool(st.session_state.get("obscure_identity", False))
@@ -3174,6 +4364,41 @@ def main() -> None:
     obscure_identity = bool(st.session_state.get("obscure_identity", False))
     if obscure_identity:
         st.sidebar.caption("Parcel IDs and owner names are currently obscured in the UI.")
+    if "outbound_sender_name" not in st.session_state:
+        st.session_state["outbound_sender_name"] = DEFAULT_OUTBOUND_SENDER_NAME
+    if "outbound_sender_email" not in st.session_state:
+        st.session_state["outbound_sender_email"] = DEFAULT_OUTBOUND_SENDER_EMAIL
+    if "outbound_sender_phone" not in st.session_state:
+        st.session_state["outbound_sender_phone"] = DEFAULT_OUTBOUND_SENDER_PHONE
+    st.sidebar.markdown("**Outbound Profile**")
+    st.sidebar.text_input(
+        "Sender Name",
+        key="outbound_sender_name",
+        help="Used in the Gmail draft signoff.",
+    )
+    st.sidebar.text_input(
+        "Sender Email",
+        key="outbound_sender_email",
+        help="Used in the Gmail draft signoff and as the target mailbox for direct Gmail draft creation.",
+    )
+    st.sidebar.text_input(
+        "Sender Phone",
+        key="outbound_sender_phone",
+        help="Included in utility email drafts as the callback number.",
+    )
+    outbound_sender_name = str(st.session_state.get("outbound_sender_name", "")).strip()
+    outbound_sender_email = str(st.session_state.get("outbound_sender_email", "")).strip()
+    outbound_sender_phone = str(st.session_state.get("outbound_sender_phone", "")).strip()
+    gmail_api_status = gmail_draft_status(outbound_sender_email)
+    if gmail_api_status.enabled:
+        st.sidebar.caption(
+            f"Direct Gmail draft creation is enabled for `{gmail_api_status.mailbox_email}`."
+        )
+    else:
+        st.sidebar.caption(gmail_api_status.detail)
+    st.sidebar.caption(
+        f"Gmail routing is restricted to the @{allowed_gmail_workspace_domain()} Workspace domain."
+    )
 
     config_files = _discover_config_files()
     if config_files:
@@ -3371,6 +4596,9 @@ def main() -> None:
     ranked_raw_df = _ensure_owner_columns(ranked_raw_df)
     new_df = _ensure_owner_columns(new_df)
     dropped_df = _ensure_owner_columns(dropped_df)
+    ranked_raw_df = _attach_coordinates_by_metro(ranked_raw_df, metro_sources=metro_sources)
+    new_df = _attach_coordinates_by_metro(new_df, metro_sources=metro_sources)
+    dropped_df = _attach_coordinates_by_metro(dropped_df, metro_sources=metro_sources)
 
     utility_overlay_df = _load_utility_overlay(utility_overlay_path)
     ranked_for_overlay = _merge_utility_overlay(ranked_raw_df, utility_overlay_df)
@@ -3418,6 +4646,7 @@ def main() -> None:
     max_market_signal_score: int | None = None
     hide_utility_owned = True
     hide_government_owned = True
+    exclude_blocked_current_use = False
     exclude_upgrade_required = False
     delivery_within_3_years = False
     min_score = 0
@@ -3530,6 +4759,17 @@ def main() -> None:
                 value=True,
                 help="Exclude owner_type=GOVERNMENT rows from view and exports.",
             )
+            exclude_blocked_current_use = st.toggle(
+                "Hide Current-Use Blocked Parcels",
+                value=False,
+                help=(
+                    "Exclude parcels where inferred current use is BLOCKED, such as apartments, "
+                    "active commercial uses, institutional uses, or public/utility ownership."
+                ),
+            )
+            st.caption(
+                "Current-use screening is inferred from owner-name and zoning signals in the loaded data."
+            )
             delivery_within_3_years = st.toggle(
                 "Delivery within 3 years",
                 value=False,
@@ -3581,6 +4821,7 @@ def main() -> None:
                 max_market_signal_score=max_market_signal_score,
                 hide_utility_owned=hide_utility_owned,
                 hide_government_owned=hide_government_owned,
+                exclude_blocked_current_use=exclude_blocked_current_use,
                 exclude_upgrade_required=exclude_upgrade_required,
                 delivery_within_years=3 if delivery_within_3_years else None,
                 min_score=min_score,
@@ -3710,7 +4951,11 @@ def main() -> None:
                                 _render_parcel_drawer(
                                     selected_parcel_row,
                                     target_capacity_mw=TARGET_CAPACITY_MW,
+                                    metro_sources=metro_sources,
                                     obscure_identity=obscure_identity,
+                                    sender_name=outbound_sender_name,
+                                    sender_email=outbound_sender_email,
+                                    sender_phone=outbound_sender_phone,
                                 )
                         else:
                             st.caption("Drawer collapsed")
@@ -3728,32 +4973,292 @@ def main() -> None:
                         column_config=parcel_column_config,
                     )
 
-                # --- Gmail Automation Export ---
+                # --- Gmail Draft Queue ---
                 if not ranked_filtered_view.empty:
                     st.write("---")
-                    st.subheader("Gmail Automation Export")
+                    st.subheader("Gmail Draft Queue")
                     st.info(
-                        "Export the current filtered view for one-click Gmail automation. "
-                        "Once downloaded, import this CSV into your Google Sheet to use the Apps Script automation."
+                        "Gmail is the primary outbound workflow. Open a selected parcel directly in Gmail for manual review, "
+                        "or export the current filtered view as a batch draft queue for Google Sheets and Apps Script. "
+                        "No emails are sent automatically."
                     )
+                    if gmail_api_status.enabled:
+                        st.success(
+                            f"Direct Gmail draft creation is enabled for `{gmail_api_status.mailbox_email}`. "
+                            "Created drafts land in Gmail Drafts for manual review and send."
+                        )
+                    else:
+                        st.warning(gmail_api_status.detail)
 
-                    export_data = _prepare_gmail_export_frame(ranked_filtered_view)
-                    csv_data = export_data.to_csv(index=False).encode("utf-8")
+                    gmail_tracking_records, gmail_tracking_error = _load_tracking_records(
+                        ranked_filtered_view.get("parcel_id", pd.Series(dtype=str))
+                        .fillna("")
+                        .astype(str)
+                        .str.strip()
+                        .tolist()
+                    )
+                    if gmail_tracking_error:
+                        st.warning(f"Unable to load saved tracking notes for Gmail draft queue: {gmail_tracking_error}")
+                    export_data = _prepare_gmail_export_frame(
+                        ranked_filtered_view,
+                        sender_name=outbound_sender_name,
+                        sender_email=outbound_sender_email,
+                        sender_phone=outbound_sender_phone,
+                        tracking_records=gmail_tracking_records,
+                    )
+                    queued_draft_count = int(
+                        export_data.get("draft_status", pd.Series(dtype=str))
+                        .fillna("")
+                        .astype(str)
+                        .eq("Queued")
+                        .sum()
+                    )
+                    missing_recipient_count = int(
+                        export_data.get("draft_status", pd.Series(dtype=str))
+                        .fillna("")
+                        .astype(str)
+                        .eq("Missing Recipient")
+                        .sum()
+                    )
+                    metric_col1, metric_col2 = st.columns(2)
+                    metric_col1.metric("Queued Drafts", queued_draft_count)
+                    metric_col2.metric("Missing Recipient", missing_recipient_count)
+                    full_gmail_csv = export_data.to_csv(index=False).encode("utf-8")
+                    gmail_parcel_options = (
+                        export_data["parcel_id"].fillna("").astype(str).str.strip().tolist()
+                        if "parcel_id" in export_data.columns
+                        else []
+                    )
+                    gmail_parcel_options = [parcel_id for parcel_id in gmail_parcel_options if parcel_id]
+                    queued_parcel_options = (
+                        export_data.loc[
+                            export_data.get("draft_status", pd.Series(dtype=str))
+                            .fillna("")
+                            .astype(str)
+                            .eq("Queued"),
+                            "parcel_id",
+                        ]
+                        .fillna("")
+                        .astype(str)
+                        .str.strip()
+                        .tolist()
+                        if "parcel_id" in export_data.columns
+                        else []
+                    )
+                    drawer_selected_gmail_parcel_id = str(
+                        st.session_state.get("selected_parcel_id", "")
+                    ).strip()
+                    persisted_gmail_parcel_id = str(
+                        st.session_state.get("gmail_workflow_selected_parcel_id", "")
+                    ).strip()
+                    default_gmail_parcel_id = (
+                        persisted_gmail_parcel_id
+                        if persisted_gmail_parcel_id in gmail_parcel_options
+                        else (
+                            drawer_selected_gmail_parcel_id
+                            if drawer_selected_gmail_parcel_id in gmail_parcel_options
+                            else (
+                                queued_parcel_options[0]
+                                if queued_parcel_options
+                                else (gmail_parcel_options[0] if gmail_parcel_options else "")
+                            )
+                        )
+                    )
+                    if not gmail_parcel_options:
+                        st.info("No parcel IDs are available for direct Gmail review in the current filtered view.")
+                    else:
+                        default_gmail_index = (
+                            gmail_parcel_options.index(default_gmail_parcel_id)
+                            if default_gmail_parcel_id in gmail_parcel_options
+                            else 0
+                        )
+                        selected_gmail_parcel_id = st.selectbox(
+                            "Select Parcel for Gmail Review",
+                            options=gmail_parcel_options,
+                            index=default_gmail_index,
+                            key="gmail_workflow_selected_parcel_id",
+                            help="Choose a parcel to open directly in Gmail compose for review.",
+                        )
+                        selected_gmail_row = export_data[
+                            export_data["parcel_id"].astype(str).str.strip().eq(str(selected_gmail_parcel_id))
+                        ].iloc[0]
+                        selected_gmail_compose_url = _build_gmail_compose_url(selected_gmail_row)
+                        selected_gmail_csv = (
+                            pd.DataFrame([selected_gmail_row]).to_csv(index=False).encode("utf-8")
+                        )
+                        selected_gmail_recipient = (
+                            str(selected_gmail_row.get("utility_contact_email", "")).strip() or "Missing Recipient"
+                        )
+                        direct_col1, direct_col2, direct_col3 = st.columns(3)
+                        if direct_col1.button(
+                            "Create Selected Draft in Gmail",
+                            key=f"gmail_api_create_selected_{selected_gmail_parcel_id}",
+                            disabled=not gmail_api_status.enabled,
+                            use_container_width=True,
+                        ):
+                            try:
+                                with st.spinner(
+                                    f"Creating Gmail draft in {gmail_api_status.mailbox_email or outbound_sender_email}..."
+                                ):
+                                    created_result = create_gmail_draft(
+                                        selected_gmail_row.to_dict(),
+                                        mailbox_email=gmail_api_status.mailbox_email,
+                                    )
+                                st.session_state["gmail_api_last_results"] = [
+                                    {
+                                        "parcel_id": selected_gmail_parcel_id,
+                                        **created_result,
+                                    }
+                                ]
+                                st.success(
+                                    f"Created Gmail draft for parcel `{selected_gmail_parcel_id}` in `{created_result.get('mailbox_email', gmail_api_status.mailbox_email)}`."
+                                )
+                            except GmailDraftError as exc:
+                                st.error(str(exc))
+                        direct_col2.link_button(
+                            "Open Selected Workspace Gmail Compose",
+                            url=selected_gmail_compose_url,
+                            use_container_width=True,
+                        )
+                        direct_col3.download_button(
+                            label="Download Selected Draft Row (CSV)",
+                            data=selected_gmail_csv,
+                            file_name=f"gridscope_gmail_draft_{selected_gmail_parcel_id}.csv",
+                            mime="text/csv",
+                            use_container_width=True,
+                        )
+                        if not str(selected_gmail_row.get("utility_contact_email", "")).strip():
+                            st.caption(
+                                "Selected parcel has no resolved recipient. Gmail will open with a blank To field for manual completion."
+                            )
+                        st.caption(
+                            "Compose uses the Workspace mailbox from Sender Email as the Gmail account hint. "
+                            "If that account is not signed into the browser, Google will prompt for the correct Workspace login."
+                        )
+                        batch_confirm = st.toggle(
+                            "Confirm batch Gmail draft creation for queued rows",
+                            value=False,
+                            key="gmail_api_batch_confirm",
+                            help="Prevents accidental bulk draft creation. Re-running will create duplicate drafts.",
+                        )
+                        batch_col1, batch_col2 = st.columns(2)
+                        if batch_col1.button(
+                            f"Create {queued_draft_count} Queued Drafts in Gmail",
+                            key="gmail_api_create_batch",
+                            disabled=not gmail_api_status.enabled or queued_draft_count == 0 or not batch_confirm,
+                            use_container_width=True,
+                        ):
+                            queued_rows = export_data[
+                                export_data.get("draft_status", pd.Series(dtype=str))
+                                .fillna("")
+                                .astype(str)
+                                .eq("Queued")
+                            ]
+                            try:
+                                with st.spinner(
+                                    f"Creating {len(queued_rows)} Gmail drafts in {gmail_api_status.mailbox_email or outbound_sender_email}..."
+                                ):
+                                    created_batch = create_gmail_drafts(
+                                        queued_rows.to_dict(orient="records"),
+                                        mailbox_email=gmail_api_status.mailbox_email,
+                                    )
+                                batch_results = []
+                                for row_data, created_result in zip(
+                                    queued_rows.to_dict(orient="records"),
+                                    created_batch,
+                                ):
+                                    batch_results.append(
+                                        {
+                                            "parcel_id": str(row_data.get("parcel_id", "")).strip(),
+                                            **created_result,
+                                        }
+                                    )
+                                st.session_state["gmail_api_last_results"] = batch_results
+                                st.success(
+                                    f"Created {len(batch_results)} Gmail drafts in `{gmail_api_status.mailbox_email}`."
+                                )
+                            except GmailDraftError as exc:
+                                st.error(str(exc))
+                        batch_col2.link_button(
+                            "Open Gmail Drafts Folder",
+                            url=gmail_drafts_folder_url(),
+                            use_container_width=True,
+                        )
+                        with st.expander("Preview Selected Draft", expanded=False):
+                            st.text_input(
+                                "To",
+                                value=selected_gmail_recipient,
+                                disabled=True,
+                                key="gmail_queue_preview_to",
+                            )
+                            st.text_input(
+                                "Subject",
+                                value=str(selected_gmail_row.get("draft_subject", "")),
+                                disabled=True,
+                                key="gmail_queue_preview_subject",
+                            )
+                            st.text_area(
+                                "Body",
+                                value=str(selected_gmail_row.get("draft_body", "")),
+                                height=260,
+                                disabled=True,
+                                key="gmail_queue_preview_body",
+                            )
+                            selected_tracking_notes = str(selected_gmail_row.get("notes", "")).strip()
+                            if selected_tracking_notes:
+                                st.text_area(
+                                    "Tracking Notes",
+                                    value=selected_tracking_notes,
+                                    height=120,
+                                    disabled=True,
+                                    key="gmail_queue_preview_notes",
+                                )
+                            selected_evaluation_snapshot = _evaluation_snapshot(selected_gmail_row.to_dict())
+                            if selected_evaluation_snapshot:
+                                st.caption(selected_evaluation_snapshot)
+                        last_results = st.session_state.get("gmail_api_last_results", [])
+                        if last_results:
+                            st.markdown("**Latest Gmail API Draft Results**")
+                            results_df = pd.DataFrame(last_results)
+                            if not results_df.empty:
+                                st.dataframe(
+                                    results_df[
+                                        [
+                                            col
+                                            for col in (
+                                                "parcel_id",
+                                                "recipient",
+                                                "subject",
+                                                "draft_id",
+                                                "message_id",
+                                                "mailbox_email",
+                                            )
+                                            if col in results_df.columns
+                                        ]
+                                    ],
+                                    use_container_width=True,
+                                    hide_index=True,
+                                )
                     st.download_button(
-                        label="Download for Gmail Automation (CSV)",
-                        data=csv_data,
-                        file_name=f"gridscope_gmail_automation_{Path(config_path).stem}.csv",
+                        label="Download Full Gmail Draft Queue (CSV)",
+                        data=full_gmail_csv,
+                        file_name=f"gridscope_gmail_draft_queue_{Path(config_path).stem}.csv",
                         mime="text/csv",
-                        help="Export the current filtered view for one-click Gmail automation in Google Sheets.",
+                        help="Export the current filtered view as a Gmail draft queue for Google Sheets and Apps Script.",
                         use_container_width=True,
                     )
 
                 # --- MoltBot Standalone API Integration ---
                 st.write("---")
-                st.subheader("🚀 MoltBot Service")
+                st.subheader("MoltBot Web Automation")
+                st.caption(
+                    "Use MoltBot when outreach requires browser automation, portal submission, or follow-up logic beyond a manual Gmail draft."
+                )
                 
-                with st.expander("Trigger Validation Outreach (MoltBot API)"):
-                    st.info("Triggers the local GridScope-MoltBot Docker service to handle outreach, tracking, and follow-ups automatically.")
+                with st.expander("Run Web Outreach Automation (MoltBot API)"):
+                    st.info(
+                        "Triggers the GridScope-MoltBot service for web-heavy automation such as portal interaction, tracking, and structured follow-up."
+                    )
                     
                     molt_api_url = st.text_input("MoltBot API URL", value=_default_moltbot_api_url())
                     if _is_running_on_cloud_run() and _is_localhost_url(molt_api_url):
@@ -3842,6 +5347,12 @@ def main() -> None:
                             st.caption(" | ".join(contact_bits))
                         if reference_url:
                             st.caption(f"Reference: {reference_url}")
+                        tracking_record, tracking_error = _load_tracking_record(selected_parcel_id)
+                        if tracking_error:
+                            st.warning(f"Unable to load saved tracking notes: {tracking_error}")
+                        email_notes_key = f"moltbot_email_notes_{selected_parcel_id}"
+                        if email_notes_key not in st.session_state:
+                            st.session_state[email_notes_key] = _tracking_notes_prefill(tracking_record)
                         include_email_context = st.toggle(
                             "Include email routing context",
                             value=False,
@@ -3853,9 +5364,13 @@ def main() -> None:
                         )
                         email_notes = st.text_area(
                             "Email Notes (optional)",
-                            value="",
-                            key=f"moltbot_email_notes_{selected_parcel_id}",
+                            key=email_notes_key,
+                            help="Prefilled from saved Tracking Notes when available.",
                         )
+                        if _tracking_context(tracking_record):
+                            st.caption(
+                                "Saved Tracking Notes were loaded for this parcel. Enable email routing context to send them with the MoltBot payload."
+                            )
 
                         if st.button("Trigger Workflow", key=f"moltbot_trigger_{selected_parcel_id}"):
                             if not molt_secret:
@@ -4027,6 +5542,11 @@ def main() -> None:
                             .str.strip()
                             .eq(str(selected_portal_parcel_id))
                         ].iloc[0]
+                        portal_tracking_record, portal_tracking_error = _load_tracking_record(
+                            selected_portal_parcel_id
+                        )
+                        if portal_tracking_error:
+                            st.warning(f"Unable to load saved tracking notes: {portal_tracking_error}")
                         category_options = sorted(
                             {str(entry.get("category", "")).strip() for entry in PORTAL_REFERENCE_CATALOG}
                         )
@@ -4043,12 +5563,15 @@ def main() -> None:
                             selected_portal_row,
                             fallback_target_mw=TARGET_CAPACITY_MW,
                             include_categories=selected_categories,
+                            tracking_record=portal_tracking_record,
                         )
                         portal_brief = _build_portal_agent_brief(portal_payload)
                         portal_targets = portal_payload.get("portal_targets", [])
                         st.caption(
                             f"Prepared `{len(portal_targets)}` portal targets for agent execution."
                         )
+                        if _tracking_context(portal_tracking_record):
+                            st.caption("Included saved Tracking Notes in the portal agent context.")
 
                         portal_context = portal_payload.get("context", {})
                         summary_col1, summary_col2, summary_col3 = st.columns(3)

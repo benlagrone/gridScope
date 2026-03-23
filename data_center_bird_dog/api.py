@@ -15,7 +15,10 @@ from pydantic import BaseModel, Field
 import yaml
 
 from .config import load_config
+from .env_loader import load_project_dotenv
 from .pipeline import run_pipeline
+
+load_project_dotenv()
 
 
 API_TITLE = "Data Center Bird Dog API"

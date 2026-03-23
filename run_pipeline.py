@@ -5,7 +5,10 @@ import argparse
 import json
 import traceback
 
+from data_center_bird_dog.env_loader import load_project_dotenv
 from data_center_bird_dog.pipeline import run_pipeline
+
+load_project_dotenv()
 
 
 def _parse_args() -> argparse.Namespace:

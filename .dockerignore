@@ -1,5 +1,10 @@
 .git
 .gitignore
+.env
+.env.local
+.env.gcp
+.env.gcp.local
+.env.*.local
 .venv
 __pycache__
 *.pyc

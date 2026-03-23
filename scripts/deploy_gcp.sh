@@ -27,6 +27,7 @@ REGION="us-central1"
 REPO="gridscope"
 RUNTIME_SA="gridscope-runtime@$PROJECT_ID.iam.gserviceaccount.com"
 ALLOWED_DOMAIN="lecrownproperties.com"
+UI_MIN_INSTANCES="${UI_MIN_INSTANCES:-1}"
 
 DATA_BUCKET="${PROJECT_ID}-gridscope-real-data"
 SOURCES_BUCKET="${PROJECT_ID}-gridscope-data-sources"
@@ -172,6 +173,7 @@ gcloud run deploy gridscope-ui \
   --region "$REGION" \
   --no-allow-unauthenticated \
   --service-account "$RUNTIME_SA" \
+  --min-instances "$UI_MIN_INSTANCES" \
   --port 8501 \
   --set-env-vars "$UI_ENV_VARS" \
   --add-volume name=realdata,type=cloud-storage,bucket="$DATA_BUCKET",readonly=true \
